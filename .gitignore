@@ -1,0 +1,15 @@
+# Local agent/user context & iteration notes (NEVER commit)
+/local-notes/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & build outputs (ready for web stack)
+node_modules/
+dist/
+build/
+.env
+.env.local
