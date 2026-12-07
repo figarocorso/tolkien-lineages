@@ -1,0 +1,292 @@
+{
+  "$schema": "Curated character importance weights (1=deep lore, 2=minor/secondary, 3=notable bridge, 4=major figure, 5=iconic/legendary) and wiki slug overrides.",
+  "defaultWeight": 1,
+  "characters": {
+    "elrond": {
+      "weight": 5,
+      "roleTag": "Eligió ser Elfo · Señor de Rivendel",
+      "fandomSlug": "Elrond",
+      "gatewaySlug": "Elrond"
+    },
+    "elros": {
+      "weight": 5,
+      "roleTag": "Eligió ser Hombre · 1er Rey de Númenor",
+      "fandomSlug": "Elros",
+      "gatewaySlug": "Elros"
+    },
+    "earendil": {
+      "weight": 5,
+      "roleTag": "El Marinero · Estrella del Atardecer",
+      "fandomSlug": "Eärendil",
+      "gatewaySlug": "Eärendil"
+    },
+    "elwing": {
+      "weight": 5,
+      "roleTag": "Dama del Silmaril · Sirion",
+      "fandomSlug": "Elwing",
+      "gatewaySlug": "Elwing"
+    },
+    "tuor": {
+      "weight": 4,
+      "roleTag": "Héroe de Gondolin · Casa de Hador",
+      "fandomSlug": "Tuor",
+      "gatewaySlug": "Tuor"
+    },
+    "idril": {
+      "weight": 4,
+      "roleTag": "Princesa Gondolin · Noldor",
+      "fandomSlug": "Idril",
+      "gatewaySlug": "Idril"
+    },
+    "dior": {
+      "weight": 4,
+      "roleTag": "Heredero de Thingol · Primer Medio-elfo",
+      "fandomSlug": "Dior",
+      "gatewaySlug": "Dior"
+    },
+    "nimloth": {
+      "weight": 2,
+      "roleTag": "Reina de Doriath · Rama menor de los Sindar",
+      "pruneHint": "Rama menor de Doriath (pariente de Celeborn)",
+      "fandomSlug": "Nimloth_(Elf)",
+      "gatewaySlug": "Nimloth_of_Doriath"
+    },
+    "huor": {
+      "weight": 3,
+      "roleTag": "Hermano de Húrin · Casa de Hador",
+      "fandomSlug": "Huor",
+      "gatewaySlug": "Huor"
+    },
+    "rian": {
+      "weight": 2,
+      "roleTag": "Madre de Tuor · Casa de Bëor",
+      "pruneHint": "Rama menor de la Casa de Bëor",
+      "fandomSlug": "Rían",
+      "gatewaySlug": "Rían"
+    },
+    "turgon": {
+      "weight": 4,
+      "roleTag": "Rey de Gondolin · Hijo de Fingolfin",
+      "fandomSlug": "Turgon",
+      "gatewaySlug": "Turgon"
+    },
+    "elenwe": {
+      "weight": 2,
+      "roleTag": "Vanyar · Esposa de Turgon",
+      "fandomSlug": "Elenwë",
+      "gatewaySlug": "Elenwë"
+    },
+    "luthien": {
+      "weight": 5,
+      "roleTag": "Princesa de Doriath · La más bella",
+      "fandomSlug": "Lúthien",
+      "gatewaySlug": "Lúthien"
+    },
+    "beren": {
+      "weight": 5,
+      "roleTag": "Robó un Silmaril · Casa de Bëor",
+      "fandomSlug": "Beren",
+      "gatewaySlug": "Beren"
+    },
+    "galathil": {
+      "weight": 1,
+      "roleTag": "Príncipe de Doriath · Hermano de Celeborn",
+      "fandomSlug": "Galathil",
+      "gatewaySlug": "Galathil"
+    },
+    "galdor": {
+      "weight": 2,
+      "roleTag": "Señor de Dor-lómin",
+      "fandomSlug": "Galdor_of_the_House_of_Hador",
+      "gatewaySlug": "Galdor_(Lord_of_Dor-lómin)"
+    },
+    "hareth": {
+      "weight": 1,
+      "roleTag": "Casa de Haleth (Haladin)",
+      "pruneHint": "Rama antigua de los Haladin",
+      "fandomSlug": "Hareth",
+      "gatewaySlug": "Hareth"
+    },
+    "belegund": {
+      "weight": 1,
+      "fandomSlug": "Belegund",
+      "gatewaySlug": "Belegund"
+    },
+    "fingolfin": {
+      "weight": 5,
+      "roleTag": "Rey Supremo Noldor · Desafió a Morgoth",
+      "fandomSlug": "Fingolfin",
+      "gatewaySlug": "Fingolfin"
+    },
+    "anaire": {
+      "weight": 2,
+      "roleTag": "Esposa de Fingolfin · Permaneció en Aman",
+      "fandomSlug": "Anairë",
+      "gatewaySlug": "Anairë"
+    },
+    "elwe": {
+      "weight": 5,
+      "roleTag": "Rey de Doriath · Señor Sindar",
+      "fandomSlug": "Thingol",
+      "gatewaySlug": "Thingol"
+    },
+    "melian": {
+      "weight": 5,
+      "roleTag": "Maia · Reina de Doriath",
+      "fandomSlug": "Melian",
+      "gatewaySlug": "Melian"
+    },
+    "barahir": {
+      "weight": 3,
+      "roleTag": "Padre de Beren · Anillo de Barahir",
+      "pruneHint": "Ancestros tempranos de la Casa de Bëor",
+      "fandomSlug": "Barahir",
+      "gatewaySlug": "Barahir"
+    },
+    "emeldir": {
+      "weight": 2,
+      "roleTag": "Madre de Beren · La de Corazón de Hombre",
+      "pruneHint": "Rama menor de la Casa de Bëor",
+      "fandomSlug": "Emeldir",
+      "gatewaySlug": "Emeldir"
+    },
+    "galadhon": {
+      "weight": 1,
+      "fandomSlug": "Galadhon",
+      "gatewaySlug": "Galadhon"
+    },
+    "hador": {
+      "weight": 3,
+      "roleTag": "Fundador de la Casa de Hador",
+      "pruneHint": "Ancestros tempranos de los Edain",
+      "fandomSlug": "Hador",
+      "gatewaySlug": "Hador"
+    },
+    "gildis": {
+      "weight": 1,
+      "fandomSlug": "Gildis",
+      "gatewaySlug": "Gildis"
+    },
+    "halmir": {
+      "weight": 1,
+      "fandomSlug": "Halmir",
+      "gatewaySlug": "Halmir"
+    },
+    "bregolas": {
+      "weight": 1,
+      "fandomSlug": "Bregolas",
+      "gatewaySlug": "Bregolas"
+    },
+    "finwe": {
+      "weight": 5,
+      "roleTag": "1er Rey Noldor · Padre de los príncipes",
+      "fandomSlug": "Finwë",
+      "gatewaySlug": "Finwë"
+    },
+    "indis": {
+      "weight": 4,
+      "roleTag": "Vanyar · Segunda esposa de Finwë",
+      "fandomSlug": "Indis",
+      "gatewaySlug": "Indis"
+    },
+    "bregor": {
+      "weight": 1,
+      "fandomSlug": "Bregor",
+      "gatewaySlug": "Bregor"
+    },
+    "beren1": {
+      "weight": 1,
+      "fandomSlug": "Beren_(son_of_Belemir)",
+      "gatewaySlug": "Beren_(father_of_Emeldir)"
+    },
+    "elmo": {
+      "weight": 2,
+      "roleTag": "Hermano de Thingol y Olwë",
+      "fandomSlug": "Elmo",
+      "gatewaySlug": "Elmo"
+    },
+    "hathol": {
+      "weight": 1,
+      "fandomSlug": "Hathol",
+      "gatewaySlug": "Hathol"
+    },
+    "haldan": {
+      "weight": 1,
+      "fandomSlug": "Haldan",
+      "gatewaySlug": "Haldan"
+    },
+    "boromir_b": {
+      "weight": 1,
+      "fandomSlug": "Boromir_(House_of_Bëor)",
+      "gatewaySlug": "Boromir_(Lord_of_Ladros)"
+    },
+    "belemir": {
+      "weight": 1,
+      "fandomSlug": "Belemir",
+      "gatewaySlug": "Belemir"
+    },
+    "adanel": {
+      "weight": 2,
+      "roleTag": "Sabia de la Casa de Marach",
+      "fandomSlug": "Adanel",
+      "gatewaySlug": "Adanel"
+    },
+    "magor": {
+      "weight": 1,
+      "fandomSlug": "Magor",
+      "gatewaySlug": "Magor"
+    },
+    "haldar": {
+      "weight": 1,
+      "fandomSlug": "Haldar",
+      "gatewaySlug": "Haldar"
+    },
+    "boron": {
+      "weight": 1,
+      "fandomSlug": "Boron",
+      "gatewaySlug": "Boron"
+    },
+    "beldir": {
+      "weight": 1,
+      "fandomSlug": "Beldir",
+      "gatewaySlug": "Beldir"
+    },
+    "malach": {
+      "weight": 1,
+      "fandomSlug": "Malach",
+      "gatewaySlug": "Malach"
+    },
+    "zimrahin": {
+      "weight": 1,
+      "fandomSlug": "Zimrahin",
+      "gatewaySlug": "Zimrahin"
+    },
+    "haldad": {
+      "weight": 1,
+      "fandomSlug": "Haldad",
+      "gatewaySlug": "Haldad"
+    },
+    "baran": {
+      "weight": 1,
+      "fandomSlug": "Baran",
+      "gatewaySlug": "Baran"
+    },
+    "belen": {
+      "weight": 1,
+      "fandomSlug": "Belen",
+      "gatewaySlug": "Belen"
+    },
+    "marach": {
+      "weight": 2,
+      "roleTag": "Primer caudillo de la Casa de Hador",
+      "fandomSlug": "Marach",
+      "gatewaySlug": "Marach"
+    },
+    "beor": {
+      "weight": 3,
+      "roleTag": "Primer caudillo de los Edain (Casa de Bëor)",
+      "fandomSlug": "Bëor",
+      "gatewaySlug": "Bëor"
+    }
+  }
+}

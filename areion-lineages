@@ -1,0 +1,145 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# ///
+"""Areion Lineages local CLI.
+
+Usage:
+  ./areion-lineages serve [--port 8000] [--host 127.0.0.1] [--rebuild]
+  ./areion-lineages data
+  ./areion-lineages build
+  ./areion-lineages dev
+"""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import http.server
+import socketserver
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DIST_DIR = ROOT / "dist"
+
+sys.path.insert(0, str(ROOT))
+from scripts.process_data import main as run_data_pipeline  # noqa: E402
+
+
+class QuietStaticHandler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+
+class ReusableThreadingHTTPServer(
+    socketserver.ThreadingMixIn, http.server.HTTPServer
+):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+def ensure_node_modules() -> None:
+    if not (ROOT / "node_modules").exists():
+        print("Installing frontend dependencies (npm install)...")
+        subprocess.run(["npm", "install"], cwd=ROOT, check=True)
+
+
+def cmd_data(_args: argparse.Namespace) -> None:
+    run_data_pipeline()
+
+
+def cmd_build(_args: argparse.Namespace) -> None:
+    run_data_pipeline()
+    ensure_node_modules()
+    print("Building static site into dist/...")
+    subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
+    print(f"Static build ready in {DIST_DIR}")
+
+
+def cmd_dev(_args: argparse.Namespace) -> None:
+    run_data_pipeline()
+    ensure_node_modules()
+    subprocess.run(["npm", "run", "dev"], cwd=ROOT, check=True)
+
+
+def cmd_test(_args: argparse.Namespace) -> None:
+    print("Running Python data pipeline tests...")
+    subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+        cwd=ROOT,
+        check=True,
+    )
+    ensure_node_modules()
+    print("\nRunning TypeScript layout tests (Vitest)...")
+    subprocess.run(["npm", "test"], cwd=ROOT, check=True)
+
+
+def cmd_serve(args: argparse.Namespace) -> None:
+    if args.rebuild or not (DIST_DIR / "index.html").exists():
+        cmd_build(args)
+
+    handler = functools.partial(QuietStaticHandler, directory=str(DIST_DIR))
+    with ReusableThreadingHTTPServer((args.host, args.port), handler) as httpd:
+        url = f"http://{args.host}:{args.port}"
+        print(f"Serving static site from {DIST_DIR}")
+        print(f"Open: {url}  (Ctrl+C to stop)")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\nServer stopped.")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        prog="./areion-lineages",
+        description="CLI local para Areion Lineages (datos + web estática)",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_serve = sub.add_parser(
+        "serve", help="Sirve la web estática compilada en local (dist/)"
+    )
+    p_serve.add_argument(
+        "-p", "--port", type=int, default=8000, help="Puerto HTTP (por defecto: 8000)"
+    )
+    p_serve.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Host de escucha (por defecto: 127.0.0.1)",
+    )
+    p_serve.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="Regenera los datos y recompila dist/ antes de servir",
+    )
+    p_serve.set_defaults(func=cmd_serve)
+
+    p_data = sub.add_parser(
+        "data", help="Procesa data/raw + data/weights.json -> JSONs para la web"
+    )
+    p_data.set_defaults(func=cmd_data)
+
+    p_build = sub.add_parser(
+        "build", help="Procesa datos y compila la web estática en dist/"
+    )
+    p_build.set_defaults(func=cmd_build)
+
+    p_dev = sub.add_parser(
+        "dev", help="Arranca el servidor de desarrollo Vite con recarga en caliente"
+    )
+    p_dev.set_defaults(func=cmd_dev)
+
+    p_test = sub.add_parser(
+        "test", help="Ejecuta los tests de datos (Python) y de layout (Vitest)"
+    )
+    p_test.set_defaults(func=cmd_test)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

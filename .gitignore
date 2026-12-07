@@ -11,5 +11,11 @@ Thumbs.db
 node_modules/
 dist/
 build/
+*.tsbuildinfo
 .env
 .env.local
+
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
