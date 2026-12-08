@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**`areion-lineages`** is a dynamic, modern web application that displays curated parts of the genealogy of *The Lord of the Rings* (Middle-earth) in an approachable, visual way.
+**`tolkien-lineages`** is a dynamic, modern web application that displays curated parts of the genealogy of *The Lord of the Rings* (Middle-earth) in an approachable, visual way.
 
 ## Core Design Philosophy
 
@@ -18,6 +18,6 @@
 
 ## Repository Rules
 
-- This is a **public** repository (`figarocorso/areion-lineages`).
+- This is a **public** repository (`figarocorso/tolkien-lineages`).
 - Never commit anything inside `local-notes/` or any secrets/local environment files.
 - Keep commits clean, focused, and descriptive.

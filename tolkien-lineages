@@ -2,13 +2,13 @@
 # /// script
 # requires-python = ">=3.11"
 # ///
-"""Areion Lineages local CLI.
+"""Tolkien Lineages local CLI.
 
 Usage:
-  ./areion-lineages serve [--port 8000] [--host 127.0.0.1] [--rebuild]
-  ./areion-lineages data
-  ./areion-lineages build
-  ./areion-lineages dev
+  ./tolkien-lineages serve [--port 8000] [--host 127.0.0.1] [--rebuild]
+  ./tolkien-lineages data
+  ./tolkien-lineages build
+  ./tolkien-lineages dev
 """
 
 from __future__ import annotations
@@ -94,8 +94,8 @@ def cmd_serve(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="./areion-lineages",
-        description="CLI local para Areion Lineages (datos + web estática)",
+        prog="./tolkien-lineages",
+        description="CLI local para Tolkien Lineages (datos + web estática)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

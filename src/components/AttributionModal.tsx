@@ -41,7 +41,7 @@ export function AttributionModal({
 
         <div className="modal-body">
           <p>
-            <strong>Areion Lineages</strong> {t.modalIntro}
+            <strong>Tolkien Lineages</strong> {t.modalIntro}
           </p>
 
           <h4>{t.modalWeightsHeading}</h4>

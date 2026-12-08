@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Data processing pipeline for Areion Lineages.
+"""Data processing pipeline for Tolkien Lineages.
 
 Reads:
   - data/raw/tolkien-legendarium/*.json  (CC BY-SA 4.0 — Peoples of Middle-earth)

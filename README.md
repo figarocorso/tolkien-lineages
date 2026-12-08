@@ -1,8 +1,8 @@
-# Areion Lineages
+# Tolkien Lineages
 
 A dynamic, modern, and human-friendly interactive genealogy explorer for Middle-earth.
 
-**Live demo:** https://figarocorso.github.io/areion-lineages/
+**Live demo:** https://figarocorso.github.io/tolkien-lineages/
 
 ## Current Scope
 
@@ -15,19 +15,19 @@ Requires **Python 3.11+ (`uv`)** and **Node.js 20+**.
 
 ```bash
 # Serve the compiled static site locally (http://127.0.0.1:8000)
-./areion-lineages serve
+./tolkien-lineages serve
 
 # Reprocess data/raw + data/weights.json -> public/data/
-./areion-lineages data
+./tolkien-lineages data
 
 # Reprocess data and build static bundle into dist/
-./areion-lineages build
+./tolkien-lineages build
 
 # Run Python data tests + Vitest layout tests
-./areion-lineages test
+./tolkien-lineages test
 
 # Vite dev server with hot reload
-./areion-lineages dev
+./tolkien-lineages dev
 ```
 
 ## Data Attribution & License

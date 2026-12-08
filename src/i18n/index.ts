@@ -77,7 +77,7 @@ export const UI = {
     exploreWikisTitle: "Explorar en wikis",
     // Attribution modal
     modalAria: "Fuentes y sistema de pesos",
-    modalTitle: "Sobre Areion Lineages",
+    modalTitle: "Sobre Tolkien Lineages",
     modalIntro:
       "muestra genealogías curadas de la Tierra Media pensadas para personas normales: claras, interactivas y sin abrumar con ramas secundarias interminables.",
     modalWeightsHeading: "Sistema de pesos y podado de ramas",
@@ -171,7 +171,7 @@ export const UI = {
     exploreWikisTitle: "Explore on wikis",
     // Attribution modal
     modalAria: "Sources and weight system",
-    modalTitle: "About Areion Lineages",
+    modalTitle: "About Tolkien Lineages",
     modalIntro:
       "displays curated Middle-earth genealogies designed for regular humans: clear, interactive, and never overwhelming with endless minor branches.",
     modalWeightsHeading: "Weight system & branch pruning",

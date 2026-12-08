@@ -84,7 +84,7 @@ export function TopBar({
             <Sparkles size={17} />
           </span>
           <div className="brand-text">
-            <div className="brand-name">Areion Lineages</div>
+            <div className="brand-name">Tolkien Lineages</div>
             <div className="brand-sub">{t.brandSub}</div>
           </div>
         </div>

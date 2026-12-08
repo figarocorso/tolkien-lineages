@@ -1,5 +1,5 @@
 [project]
-name = "areion-lineages"
+name = "tolkien-lineages"
 version = "0.1.0"
 description = "Curated, human-friendly genealogy explorer for Middle-earth"
 readme = "README.md"
@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-areion-lineages = "scripts.cli:main"
+tolkien-lineages = "scripts.cli:main"
 
 [tool.uv]
 package = false

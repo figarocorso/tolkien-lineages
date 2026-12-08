@@ -30,7 +30,7 @@ function getInitialLang(): Lang {
   const param = new URLSearchParams(window.location.search).get("lang");
   if (param === "en" || param === "es") return param;
   try {
-    const saved = window.localStorage.getItem("areion-lang");
+    const saved = window.localStorage.getItem("tolkien-lineages-lang");
     if (saved === "en" || saved === "es") return saved;
   } catch {
     // ignore storage errors
@@ -58,7 +58,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     try {
-      window.localStorage.setItem("areion-lang", lang);
+      window.localStorage.setItem("tolkien-lineages-lang", lang);
     } catch {
       // ignore storage errors
     }
@@ -121,7 +121,7 @@ export function App() {
         <h1>{t.errorTitle}</h1>
         <p>{error}</p>
         <p className="hint">
-          {t.errorHintPrefix} <code>./areion-lineages data</code>{" "}
+          {t.errorHintPrefix} <code>./tolkien-lineages data</code>{" "}
           {t.errorHintSuffix}
         </p>
       </div>
