@@ -1,5 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw, Plus, Minus, Repeat2, ArrowUp } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  RotateCcw,
+  Plus,
+  Minus,
+  Repeat2,
+  ArrowUp,
+  Maximize2,
+  LocateFixed,
+} from "lucide-react";
 import {
   CARD_H,
   CARD_W,
@@ -97,6 +105,14 @@ function shortRole(card: LayoutCard): string {
   return raw;
 }
 
+interface CameraState {
+  x: number;
+  y: number;
+  scale: number;
+}
+
+const MOBILE_BREAKPOINT = 768;
+
 export function AncestryTree({
   treeData,
   minWeight,
@@ -114,6 +130,25 @@ export function AncestryTree({
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewportSize, setViewportSize] = useState({ w: 1280, h: 720 });
   const [hoveredCharId, setHoveredCharId] = useState<string | null>(null);
+  const [camera, setCamera] = useState<CameraState>({ x: 0, y: 0, scale: 0.85 });
+  const [isAnimatingCamera, setIsAnimatingCamera] = useState(false);
+
+  // Active pointers for smooth 1-finger pan & 2-finger pinch-to-zoom on mobile
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const gestureRef = useRef<{
+    isDragging: boolean;
+    didMove: boolean;
+    startX: number;
+    startY: number;
+    startCam: CameraState;
+    pinchStartDist: number;
+    pinchStartMidX: number;
+    pinchStartMidY: number;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
+  const initializedMobileRef = useRef(false);
+
+  const isMobile = viewportSize.w <= MOBILE_BREAKPOINT;
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -128,7 +163,7 @@ export function AncestryTree({
   }, []);
 
   // Compute adaptive vertical generation spacing so the tree uses available
-  // vertical space naturally without distorting cards.
+  // vertical space naturally on desktop, and stays crisp & balanced on mobile.
   const layout = useMemo(() => {
     const base = computeAncestryLayout(
       treeData,
@@ -138,6 +173,15 @@ export function AncestryTree({
       layoutMode
     );
     if (base.maxDepth === 0) return base;
+    if (isMobile) {
+      return computeAncestryLayout(
+        treeData,
+        minWeight,
+        manualOverrides,
+        104,
+        layoutMode
+      );
+    }
     const availW = Math.max(240, viewportSize.w - 12);
     const availH = Math.max(200, viewportSize.h - 12);
     const desiredHeight = base.width * (availH / availW);
@@ -152,10 +196,9 @@ export function AncestryTree({
       clampedLevelH,
       layoutMode
     );
-  }, [treeData, minWeight, manualOverrides, viewportSize, layoutMode]);
+  }, [treeData, minWeight, manualOverrides, viewportSize, layoutMode, isMobile]);
 
-  // Always fit the entire tree cleanly to the available width & height,
-  // both in compact views and as branches are expanded.
+  // Fit-all scale for desktop auto-fit and mobile "Ver todo" button.
   const fitScale = useMemo(() => {
     const availW = Math.max(240, viewportSize.w - 12);
     const availH = Math.max(200, viewportSize.h - 12);
@@ -163,6 +206,255 @@ export function AncestryTree({
     const sy = availH / layout.height;
     return Math.min(2.2, Math.max(0.2, Math.min(sx, sy)));
   }, [viewportSize, layout.width, layout.height]);
+
+  const minMobileScale = useMemo(
+    () => Math.min(0.28, fitScale * 0.92),
+    [fitScale]
+  );
+  const maxMobileScale = 1.65;
+
+  const clampCamera = useCallback(
+    (cam: CameraState, sheetOpen = false): CameraState => {
+      const scale = Math.min(maxMobileScale, Math.max(minMobileScale, cam.scale));
+      const contentW = layout.width * scale;
+      const contentH = layout.height * scale;
+      const marginX = Math.min(120, viewportSize.w * 0.35);
+      const topMargin = Math.min(160, viewportSize.h * 0.35);
+      const bottomMargin = sheetOpen
+        ? Math.max(260, viewportSize.h * 0.62)
+        : Math.min(160, viewportSize.h * 0.35);
+
+      let x = cam.x;
+      let y = cam.y;
+
+      if (contentW <= viewportSize.w) {
+        x = (viewportSize.w - contentW) / 2;
+      } else {
+        const minX = viewportSize.w - contentW - marginX;
+        const maxX = marginX;
+        x = Math.min(maxX, Math.max(minX, x));
+      }
+
+      if (contentH <= viewportSize.h && !sheetOpen) {
+        y = (viewportSize.h - contentH) / 2;
+      } else {
+        const minY = viewportSize.h - contentH - bottomMargin;
+        const maxY = topMargin;
+        y = Math.min(maxY, Math.max(minY, y));
+      }
+
+      return { x, y, scale };
+    },
+    [layout.width, layout.height, viewportSize.w, viewportSize.h, minMobileScale]
+  );
+
+  // Comfortable readable mobile camera anchored on Elros & Elrond at the bottom
+  const getRootFocusCamera = useCallback((): CameraState => {
+    const readableScale = Math.min(
+      0.96,
+      Math.max(0.76, (viewportSize.w - 32) / 410)
+    );
+    const x = viewportSize.w / 2 - layout.rootCenterX * readableScale;
+    const bottomPad = 72;
+    const y = viewportSize.h - bottomPad - layout.height * readableScale;
+    return clampCamera({ x, y, scale: readableScale });
+  }, [viewportSize.w, viewportSize.h, layout.rootCenterX, layout.height, clampCamera]);
+
+  const getFitAllCamera = useCallback((): CameraState => {
+    const pad = 16;
+    const sx = Math.max(200, viewportSize.w - pad) / layout.width;
+    const sy = Math.max(180, viewportSize.h - pad) / layout.height;
+    const scale = Math.min(1.1, Math.max(minMobileScale, Math.min(sx, sy)));
+    const x = (viewportSize.w - layout.width * scale) / 2;
+    const y = (viewportSize.h - layout.height * scale) / 2;
+    return { x, y, scale };
+  }, [viewportSize.w, viewportSize.h, layout.width, layout.height, minMobileScale]);
+
+  const animateCameraTo = useCallback((next: CameraState) => {
+    setIsAnimatingCamera(true);
+    setCamera(next);
+  }, []);
+
+  // Initialize mobile camera centered on Elros & Elrond when entering mobile or changing preset/mode
+  useEffect(() => {
+    if (!isMobile || viewportSize.w === 0 || viewportSize.h === 0) return;
+    if (!initializedMobileRef.current) {
+      initializedMobileRef.current = true;
+      setIsAnimatingCamera(false);
+      setCamera(getRootFocusCamera());
+    } else {
+      animateCameraTo(getRootFocusCamera());
+    }
+  }, [isMobile, minWeight, layoutMode, getRootFocusCamera, animateCameraTo, viewportSize.w, viewportSize.h]);
+
+  // Auto-pan to selected character on mobile so it stays visible above the bottom sheet
+  useEffect(() => {
+    if (!isMobile || !selectedCharId) return;
+    const targetCard = layout.cards.find((c) => c.charId === selectedCharId);
+    if (!targetCard) return;
+    setCamera((prev) => {
+      const targetScale = Math.max(prev.scale, 0.82);
+      const targetX = viewportSize.w / 2 - targetCard.x * targetScale;
+      // Place in upper ~28% of viewport so it sits cleanly above the 52dvh bottom sheet
+      const targetY = viewportSize.h * 0.26 - targetCard.y * targetScale;
+      setIsAnimatingCamera(true);
+      return clampCamera({ x: targetX, y: targetY, scale: targetScale }, true);
+    });
+  }, [isMobile, selectedCharId, layout.cards, viewportSize.w, viewportSize.h, clampCamera]);
+
+  // Auto-pan to first search match on mobile
+  useEffect(() => {
+    if (!isMobile || highlightedIds.size === 0) return;
+    const matchCard = layout.cards.find((c) => highlightedIds.has(c.charId));
+    if (!matchCard) return;
+    setCamera((prev) => {
+      const targetScale = Math.max(prev.scale, 0.82);
+      const targetX = viewportSize.w / 2 - matchCard.x * targetScale;
+      const targetY = viewportSize.h * 0.45 - matchCard.y * targetScale;
+      setIsAnimatingCamera(true);
+      return clampCamera({ x: targetX, y: targetY, scale: targetScale });
+    });
+  }, [isMobile, highlightedIds, layout.cards, viewportSize.w, viewportSize.h, clampCamera]);
+
+  const handleZoomBy = useCallback(
+    (factor: number) => {
+      setIsAnimatingCamera(true);
+      setCamera((prev) => {
+        const nextScale = Math.min(
+          maxMobileScale,
+          Math.max(minMobileScale, prev.scale * factor)
+        );
+        const cx = viewportSize.w / 2;
+        const cy = viewportSize.h / 2;
+        const ratio = nextScale / prev.scale;
+        const nextX = cx - (cx - prev.x) * ratio;
+        const nextY = cy - (cy - prev.y) * ratio;
+        return clampCamera({ x: nextX, y: nextY, scale: nextScale });
+      });
+    },
+    [viewportSize.w, viewportSize.h, minMobileScale, clampCamera]
+  );
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isMobile) return;
+    // Ignore clicks on floating controls
+    if ((e.target as HTMLElement).closest(".mobile-canvas-controls")) return;
+
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    setIsAnimatingCamera(false);
+
+    const pts = Array.from(pointersRef.current.values());
+    if (pts.length === 1) {
+      gestureRef.current = {
+        isDragging: true,
+        didMove: false,
+        startX: pts[0].x,
+        startY: pts[0].y,
+        startCam: camera,
+        pinchStartDist: 0,
+        pinchStartMidX: 0,
+        pinchStartMidY: 0,
+      };
+    } else if (pts.length === 2) {
+      const rect = viewportRef.current?.getBoundingClientRect();
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      const midX = (pts[0].x + pts[1].x) / 2 - (rect?.left ?? 0);
+      const midY = (pts[0].y + pts[1].y) / 2 - (rect?.top ?? 0);
+      gestureRef.current = {
+        isDragging: true,
+        didMove: true,
+        startX: midX,
+        startY: midY,
+        startCam: camera,
+        pinchStartDist: Math.max(10, Math.hypot(dx, dy)),
+        pinchStartMidX: midX,
+        pinchStartMidY: midY,
+      };
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isMobile || !pointersRef.current.has(e.pointerId)) return;
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = gestureRef.current;
+    if (!g) return;
+
+    const pts = Array.from(pointersRef.current.values());
+    if (pts.length === 1) {
+      const dx = pts[0].x - g.startX;
+      const dy = pts[0].y - g.startY;
+      if (!g.didMove && Math.hypot(dx, dy) > 8) {
+        g.didMove = true;
+        suppressClickRef.current = true;
+      }
+      if (g.didMove) {
+        setCamera(
+          clampCamera(
+            {
+              x: g.startCam.x + dx,
+              y: g.startCam.y + dy,
+              scale: g.startCam.scale,
+            },
+            Boolean(selectedCharId)
+          )
+        );
+      }
+    } else if (pts.length >= 2) {
+      const rect = viewportRef.current?.getBoundingClientRect();
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      const dist = Math.max(10, Math.hypot(dx, dy));
+      const midX = (pts[0].x + pts[1].x) / 2 - (rect?.left ?? 0);
+      const midY = (pts[0].y + pts[1].y) / 2 - (rect?.top ?? 0);
+
+      const scaleFactor = dist / Math.max(10, g.pinchStartDist);
+      const nextScale = Math.min(
+        maxMobileScale,
+        Math.max(minMobileScale, g.startCam.scale * scaleFactor)
+      );
+      const ratio = nextScale / g.startCam.scale;
+      const nextX =
+        midX - (g.pinchStartMidX - g.startCam.x) * ratio;
+      const nextY =
+        midY - (g.pinchStartMidY - g.startCam.y) * ratio;
+
+      suppressClickRef.current = true;
+      setCamera(
+        clampCamera(
+          { x: nextX, y: nextY, scale: nextScale },
+          Boolean(selectedCharId)
+        )
+      );
+    }
+  };
+
+  const handlePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isMobile) return;
+    pointersRef.current.delete(e.pointerId);
+
+    const pts = Array.from(pointersRef.current.values());
+    if (pts.length === 1) {
+      // Seamlessly transition from 2-finger pinch back to 1-finger pan
+      gestureRef.current = {
+        isDragging: true,
+        didMove: true,
+        startX: pts[0].x,
+        startY: pts[0].y,
+        startCam: camera,
+        pinchStartDist: 0,
+        pinchStartMidX: 0,
+        pinchStartMidY: 0,
+      };
+    } else {
+      gestureRef.current = null;
+      if (suppressClickRef.current) {
+        window.setTimeout(() => {
+          suppressClickRef.current = false;
+        }, 60);
+      }
+    }
+  };
 
   // Persistent highlight on click (stays active while CharacterDrawer is open),
   // or preview on hover when nothing is selected.
@@ -240,26 +532,37 @@ export function AncestryTree({
     <div className="tree-shell">
       <div
         ref={viewportRef}
-        className="tree-viewport"
+        className={`tree-viewport ${isMobile ? "mobile-interactive" : ""}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
         onClick={(e) => {
+          if (suppressClickRef.current) return;
           if (
             selectedCharId &&
-            !(e.target as HTMLElement).closest(".tree-card, .branch-toggle")
+            !(e.target as HTMLElement).closest(
+              ".tree-card, .branch-toggle, .mobile-canvas-controls"
+            )
           ) {
             onClearSelection();
           }
         }}
       >
         <div
-          className="tree-scroll-spacer"
-          style={{ width: scaledW, height: scaledH }}
+          className={`tree-scroll-spacer ${isMobile ? "mobile-free" : ""}`}
+          style={isMobile ? undefined : { width: scaledW, height: scaledH }}
         >
           <div
-            className="tree-stage"
+            className={`tree-stage ${isMobile ? "mobile-stage" : ""} ${
+              isMobile && isAnimatingCamera ? "camera-animating" : ""
+            }`}
             style={{
               width: layout.width,
               height: layout.height,
-              transform: `scale(${fitScale})`,
+              transform: isMobile
+                ? `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})`
+                : `scale(${fitScale})`,
             }}
           >
             {/* Subtle horizontal generation rails (bottom -> top into antiquity) */}
@@ -407,6 +710,7 @@ export function AncestryTree({
                         }`}
                         onClick={(e) => {
                           e.stopPropagation();
+                          if (suppressClickRef.current) return;
                           onToggleBranch(card.instanceId, card.isExpanded);
                         }}
                         title={
@@ -464,6 +768,7 @@ export function AncestryTree({
                     }}
                     onClick={(e) => {
                       e.stopPropagation();
+                      if (suppressClickRef.current) return;
                       onSelectChar(card.charId);
                     }}
                     onKeyDown={(e) => {
@@ -507,6 +812,53 @@ export function AncestryTree({
             })}
           </div>
         </div>
+
+        {/* Floating Mobile Pan/Zoom Controls */}
+        {isMobile && !selectedCharId && (
+          <div
+            className="mobile-canvas-controls"
+            role="group"
+            aria-label="Controles de zoom y vista"
+          >
+            <button
+              type="button"
+              className="canvas-ctrl-btn"
+              onClick={() => handleZoomBy(1.25)}
+              title="Acercar"
+              aria-label="Acercar"
+            >
+              <Plus size={16} />
+            </button>
+            <button
+              type="button"
+              className="canvas-ctrl-btn"
+              onClick={() => handleZoomBy(0.8)}
+              title="Alejar"
+              aria-label="Alejar"
+            >
+              <Minus size={16} />
+            </button>
+            <div className="canvas-ctrl-divider" />
+            <button
+              type="button"
+              className="canvas-ctrl-btn"
+              onClick={() => animateCameraTo(getFitAllCamera())}
+              title="Ver árbol completo"
+              aria-label="Ver árbol completo"
+            >
+              <Maximize2 size={15} />
+            </button>
+            <button
+              type="button"
+              className="canvas-ctrl-btn accent"
+              onClick={() => animateCameraTo(getRootFocusCamera())}
+              title="Centrar en Elros y Elrond"
+              aria-label="Centrar en Elros y Elrond"
+            >
+              <LocateFixed size={15} />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Slim Bottom Legend & Status Strip */}

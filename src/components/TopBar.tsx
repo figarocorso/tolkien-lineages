@@ -6,6 +6,7 @@ import {
   Sparkles,
   Trees,
   Lock,
+  X,
 } from "lucide-react";
 import type { TreeMenuOption } from "../types";
 import type { LayoutMode } from "../utils/treeLayout";
@@ -56,6 +57,7 @@ interface TopBarProps {
   visibleCount: number;
   totalCount: number;
   searchQuery: string;
+  matchCount: number;
   onSearchChange: (q: string) => void;
   onOpenAttribution: () => void;
 }
@@ -68,11 +70,14 @@ export function TopBar({
   visibleCount,
   totalCount,
   searchQuery,
+  matchCount,
   onSearchChange,
   onOpenAttribution,
 }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const mobileSearchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -84,6 +89,12 @@ export function TopBar({
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      mobileSearchInputRef.current?.focus();
+    }
+  }, [mobileSearchOpen]);
+
   return (
     <header className="topbar">
       <div className="topbar-left">
@@ -91,7 +102,7 @@ export function TopBar({
           <span className="brand-icon" aria-hidden="true">
             <Sparkles size={17} />
           </span>
-          <div>
+          <div className="brand-text">
             <div className="brand-name">Areion Lineages</div>
             <div className="brand-sub">Genealogía de la Tierra Media</div>
           </div>
@@ -105,8 +116,11 @@ export function TopBar({
             aria-expanded={menuOpen}
           >
             <Trees size={15} className="tree-selector-icon" />
-            <span className="tree-selector-title">
+            <span className="tree-selector-title tree-title-desktop">
               Ascendencia de Elros y Elrond
+            </span>
+            <span className="tree-selector-title tree-title-mobile">
+              Elros y Elrond
             </span>
             <ChevronDown
               size={15}
@@ -150,11 +164,64 @@ export function TopBar({
             </div>
           )}
         </div>
+
+        {/* Mobile-only compact action buttons in row 1 */}
+        <div className="mobile-top-actions">
+          <button
+            type="button"
+            className={`icon-btn ${searchQuery ? "active" : ""}`}
+            onClick={() => setMobileSearchOpen((o) => !o)}
+            title="Buscar ancestro"
+            aria-label="Buscar ancestro"
+          >
+            <Search size={16} />
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onOpenAttribution}
+            title="Fuentes, licencia y sistema de pesos"
+            aria-label="Fuentes y licencia"
+          >
+            <Info size={16} />
+          </button>
+        </div>
       </div>
+
+      {/* Mobile expandable search row */}
+      {mobileSearchOpen && (
+        <div className="mobile-search-bar">
+          <Search size={15} className="mobile-search-icon" />
+          <input
+            ref={mobileSearchInputRef}
+            type="search"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Buscar ancestro (ej. Beren, Finwë)..."
+            aria-label="Buscar ancestro"
+          />
+          {searchQuery.trim() && (
+            <span className="mobile-search-count">
+              {matchCount}
+            </span>
+          )}
+          <button
+            type="button"
+            className="mobile-search-close"
+            onClick={() => {
+              onSearchChange("");
+              setMobileSearchOpen(false);
+            }}
+            aria-label="Cerrar búsqueda"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
 
       <div className="topbar-center">
         <div
-          className="weight-segmented"
+          className="weight-segmented weight-presets"
           role="group"
           aria-label="Nivel de detalle por peso de personaje"
         >
@@ -171,7 +238,7 @@ export function TopBar({
           ))}
         </div>
         <div
-          className="weight-segmented"
+          className="weight-segmented layout-mode-segmented"
           role="group"
           aria-label="Modo de distribución"
         >

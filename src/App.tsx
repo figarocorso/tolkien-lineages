@@ -6,8 +6,25 @@ import {
 } from "./utils/treeLayout";
 import { TopBar } from "./components/TopBar";
 import { AncestryTree } from "./components/AncestryTree";
+import { MobileLineageView } from "./components/MobileLineageView";
 import { CharacterDrawer } from "./components/CharacterDrawer";
 import { AttributionModal } from "./components/AttributionModal";
+
+function useIsMobile(breakpoint = 768): boolean {
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth <= breakpoint : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [breakpoint]);
+
+  return isMobile;
+}
 
 export function App() {
   const [treeData, setTreeData] = useState<AncestryTreeData | null>(null);
@@ -20,6 +37,7 @@ export function App() {
   const [selectedCharId, setSelectedCharId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [attributionOpen, setAttributionOpen] = useState<boolean>(false);
+  const isMobile = useIsMobile(768);
 
   useEffect(() => {
     fetch("./data/elros-elrond-ancestry.json")
@@ -112,25 +130,37 @@ export function App() {
         visibleCount={layout.visibleCount}
         totalCount={treeData.stats.totalCharacters}
         searchQuery={searchQuery}
+        matchCount={highlightedIds.size}
         onSearchChange={setSearchQuery}
         onOpenAttribution={() => setAttributionOpen(true)}
       />
 
       <main className="app-main">
-        <AncestryTree
-          treeData={treeData}
-          minWeight={minWeight}
-          layoutMode={layoutMode}
-          manualOverrides={manualOverrides}
-          allNodes={treeData.nodes}
-          selectedCharId={selectedCharId}
-          highlightedIds={highlightedIds}
-          onSelectChar={setSelectedCharId}
-          onClearSelection={() => setSelectedCharId(null)}
-          onToggleBranch={handleToggleBranch}
-          onResetBranches={handleResetBranches}
-          hasManualOverrides={Object.keys(manualOverrides).length > 0}
-        />
+        {isMobile ? (
+          <MobileLineageView
+            treeData={treeData}
+            minWeight={minWeight}
+            selectedCharId={selectedCharId}
+            highlightedIds={highlightedIds}
+            onSelectChar={setSelectedCharId}
+            onClearSelection={() => setSelectedCharId(null)}
+          />
+        ) : (
+          <AncestryTree
+            treeData={treeData}
+            minWeight={minWeight}
+            layoutMode={layoutMode}
+            manualOverrides={manualOverrides}
+            allNodes={treeData.nodes}
+            selectedCharId={selectedCharId}
+            highlightedIds={highlightedIds}
+            onSelectChar={setSelectedCharId}
+            onClearSelection={() => setSelectedCharId(null)}
+            onToggleBranch={handleToggleBranch}
+            onResetBranches={handleResetBranches}
+            hasManualOverrides={Object.keys(manualOverrides).length > 0}
+          />
+        )}
 
         <CharacterDrawer
           character={selectedCharacter}

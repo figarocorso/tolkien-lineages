@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { X, ExternalLink, Calendar, Crown, Users, Star } from "lucide-react";
 import type { CharacterNode } from "../types";
 import { getHouseStyle, getWeightLabel } from "../utils/houseTheme";
@@ -15,6 +16,17 @@ export function CharacterDrawer({
   onClose,
   onSelectChar,
 }: CharacterDrawerProps) {
+  const [sheetExpanded, setSheetExpanded] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const dragStartYRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setSheetExpanded(false);
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [character?.id]);
+
   if (!character) return null;
 
   const style = getHouseStyle(character.group);
@@ -28,12 +40,46 @@ export function CharacterDrawer({
     .map((id) => allNodes[id])
     .filter(Boolean);
 
+  const handleSheetPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    dragStartYRef.current = e.clientY;
+  };
+
+  const handleSheetPointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (dragStartYRef.current === null) return;
+    const dy = e.clientY - dragStartYRef.current;
+    dragStartYRef.current = null;
+    if (dy > 55) {
+      if (sheetExpanded) {
+        setSheetExpanded(false);
+      } else {
+        onClose();
+      }
+    } else if (dy < -40) {
+      setSheetExpanded(true);
+    } else {
+      setSheetExpanded((prev) => !prev);
+    }
+  };
+
   return (
-    <aside className="drawer" aria-label={`Ficha de ${character.name}`}>
+    <aside
+      className={`drawer ${sheetExpanded ? "sheet-expanded" : ""}`}
+      aria-label={`Ficha de ${character.name}`}
+    >
       <div
         className="drawer-accent"
         style={{ backgroundColor: style.accent }}
       />
+
+      <button
+        type="button"
+        className="sheet-handle-bar"
+        onPointerDown={handleSheetPointerDown}
+        onPointerUp={handleSheetPointerUp}
+        aria-label={sheetExpanded ? "Reducir ficha" : "Ampliar ficha"}
+      >
+        <span className="sheet-handle-pill" />
+      </button>
 
       <div className="drawer-header">
         <div>
@@ -63,7 +109,7 @@ export function CharacterDrawer({
         </button>
       </div>
 
-      <div className="drawer-body">
+      <div className="drawer-body" ref={bodyRef}>
         {/* Weight indicator */}
         <div className="drawer-stat-row">
           <div className="drawer-stat">
