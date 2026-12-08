@@ -1,34 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
-import type { AncestryTreeData } from "./types";
+import { AttributionModal } from "./components/AttributionModal";
+import { AncestryTree } from "./components/AncestryTree";
+import { CharacterDrawer } from "./components/CharacterDrawer";
+import { MobileLineageView } from "./components/MobileLineageView";
+import { TopBar } from "./components/TopBar";
+import { DEFAULT_TREE_ID, getTreeDefinition } from "./config/trees";
+import { useIsMobile } from "./hooks/useIsMobile";
+import { useTreeData } from "./hooks/useTreeData";
 import {
   computeAncestryLayout,
+  searchCharacters,
   type LayoutMode,
-} from "./utils/treeLayout";
-import { TopBar } from "./components/TopBar";
-import { AncestryTree } from "./components/AncestryTree";
-import { MobileLineageView } from "./components/MobileLineageView";
-import { CharacterDrawer } from "./components/CharacterDrawer";
-import { AttributionModal } from "./components/AttributionModal";
-
-function useIsMobile(breakpoint = 768): boolean {
-  const [isMobile, setIsMobile] = useState<boolean>(() =>
-    typeof window !== "undefined" ? window.innerWidth <= breakpoint : false
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, [breakpoint]);
-
-  return isMobile;
-}
+} from "./layout";
 
 export function App() {
-  const [treeData, setTreeData] = useState<AncestryTreeData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [activeTreeId, setActiveTreeId] = useState<string>(DEFAULT_TREE_ID);
+  const { treeData, error } = useTreeData(activeTreeId);
   const [minWeight, setMinWeight] = useState<number>(3);
   const [layoutMode, setLayoutMode] = useState<LayoutMode>("couples");
   const [manualOverrides, setManualOverrides] = useState<
@@ -37,44 +24,33 @@ export function App() {
   const [selectedCharId, setSelectedCharId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [attributionOpen, setAttributionOpen] = useState<boolean>(false);
-  const isMobile = useIsMobile(768);
+  const isMobile = useIsMobile();
+
+  const activeTree = getTreeDefinition(activeTreeId);
 
   useEffect(() => {
-    fetch("./data/elros-elrond-ancestry.json")
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data: AncestryTreeData) => {
-        setTreeData(data);
-        setMinWeight(data.defaultMinWeight ?? 3);
-      })
-      .catch((err) => {
-        setError(String(err));
-      });
-  }, []);
+    if (!treeData) return;
+    setMinWeight(treeData.defaultMinWeight ?? 3);
+    setManualOverrides({});
+    setSelectedCharId(null);
+    setSearchQuery("");
+  }, [treeData]);
 
-  const layout = useMemo(() => {
-    if (!treeData) return null;
+  const visibleCount = useMemo(() => {
+    if (!treeData) return 0;
     return computeAncestryLayout(
       treeData,
       minWeight,
       manualOverrides,
       undefined,
       layoutMode
-    );
+    ).visibleCount;
   }, [treeData, minWeight, manualOverrides, layoutMode]);
 
-  const highlightedIds = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q || !treeData) return new Set<string>();
-    const matches = new Set<string>();
-    for (const node of Object.values(treeData.nodes)) {
-      const hay = `${node.name} ${node.aka || ""} ${node.title || ""} ${node.roleTag || ""} ${node.groupLabel}`.toLowerCase();
-      if (hay.includes(q)) matches.add(node.id);
-    }
-    return matches;
-  }, [searchQuery, treeData]);
+  const highlightedIds = useMemo(
+    () => (treeData ? searchCharacters(searchQuery, treeData.nodes) : new Set<string>()),
+    [searchQuery, treeData]
+  );
 
   const handleChangeMinWeight = (w: number) => {
     setMinWeight(w);
@@ -91,10 +67,6 @@ export function App() {
     }));
   };
 
-  const handleResetBranches = () => {
-    setManualOverrides({});
-  };
-
   if (error) {
     return (
       <div className="state-screen">
@@ -107,7 +79,7 @@ export function App() {
     );
   }
 
-  if (!treeData || !layout) {
+  if (!treeData) {
     return (
       <div className="state-screen">
         <div className="spinner" />
@@ -123,11 +95,13 @@ export function App() {
   return (
     <div className="app-shell">
       <TopBar
+        activeTree={activeTree}
+        onSelectTree={setActiveTreeId}
         minWeight={minWeight}
         onChangeMinWeight={handleChangeMinWeight}
         layoutMode={layoutMode}
         onChangeLayoutMode={setLayoutMode}
-        visibleCount={layout.visibleCount}
+        visibleCount={visibleCount}
         totalCount={treeData.stats.totalCharacters}
         searchQuery={searchQuery}
         matchCount={highlightedIds.size}
@@ -157,7 +131,7 @@ export function App() {
             onSelectChar={setSelectedCharId}
             onClearSelection={() => setSelectedCharId(null)}
             onToggleBranch={handleToggleBranch}
-            onResetBranches={handleResetBranches}
+            onResetBranches={() => setManualOverrides({})}
             hasManualOverrides={Object.keys(manualOverrides).length > 0}
           />
         )}

@@ -124,7 +124,7 @@ export function CharacterDrawer({
             <span className="drawer-stat-label">Generación</span>
             <span className="drawer-stat-value">
               {character.generation === 0
-                ? "Raíz (Elros y Elrond)"
+                ? "Raíz del árbol"
                 : `-${character.generation} hacia la antigüedad`}
             </span>
           </div>

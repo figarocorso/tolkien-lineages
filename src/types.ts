@@ -58,11 +58,3 @@ export interface AncestryTreeData {
   };
   nodes: Record<string, CharacterNode>;
 }
-
-export interface TreeMenuOption {
-  id: string;
-  title: string;
-  subtitle: string;
-  badge?: string;
-  available: boolean;
-}

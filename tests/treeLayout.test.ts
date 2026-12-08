@@ -4,9 +4,12 @@ import { describe, expect, it } from "vitest";
 import type { AncestryTreeData } from "../src/types";
 import {
   CARD_W,
+  buildMobileLadderLevels,
   computeAncestryLayout,
   computeRelatedLineage,
-} from "../src/utils/treeLayout";
+  findPathToAncestor,
+  getEdgeHighlight,
+} from "../src/layout";
 
 const treeData: AncestryTreeData = JSON.parse(
   fs.readFileSync(
@@ -15,7 +18,9 @@ const treeData: AncestryTreeData = JSON.parse(
   )
 );
 
-function assertNoOverlaps(cards: ReturnType<typeof computeAncestryLayout>["cards"]) {
+function assertNoOverlaps(
+  cards: ReturnType<typeof computeAncestryLayout>["cards"]
+) {
   const byDepth = new Map<number, typeof cards>();
   for (const c of cards) {
     const list = byDepth.get(c.depth) || [];
@@ -109,5 +114,35 @@ describe("computeAncestryLayout", () => {
     ]);
     expect(rel.all.has("luthien")).toBe(false);
     expect(rel.all.has("dior")).toBe(false);
+  });
+
+  it("highlights root stem as ancestor for root twins and descendant for ancestors", () => {
+    const layout = computeAncestryLayout(treeData, 3, {}, undefined, "couples");
+    const rootStem = layout.edges.find((e) => e.id === "root-stem")!;
+    const rootRel = computeRelatedLineage("elrond", treeData.nodes);
+    const ancRel = computeRelatedLineage("turgon", treeData.nodes);
+
+    expect(getEdgeHighlight(rootStem, rootRel, treeData.rootPair.ids)).toBe(
+      "ancestor"
+    );
+    expect(getEdgeHighlight(rootStem, ancRel, treeData.rootPair.ids)).toBe(
+      "descendant"
+    );
+  });
+});
+
+describe("mobile ladder", () => {
+  it("builds a valid upward couple ladder from Elrond & Elros", () => {
+    const levels = buildMobileLadderLevels(treeData, 3, {}, new Set());
+    expect(levels.length).toBeGreaterThanOrEqual(4);
+    expect(levels[0].depth).toBe(0);
+    expect(levels[0].cards.map((c) => c.id)).toEqual(["elrond", "elros"]);
+    expect(levels[1].cards.map((c) => c.id)).toEqual(["earendil", "elwing"]);
+  });
+
+  it("finds shortest path to distant ancestors for search auto-routing", () => {
+    const path = findPathToAncestor("luthien", treeData);
+    expect(path).toEqual(["elwing", "dior", "luthien"]);
+    expect(findPathToAncestor("elrond", treeData)).toEqual([]);
   });
 });

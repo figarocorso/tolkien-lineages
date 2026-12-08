@@ -1,55 +1,29 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Info,
+  Lock,
   Search,
   Sparkles,
   Trees,
-  Lock,
   X,
 } from "lucide-react";
-import type { TreeMenuOption } from "../types";
-import type { LayoutMode } from "../utils/treeLayout";
-
-const TREE_MENU_OPTIONS: TreeMenuOption[] = [
-  {
-    id: "elros-elrond-ancestry",
-    title: "Ascendencia de Elros y Elrond",
-    subtitle: "Hacia la antigüedad · Padre y madre",
-    badge: "Activo",
-    available: true,
-  },
-  {
-    id: "lotr-movies",
-    title: "El Señor de los Anillos (Películas)",
-    subtitle: "Aragorn, Arwen, Frodo y la Comunidad",
-    badge: "Próximamente",
-    available: false,
-  },
-  {
-    id: "rings-of-power",
-    title: "Los Anillos de Poder (Serie)",
-    subtitle: "Galadriel, Elrond, Númenor y Celebrimbor",
-    badge: "Próximamente",
-    available: false,
-  },
-  {
-    id: "house-of-finwe",
-    title: "Casa de Finwë y Galadriel",
-    subtitle: "Los Noldor y los Silmarils",
-    badge: "Próximamente",
-    available: false,
-  },
-];
+import {
+  TREE_CATALOG,
+  type TreeDefinition,
+} from "../config/trees";
+import type { LayoutMode } from "../layout";
 
 const WEIGHT_PRESETS = [
   { value: 4, label: "Leyendas", hint: "Peso 4+" },
   { value: 3, label: "Esencial", hint: "Peso 3+" },
   { value: 2, label: "Detalle", hint: "Peso 2+" },
-  { value: 1, label: "Completo", hint: "Todos (50)" },
+  { value: 1, label: "Completo", hint: "Todos" },
 ];
 
 interface TopBarProps {
+  activeTree: TreeDefinition;
+  onSelectTree: (treeId: string) => void;
   minWeight: number;
   onChangeMinWeight: (w: number) => void;
   layoutMode: LayoutMode;
@@ -63,6 +37,8 @@ interface TopBarProps {
 }
 
 export function TopBar({
+  activeTree,
+  onSelectTree,
   minWeight,
   onChangeMinWeight,
   layoutMode,
@@ -117,10 +93,10 @@ export function TopBar({
           >
             <Trees size={15} className="tree-selector-icon" />
             <span className="tree-selector-title tree-title-desktop">
-              Ascendencia de Elros y Elrond
+              {activeTree.title}
             </span>
             <span className="tree-selector-title tree-title-mobile">
-              Elros y Elrond
+              {activeTree.shortTitle}
             </span>
             <ChevronDown
               size={15}
@@ -133,34 +109,43 @@ export function TopBar({
               <div className="tree-dropdown-header">
                 Árboles genealógicos curados
               </div>
-              {TREE_MENU_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  disabled={!opt.available}
-                  className={`tree-dropdown-item ${opt.available ? "active" : "disabled"}`}
-                  onClick={() => {
-                    if (opt.available) setMenuOpen(false);
-                  }}
-                >
-                  <div className="tree-dropdown-item-main">
-                    <span className="tree-dropdown-item-title">
-                      {!opt.available && <Lock size={12} />}
-                      {opt.title}
-                    </span>
-                    <span className="tree-dropdown-item-sub">
-                      {opt.subtitle}
-                    </span>
-                  </div>
-                  {opt.badge && (
-                    <span
-                      className={`tree-dropdown-badge ${opt.available ? "live" : "soon"}`}
-                    >
-                      {opt.badge}
-                    </span>
-                  )}
-                </button>
-              ))}
+              {TREE_CATALOG.map((opt) => {
+                const isSelected = opt.id === activeTree.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={!opt.available}
+                    className={`tree-dropdown-item ${
+                      isSelected ? "active" : ""
+                    } ${opt.available ? "" : "disabled"}`}
+                    onClick={() => {
+                      if (!opt.available) return;
+                      onSelectTree(opt.id);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    <div className="tree-dropdown-item-main">
+                      <span className="tree-dropdown-item-title">
+                        {!opt.available && <Lock size={12} />}
+                        {opt.title}
+                      </span>
+                      <span className="tree-dropdown-item-sub">
+                        {opt.subtitle}
+                      </span>
+                    </div>
+                    {opt.badge && (
+                      <span
+                        className={`tree-dropdown-badge ${
+                          opt.available ? "live" : "soon"
+                        }`}
+                      >
+                        {opt.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -188,7 +173,6 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Mobile expandable search row */}
       {mobileSearchOpen && (
         <div className="mobile-search-bar">
           <Search size={15} className="mobile-search-icon" />
@@ -201,9 +185,7 @@ export function TopBar({
             aria-label="Buscar ancestro"
           />
           {searchQuery.trim() && (
-            <span className="mobile-search-count">
-              {matchCount}
-            </span>
+            <span className="mobile-search-count">{matchCount}</span>
           )}
           <button
             type="button"
@@ -231,7 +213,11 @@ export function TopBar({
               type="button"
               className={`weight-btn ${minWeight === preset.value ? "active" : ""}`}
               onClick={() => onChangeMinWeight(preset.value)}
-              title={preset.hint}
+              title={
+                preset.value === 1
+                  ? `${preset.hint} (${totalCount})`
+                  : preset.hint
+              }
             >
               {preset.label}
             </button>

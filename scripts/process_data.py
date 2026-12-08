@@ -7,8 +7,8 @@ Reads:
 
 Writes:
   - data/processed/characters.json
-  - data/processed/trees/elros-elrond-ancestry.json
-  - public/data/elros-elrond-ancestry.json
+  - data/processed/trees/<tree-id>.json
+  - public/data/<tree-id>.json
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 from collections import deque
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -27,6 +28,13 @@ WEIGHTS_PATH = ROOT / "data" / "weights.json"
 PROCESSED_DIR = ROOT / "data" / "processed"
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
 
+SOURCE_META = {
+    "name": "Peoples of Middle-earth (thelegendarium.app) and its contributors",
+    "repo": "https://github.com/ajbates93/tolkien-legendarium",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+}
+
 AGE_MAP = {
     "Y": "YT",
     "F": "FA",
@@ -36,6 +44,33 @@ AGE_MAP = {
 }
 
 DATE_TOKEN_RE = re.compile(r"^(Fo|[YFST])(\d+)$")
+
+
+@dataclass(frozen=True)
+class AncestryTreeSpec:
+    id: str
+    title: str
+    subtitle: str
+    root_ids: list[str]
+    root_label: str
+    root_parent_ids: list[str]
+    default_min_weight: int = 3
+
+
+TREE_SPECS: list[AncestryTreeSpec] = [
+    AncestryTreeSpec(
+        id="elros-elrond-ancestry",
+        title="Ascendencia de Elros y Elrond",
+        subtitle=(
+            "Hacia la antigüedad por rama paterna y materna — desde los Peredhil "
+            "hasta los reyes de los Noldor, los Sindar, los Edain y los Maiar."
+        ),
+        root_ids=["elrond", "elros"],
+        root_label="Los gemelos Peredhil (Medio-elfos)",
+        root_parent_ids=["earendil", "elwing"],
+        default_min_weight=3,
+    ),
+]
 
 
 def read_json(path: Path) -> Any:
@@ -92,7 +127,8 @@ def build_wiki_links(
     }
 
 
-def process_all() -> dict[str, Any]:
+def load_character_graph() -> tuple[dict[str, dict[str, Any]], dict[str, list[str]]]:
+    """Loads raw legendarium files + curated weights into a normalized character map."""
     raw_people: list[dict[str, Any]] = read_json(RAW_DIR / "people.json")
     raw_links: dict[str, Any] = read_json(RAW_DIR / "links.json")
     raw_dates: dict[str, str] = read_json(RAW_DIR / "dates.json")
@@ -107,12 +143,10 @@ def process_all() -> dict[str, Any]:
     children_map: dict[str, set[str]] = {}
     spouses_map: dict[str, set[str]] = {}
 
-    all_families = [
+    for fam in [
         *raw_links.get("families", []),
         *raw_links.get("hiddenFamilies", []),
-    ]
-
-    for fam in all_families:
+    ]:
         parents = fam.get("p", [])
         children = fam.get("c", [])
         if len(parents) == 2:
@@ -174,34 +208,19 @@ def process_all() -> dict[str, Any]:
             return (1, cid)
         return (2, cid)
 
-    for c in characters_by_id.values():
-        c["parents"].sort(key=parent_sort_key)
+    for char in characters_by_id.values():
+        char["parents"].sort(key=parent_sort_key)
 
-    source_meta = {
-        "name": "Peoples of Middle-earth (thelegendarium.app) and its contributors",
-        "repo": "https://github.com/ajbates93/tolkien-legendarium",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    }
+    return characters_by_id, groups_map
 
-    write_json(
-        PROCESSED_DIR / "characters.json",
-        {
-            "meta": {
-                "generatedAt": datetime.now(timezone.utc).isoformat(),
-                "totalCharacters": len(characters_by_id),
-                "source": source_meta,
-            },
-            "groups": groups_map,
-            "characters": characters_by_id,
-        },
-    )
 
-    # Extract Elros & Elrond upward ancestry subgraph
-    root_ids = ["elrond", "elros"]
+def build_ancestry_tree(
+    characters_by_id: dict[str, dict[str, Any]], spec: AncestryTreeSpec
+) -> dict[str, Any]:
+    """Extracts an upward ancestry subgraph starting from `spec.root_ids`."""
     ancestry_ids: set[str] = set()
     generation_by_id: dict[str, int] = {}
-    queue: deque[tuple[str, int]] = deque((rid, 0) for rid in root_ids)
+    queue: deque[tuple[str, int]] = deque((rid, 0) for rid in spec.root_ids)
 
     while queue:
         cid, gen = queue.popleft()
@@ -244,48 +263,73 @@ def process_all() -> dict[str, Any]:
         for w in range(1, 6)
     }
 
-    tree_payload = {
-        "id": "elros-elrond-ancestry",
-        "title": "Ascendencia de Elros y Elrond",
-        "subtitle": (
-            "Hacia la antigüedad por rama paterna y materna — desde los Peredhil "
-            "hasta los reyes de los Noldor, los Sindar, los Edain y los Maiar."
-        ),
+    return {
+        "id": spec.id,
+        "title": spec.title,
+        "subtitle": spec.subtitle,
         "direction": "ancestors-up",
         "rootPair": {
-            "ids": ["elrond", "elros"],
-            "label": "Los gemelos Peredhil (Medio-elfos)",
-            "parentIds": ["earendil", "elwing"],
+            "ids": spec.root_ids,
+            "label": spec.root_label,
+            "parentIds": spec.root_parent_ids,
         },
-        "defaultMinWeight": 3,
+        "defaultMinWeight": spec.default_min_weight,
         "stats": {
             "totalCharacters": len(ancestry_ids),
             "maxGeneration": max(generation_by_id.values(), default=0),
             "byWeight": by_weight,
         },
-        "source": source_meta,
+        "source": SOURCE_META,
         "nodes": ancestry_nodes,
     }
 
-    write_json(PROCESSED_DIR / "trees" / "elros-elrond-ancestry.json", tree_payload)
-    write_json(PUBLIC_DATA_DIR / "elros-elrond-ancestry.json", tree_payload)
 
+def process_all() -> dict[str, Any]:
+    characters_by_id, groups_map = load_character_graph()
+
+    write_json(
+        PROCESSED_DIR / "characters.json",
+        {
+            "meta": {
+                "generatedAt": datetime.now(timezone.utc).isoformat(),
+                "totalCharacters": len(characters_by_id),
+                "source": SOURCE_META,
+            },
+            "groups": groups_map,
+            "characters": characters_by_id,
+        },
+    )
+
+    trees_summary: dict[str, dict[str, Any]] = {}
+    for spec in TREE_SPECS:
+        payload = build_ancestry_tree(characters_by_id, spec)
+        write_json(PROCESSED_DIR / "trees" / f"{spec.id}.json", payload)
+        write_json(PUBLIC_DATA_DIR / f"{spec.id}.json", payload)
+        trees_summary[spec.id] = {
+            "characters": payload["stats"]["totalCharacters"],
+            "generations": payload["stats"]["maxGeneration"] + 1,
+            "byWeight": payload["stats"]["byWeight"],
+        }
+
+    primary = trees_summary["elros-elrond-ancestry"]
     return {
         "totalCharacters": len(characters_by_id),
-        "ancestryCharacters": len(ancestry_ids),
-        "generations": tree_payload["stats"]["maxGeneration"] + 1,
-        "byWeight": by_weight,
+        "ancestryCharacters": primary["characters"],
+        "generations": primary["generations"],
+        "byWeight": primary["byWeight"],
+        "trees": trees_summary,
     }
 
 
 def main() -> None:
     summary = process_all()
     print(f"Processed {summary['totalCharacters']} total characters.")
-    print(
-        f"Built Elros & Elrond ancestry tree: {summary['ancestryCharacters']} "
-        f"ancestors across {summary['generations']} generations."
-    )
-    print("Weight distribution:", summary["byWeight"])
+    for tree_id, stats in summary["trees"].items():
+        print(
+            f"Built {tree_id}: {stats['characters']} characters "
+            f"across {stats['generations']} generations."
+        )
+        print("  Weight distribution:", stats["byWeight"])
 
 
 if __name__ == "__main__":

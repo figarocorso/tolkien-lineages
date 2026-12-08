@@ -1,0 +1,138 @@
+import type { AncestryTreeData, CharacterNode } from "../types";
+import { getGenerationLabel, isAutoExpanded } from "./lineage";
+
+export type LadderSourceSlot = "center" | "left" | "right";
+
+export interface MobileGenerationLevel {
+  depth: number;
+  label: string;
+  fromName: string | null;
+  sourceSlot: LadderSourceSlot;
+  cards: CharacterNode[];
+  activeIndex: number | null;
+}
+
+/**
+ * Picks the most recognizable / highest-weight parent in a couple as the
+ * default active climb branch when the user hasn't manually chosen one.
+ */
+export function pickDefaultActiveIndex(
+  cards: CharacterNode[],
+  nodes: Record<string, CharacterNode>,
+  minWeight: number
+): number | null {
+  let bestIdx: number | null = null;
+  let bestScore = -1;
+
+  cards.forEach((c, idx) => {
+    const validParents = c.parents.filter((pid) => Boolean(nodes[pid]));
+    if (validParents.length === 0) return;
+    const autoExp = isAutoExpanded(c, nodes, minWeight);
+    const maxParentWeight = Math.max(
+      ...validParents.map((pid) => nodes[pid]?.weight ?? 1)
+    );
+    const score =
+      (autoExp ? 100 : 0) +
+      c.weight * 10 +
+      maxParentWeight * 3 +
+      Math.min(c.ancestorsCount, 20) * 0.1;
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = idx;
+    }
+  });
+
+  return bestIdx;
+}
+
+/**
+ * Builds the ordered list of mobile generation levels from depth 0 (Raíz)
+ * climbing upward into antiquity along the active couple ladder.
+ */
+export function buildMobileLadderLevels(
+  treeData: AncestryTreeData,
+  minWeight: number,
+  branchChoices: Record<number, string>,
+  forceExpandedIds: Set<string>
+): MobileGenerationLevel[] {
+  const { nodes, rootPair } = treeData;
+  const result: MobileGenerationLevel[] = [];
+
+  const rootCards: CharacterNode[] = rootPair.ids
+    .map((id) => nodes[id])
+    .filter((c): c is CharacterNode => Boolean(c));
+  if (rootCards.length === 0) return result;
+
+  result.push({
+    depth: 0,
+    label: getGenerationLabel(0, "mobile"),
+    fromName: null,
+    sourceSlot: "center",
+    cards: rootCards,
+    activeIndex: null,
+  });
+
+  const firstParents: CharacterNode[] = rootPair.parentIds
+    .map((pid) => nodes[pid])
+    .filter((c): c is CharacterNode => Boolean(c));
+  if (firstParents.length === 0) return result;
+
+  let currentCards = firstParents;
+  let depth = 1;
+  let fromName: string | null = rootCards.map((c) => c.name).join(" y ");
+  let sourceSlot: LadderSourceSlot = "center";
+
+  while (currentCards.length > 0 && depth <= 10) {
+    const chosenId = branchChoices[depth];
+    let activeIndex: number | null = null;
+
+    if (chosenId) {
+      const idx = currentCards.findIndex((c) => c.id === chosenId);
+      if (idx !== -1 && currentCards[idx].parents.some((p) => nodes[p])) {
+        activeIndex = idx;
+      }
+    }
+
+    if (activeIndex === null) {
+      activeIndex = pickDefaultActiveIndex(currentCards, nodes, minWeight);
+    }
+
+    let canClimb = false;
+    if (activeIndex !== null) {
+      const activeChar = currentCards[activeIndex];
+      canClimb =
+        isAutoExpanded(activeChar, nodes, minWeight) ||
+        forceExpandedIds.has(activeChar.id);
+    }
+
+    result.push({
+      depth,
+      label: getGenerationLabel(depth, "mobile"),
+      fromName,
+      sourceSlot,
+      cards: currentCards,
+      activeIndex: canClimb ? activeIndex : null,
+    });
+
+    if (!canClimb || activeIndex === null) break;
+
+    const activeChar = currentCards[activeIndex];
+    const nextParents = activeChar.parents
+      .map((pid) => nodes[pid])
+      .filter(Boolean);
+
+    if (nextParents.length === 0) break;
+
+    sourceSlot =
+      currentCards.length === 1
+        ? "center"
+        : activeIndex === 0
+          ? "left"
+          : "right";
+    fromName = activeChar.name;
+    currentCards = nextParents;
+    depth += 1;
+  }
+
+  return result;
+}
