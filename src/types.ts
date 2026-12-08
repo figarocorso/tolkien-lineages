@@ -15,13 +15,17 @@ export interface CharacterNode {
   aka: string | null;
   title: string | null;
   roleTag: string | null;
+  roleTagEn?: string | null;
   pruneHint: string | null;
+  pruneHintEn?: string | null;
   sex: "m" | "f" | null;
   group: string;
   groupLabel: string;
   groupSub: string;
   bio: string;
+  bioEn: string;
   tags: string[];
+  tagsEn?: string[];
   fate: string | null;
   dates: CharacterDates;
   weight: number;
@@ -32,17 +36,23 @@ export interface CharacterNode {
   generation: number;
   ancestorsCount: number;
   maxWeightAbove: number;
+  descendantsCount?: number;
+  maxWeightBelow?: number;
 }
 
 export interface AncestryTreeData {
   id: string;
   title: string;
+  titleEn?: string;
   subtitle: string;
-  direction: "ancestors-up";
+  subtitleEn?: string;
+  direction: "ancestors-up" | "descendants-down";
   rootPair: {
-    ids: [string, string];
+    ids: string[];
     label: string;
+    labelEn?: string;
     parentIds: string[];
+    relation?: "siblings" | "spouses" | "relatives" | "founder";
   };
   defaultMinWeight: number;
   stats: {

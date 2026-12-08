@@ -1,15 +1,25 @@
 import type { ReactNode } from "react";
-import { HOUSE_LEGEND_ITEMS } from "../utils/houseTheme";
+import { UI, type Lang } from "../i18n";
+import type { CharacterNode } from "../types";
+import { getLegendItemsForNodes } from "../utils/houseTheme";
 
 interface HouseLegendFooterProps {
+  nodes?: Record<string, CharacterNode>;
+  lang: Lang;
   actions?: ReactNode;
 }
 
-export function HouseLegendFooter({ actions }: HouseLegendFooterProps) {
+export function HouseLegendFooter({
+  nodes,
+  lang,
+  actions,
+}: HouseLegendFooterProps) {
+  const items = getLegendItemsForNodes(nodes, lang);
+
   return (
     <footer className="bottom-strip">
-      <div className="house-legend" aria-label="Leyenda de linajes">
-        {HOUSE_LEGEND_ITEMS.map((item) => (
+      <div className="house-legend" aria-label={UI[lang].legendAria}>
+        {items.map((item) => (
           <span key={item.group} className="legend-chip">
             <span
               className="legend-dot"

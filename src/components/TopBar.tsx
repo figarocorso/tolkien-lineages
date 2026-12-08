@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Info,
-  Lock,
   Search,
   Sparkles,
   Trees,
@@ -10,20 +9,22 @@ import {
 } from "lucide-react";
 import {
   TREE_CATALOG,
+  getTreeShortTitle,
+  getTreeSubtitle,
+  getTreeTitle,
   type TreeDefinition,
 } from "../config/trees";
+import { UI, type Lang } from "../i18n";
 import type { LayoutMode } from "../layout";
-
-const WEIGHT_PRESETS = [
-  { value: 4, label: "Leyendas", hint: "Peso 4+" },
-  { value: 3, label: "Esencial", hint: "Peso 3+" },
-  { value: 2, label: "Detalle", hint: "Peso 2+" },
-  { value: 1, label: "Completo", hint: "Todos" },
-];
+import type { AncestryTreeData } from "../types";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 interface TopBarProps {
   activeTree: TreeDefinition;
+  direction: AncestryTreeData["direction"];
   onSelectTree: (treeId: string) => void;
+  lang: Lang;
+  onChangeLang: (lang: Lang) => void;
   minWeight: number;
   onChangeMinWeight: (w: number) => void;
   layoutMode: LayoutMode;
@@ -38,7 +39,10 @@ interface TopBarProps {
 
 export function TopBar({
   activeTree,
+  direction,
   onSelectTree,
+  lang,
+  onChangeLang,
   minWeight,
   onChangeMinWeight,
   layoutMode,
@@ -54,6 +58,7 @@ export function TopBar({
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const mobileSearchInputRef = useRef<HTMLInputElement>(null);
+  const t = UI[lang];
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -80,7 +85,7 @@ export function TopBar({
           </span>
           <div className="brand-text">
             <div className="brand-name">Areion Lineages</div>
-            <div className="brand-sub">Genealogía de la Tierra Media</div>
+            <div className="brand-sub">{t.brandSub}</div>
           </div>
         </div>
 
@@ -93,10 +98,10 @@ export function TopBar({
           >
             <Trees size={15} className="tree-selector-icon" />
             <span className="tree-selector-title tree-title-desktop">
-              {activeTree.title}
+              {getTreeTitle(activeTree, lang)}
             </span>
             <span className="tree-selector-title tree-title-mobile">
-              {activeTree.shortTitle}
+              {getTreeShortTitle(activeTree, lang)}
             </span>
             <ChevronDown
               size={15}
@@ -106,41 +111,32 @@ export function TopBar({
 
           {menuOpen && (
             <div className="tree-dropdown" role="menu">
-              <div className="tree-dropdown-header">
-                Árboles genealógicos curados
-              </div>
+              <div className="tree-dropdown-header">{t.dropdownHeader}</div>
               {TREE_CATALOG.map((opt) => {
                 const isSelected = opt.id === activeTree.id;
                 return (
                   <button
                     key={opt.id}
                     type="button"
-                    disabled={!opt.available}
                     className={`tree-dropdown-item ${
                       isSelected ? "active" : ""
-                    } ${opt.available ? "" : "disabled"}`}
+                    }`}
                     onClick={() => {
-                      if (!opt.available) return;
                       onSelectTree(opt.id);
                       setMenuOpen(false);
                     }}
                   >
                     <div className="tree-dropdown-item-main">
                       <span className="tree-dropdown-item-title">
-                        {!opt.available && <Lock size={12} />}
-                        {opt.title}
+                        {getTreeTitle(opt, lang)}
                       </span>
                       <span className="tree-dropdown-item-sub">
-                        {opt.subtitle}
+                        {getTreeSubtitle(opt, lang)}
                       </span>
                     </div>
-                    {opt.badge && (
-                      <span
-                        className={`tree-dropdown-badge ${
-                          opt.available ? "live" : "soon"
-                        }`}
-                      >
-                        {opt.badge}
+                    {isSelected && (
+                      <span className="tree-dropdown-badge live">
+                        {t.activeBadge}
                       </span>
                     )}
                   </button>
@@ -152,12 +148,13 @@ export function TopBar({
 
         {/* Mobile-only compact action buttons in row 1 */}
         <div className="mobile-top-actions">
+          <LanguageSwitch lang={lang} onChangeLang={onChangeLang} compact />
           <button
             type="button"
             className={`icon-btn ${searchQuery ? "active" : ""}`}
             onClick={() => setMobileSearchOpen((o) => !o)}
-            title="Buscar ancestro"
-            aria-label="Buscar ancestro"
+            title={t.searchAria}
+            aria-label={t.searchAria}
           >
             <Search size={16} />
           </button>
@@ -165,8 +162,8 @@ export function TopBar({
             type="button"
             className="icon-btn"
             onClick={onOpenAttribution}
-            title="Fuentes, licencia y sistema de pesos"
-            aria-label="Fuentes y licencia"
+            title={t.infoTitle}
+            aria-label={t.infoAria}
           >
             <Info size={16} />
           </button>
@@ -181,8 +178,8 @@ export function TopBar({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Buscar ancestro (ej. Beren, Finwë)..."
-            aria-label="Buscar ancestro"
+            placeholder={t.searchPlaceholderMobile}
+            aria-label={t.searchAria}
           />
           {searchQuery.trim() && (
             <span className="mobile-search-count">{matchCount}</span>
@@ -194,7 +191,7 @@ export function TopBar({
               onSearchChange("");
               setMobileSearchOpen(false);
             }}
-            aria-label="Cerrar búsqueda"
+            aria-label={t.closeSearch}
           >
             <X size={16} />
           </button>
@@ -205,9 +202,9 @@ export function TopBar({
         <div
           className="weight-segmented weight-presets"
           role="group"
-          aria-label="Nivel de detalle por peso de personaje"
+          aria-label={t.weightGroupAria}
         >
-          {WEIGHT_PRESETS.map((preset) => (
+          {t.weightPresets.map((preset) => (
             <button
               key={preset.value}
               type="button"
@@ -223,29 +220,31 @@ export function TopBar({
             </button>
           ))}
         </div>
-        <div
-          className="weight-segmented layout-mode-segmented"
-          role="group"
-          aria-label="Modo de distribución"
-        >
-          <button
-            type="button"
-            className={`weight-btn ${layoutMode === "couples" ? "active" : ""}`}
-            onClick={() => onChangeLayoutMode("couples")}
-            title="Padre y madre siempre juntos"
+        {direction === "ancestors-up" && (
+          <div
+            className="weight-segmented layout-mode-segmented"
+            role="group"
+            aria-label={t.layoutGroupAria}
           >
-            Parejas
-          </button>
-          <button
-            type="button"
-            className={`weight-btn ${layoutMode === "branches" ? "active" : ""}`}
-            onClick={() => onChangeLayoutMode("branches")}
-            title="Ramas centradas sobre cada ancestro"
-          >
-            Ramas
-          </button>
-        </div>
-        <span className="node-counter" title="Personajes visibles en el árbol">
+            <button
+              type="button"
+              className={`weight-btn ${layoutMode === "couples" ? "active" : ""}`}
+              onClick={() => onChangeLayoutMode("couples")}
+              title={t.couplesHint}
+            >
+              {t.couplesMode}
+            </button>
+            <button
+              type="button"
+              className={`weight-btn ${layoutMode === "branches" ? "active" : ""}`}
+              onClick={() => onChangeLayoutMode("branches")}
+              title={t.branchesHint}
+            >
+              {t.branchesMode}
+            </button>
+          </div>
+        )}
+        <span className="node-counter" title={t.nodeCounterTitle}>
           {visibleCount} / {totalCount}
         </span>
       </div>
@@ -257,17 +256,19 @@ export function TopBar({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Buscar ancestro..."
-            aria-label="Buscar ancestro"
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchAria}
           />
         </div>
+
+        <LanguageSwitch lang={lang} onChangeLang={onChangeLang} />
 
         <button
           type="button"
           className="icon-btn"
           onClick={onOpenAttribution}
-          title="Fuentes, licencia y sistema de pesos"
-          aria-label="Fuentes y licencia"
+          title={t.infoTitle}
+          aria-label={t.infoAria}
         >
           <Info size={16} />
         </button>

@@ -1,0 +1,16 @@
+{
+  "$schema": "Spanish translations for character milestone & relic tags (original English tags are preserved as tagsEn).",
+  "tags": {
+    "Bearer of Nenya": "Portadora de Nenya",
+    "Bearer of Vilya": "Portador de Vilya",
+    "Bearer of the One Ring": "Portador del Anillo Único",
+    "Bore the Dragon-helm": "Portó el Yelmo-dragón",
+    "Calaquendi": "Calaquendi (Elfo de la Luz)",
+    "Maker of the Silmarils": "Creador de los Silmarils",
+    "Maker of the Three Rings": "Forjador de los Tres Anillos",
+    "Re-embodied": "Reencarnado en Aman",
+    "Returned from death": "Regresó de la muerte",
+    "Ring of Barahir": "Anillo de Barahir",
+    "37 generations": "37 generaciones"
+  }
+}

@@ -68,7 +68,8 @@ export function computeCoupledAncestryLayout(
     memberIds: string[],
     pathPrefix: string,
     depth: number,
-    inheritedSide: LineageSide
+    inheritedSide: LineageSide,
+    forceExpand = false
   ): CoupleUnit {
     const validIds = memberIds.filter((id) => Boolean(nodes[id]));
     const unitId = `${pathPrefix}[${validIds.join("+")}]`;
@@ -80,12 +81,18 @@ export function computeCoupledAncestryLayout(
       const hasParents = char.parents.length > 0;
       const defaultExp = isAutoExpanded(char, nodes, minWeight);
       const isExpanded = hasParents
-        ? manualOverrides[instanceId] !== undefined
-          ? manualOverrides[instanceId]
-          : defaultExp
+        ? forceExpand
+          ? true
+          : manualOverrides[instanceId] !== undefined
+            ? manualOverrides[instanceId]
+            : defaultExp
         : false;
       const side: LineageSide =
-        depth === 1 ? (idx === 0 ? "paternal" : "maternal") : inheritedSide;
+        depth === 0 || (depth === 1 && inheritedSide === "root")
+          ? idx === 0
+            ? "paternal"
+            : "maternal"
+          : inheritedSide;
       return { instanceId, charId, isExpanded, side };
     });
 
@@ -142,21 +149,59 @@ export function computeCoupledAncestryLayout(
     };
   }
 
-  for (const rid of rootPair.ids) {
-    occurrenceCounts[rid] = (occurrenceCounts[rid] || 0) + 1;
+  const hasSharedParents = rootPair.parentIds.length > 0;
+  const isSeparateRoots =
+    !hasSharedParents && rootPair.relation === "relatives";
+
+  if (hasSharedParents) {
+    for (const rid of rootPair.ids) {
+      occurrenceCounts[rid] = (occurrenceCounts[rid] || 0) + 1;
+    }
   }
 
-  const topRootCouple = buildCoupleUnit(rootPair.parentIds, "root", 1, "root");
+  let rootUnits: CoupleUnit[];
+  if (hasSharedParents) {
+    rootUnits = [buildCoupleUnit(rootPair.parentIds, "root", 1, "root")];
+  } else if (isSeparateRoots) {
+    const leftUnit = buildCoupleUnit(
+      [rootPair.ids[0]],
+      "root",
+      0,
+      "paternal",
+      true
+    );
+    const rightUnit = buildCoupleUnit(
+      [rootPair.ids[1]],
+      "root",
+      0,
+      "maternal",
+      true
+    );
+    const sep = computeMinSeparation(
+      leftUnit.contours,
+      rightUnit.contours,
+      CARD_W,
+      96,
+      MIN_COL_GAP + 36
+    );
+    leftUnit.relX = -sep / 2;
+    rightUnit.relX = sep / 2;
+    rootUnits = [leftUnit, rightUnit];
+  } else {
+    rootUnits = [buildCoupleUnit(rootPair.ids, "root", 0, "root", true)];
+  }
+
+  const topRootCouple = rootUnits[0];
 
   function assignRawX(unit: CoupleUnit, centerX: number) {
     unit.x = centerX + unit.relX;
     for (const pu of unit.parentUnits) assignRawX(pu.unit, unit.x);
   }
-  assignRawX(topRootCouple, 0);
+  for (const ru of rootUnits) assignRawX(ru, 0);
 
   const twinHalfSpan = CARD_W + COUPLE_GAP / 2;
-  let minX = -twinHalfSpan;
-  let maxX = twinHalfSpan;
+  let minX = isSeparateRoots ? Infinity : -twinHalfSpan;
+  let maxX = isSeparateRoots ? -Infinity : twinHalfSpan;
   let maxDepth = 0;
 
   function scanBounds(unit: CoupleUnit) {
@@ -165,96 +210,118 @@ export function computeCoupledAncestryLayout(
     if (unit.x + unit.unitWidth / 2 > maxX) maxX = unit.x + unit.unitWidth / 2;
     for (const pu of unit.parentUnits) scanBounds(pu.unit);
   }
-  scanBounds(topRootCouple);
+  for (const ru of rootUnits) scanBounds(ru);
 
   const shiftX = PAD_LEFT - minX;
   function applyShift(unit: CoupleUnit) {
     unit.x += shiftX;
     for (const pu of unit.parentUnits) applyShift(pu.unit);
   }
-  applyShift(topRootCouple);
+  for (const ru of rootUnits) applyShift(ru);
 
   const rootCenterX = shiftX;
   const depthToY = (depth: number) =>
     PAD_TOP + (maxDepth - depth) * levelH + CARD_H / 2;
 
   const rootY = depthToY(0);
-  const { cards: rootCards, leftTwinX, rightTwinX } = buildRootPairCards(
-    rootPair.ids,
-    nodes,
-    rootCenterX,
-    rootY
-  );
-  const cards: LayoutCard[] = [...rootCards];
+  const cards: LayoutCard[] = [];
   const edges: OrthogonalEdge[] = [];
   const joints: UnionJoint[] = [];
 
-  const [twinLeftId, twinRightId] = rootPair.ids;
-  const { edge: twinBracket, twinBusY } = buildTwinBracketEdge(
-    twinLeftId,
-    twinRightId,
-    leftTwinX,
-    rightTwinX,
-    rootY,
-    12
-  );
-  edges.push(twinBracket);
+  if (hasSharedParents) {
+    const { cards: rootCards, leftTwinX, rightTwinX } = buildRootPairCards(
+      rootPair.ids,
+      nodes,
+      rootCenterX,
+      rootY
+    );
+    cards.push(...rootCards);
 
-  const d1BottomY = depthToY(1) + CARD_H / 2;
-  const d1BusY = d1BottomY + 12;
-  if (topRootCouple.members.length === 2) {
-    const pLeftX = getMemberX(topRootCouple, 0);
-    const pRightX = getMemberX(topRootCouple, 1);
-    const pLeftId = topRootCouple.members[0].charId;
-    const pRightId = topRootCouple.members[1].charId;
+    const [twinLeftId, twinRightId] = rootPair.ids;
+    const { edge: twinBracket, twinBusY } = buildTwinBracketEdge(
+      twinLeftId,
+      twinRightId,
+      leftTwinX,
+      rightTwinX,
+      rootY,
+      12
+    );
+    edges.push(twinBracket);
 
-    joints.push({
-      id: "joint-root-parents",
-      x: topRootCouple.x,
-      y: d1BusY,
-      parentIds: [pLeftId, pRightId],
-      childId: twinLeftId,
-    });
+    const d1BottomY = depthToY(1) + CARD_H / 2;
+    const d1BusY = d1BottomY + 12;
+    if (topRootCouple.members.length === 2) {
+      const pLeftX = getMemberX(topRootCouple, 0);
+      const pRightX = getMemberX(topRootCouple, 1);
+      const pLeftId = topRootCouple.members[0].charId;
+      const pRightId = topRootCouple.members[1].charId;
+
+      joints.push({
+        id: "joint-root-parents",
+        x: topRootCouple.x,
+        y: d1BusY,
+        parentIds: [pLeftId, pRightId],
+        childId: twinLeftId,
+      });
+      edges.push({
+        id: "root-stem",
+        points: [
+          [rootCenterX, twinBusY],
+          [topRootCouple.x, d1BusY],
+        ],
+        kind: "lineage",
+        fromCharId: twinLeftId,
+        toCharIds: [pLeftId, pRightId],
+        side: "root",
+      });
+      edges.push({
+        id: "root-to-paternal",
+        points: [
+          [topRootCouple.x, d1BusY],
+          [pLeftX, d1BusY],
+          [pLeftX, d1BottomY],
+        ],
+        kind: "union",
+        fromCharId: twinLeftId,
+        toCharIds: [pLeftId],
+        side: "paternal",
+      });
+      edges.push({
+        id: "root-to-maternal",
+        points: [
+          [topRootCouple.x, d1BusY],
+          [pRightX, d1BusY],
+          [pRightX, d1BottomY],
+        ],
+        kind: "union",
+        fromCharId: twinRightId,
+        toCharIds: [pRightId],
+        side: "maternal",
+      });
+    }
+  } else if (
+    rootPair.relation === "spouses" &&
+    topRootCouple.members.length === 2
+  ) {
+    const leftX = getMemberX(topRootCouple, 0);
+    const rightX = getMemberX(topRootCouple, 1);
     edges.push({
-      id: "root-stem",
+      id: "root-spouse-bond",
       points: [
-        [rootCenterX, twinBusY],
-        [topRootCouple.x, d1BusY],
+        [leftX + CARD_W / 2, rootY],
+        [rightX - CARD_W / 2, rootY],
       ],
-      kind: "lineage",
-      fromCharId: twinLeftId,
-      toCharIds: [pLeftId, pRightId],
+      kind: "union",
+      fromCharId: topRootCouple.members[0].charId,
+      toCharIds: [topRootCouple.members[1].charId],
       side: "root",
-    });
-    edges.push({
-      id: "root-to-paternal",
-      points: [
-        [topRootCouple.x, d1BusY],
-        [pLeftX, d1BusY],
-        [pLeftX, d1BottomY],
-      ],
-      kind: "union",
-      fromCharId: twinLeftId,
-      toCharIds: [pLeftId],
-      side: "paternal",
-    });
-    edges.push({
-      id: "root-to-maternal",
-      points: [
-        [topRootCouple.x, d1BusY],
-        [pRightX, d1BusY],
-        [pRightX, d1BottomY],
-      ],
-      kind: "union",
-      fromCharId: twinRightId,
-      toCharIds: [pRightId],
-      side: "maternal",
     });
   }
 
   function collectUnit(unit: CoupleUnit, ancestorTrail: string[]) {
     const y = depthToY(unit.depth);
     const childTopY = y - CARD_H / 2;
+    const isRootUnit = unit.depth === 0;
 
     unit.members.forEach((m, idx) => {
       const char = nodes[m.charId];
@@ -265,11 +332,12 @@ export function computeCoupledAncestryLayout(
         x: getMemberX(unit, idx),
         y,
         depth: unit.depth,
-        side: m.side,
+        side: isRootUnit ? "root" : m.side,
         hasParents: char.parents.length > 0,
         isExpanded: m.isExpanded,
         hiddenAncestorsCount: m.isExpanded ? 0 : char.ancestorsCount,
         isDuplicate: (occurrenceCounts[m.charId] || 0) > 1,
+        isRootTwin: isRootUnit,
         lineageIds: [...ancestorTrail, m.charId],
       });
     });
@@ -369,7 +437,9 @@ export function computeCoupledAncestryLayout(
     }
   }
 
-  collectUnit(topRootCouple, [...rootPair.ids]);
+  for (const ru of rootUnits) {
+    collectUnit(ru, hasSharedParents ? [...rootPair.ids] : []);
+  }
 
   return {
     cards,
@@ -382,9 +452,12 @@ export function computeCoupledAncestryLayout(
     maxDepth,
     rootCenterX,
     rootCenterY: rootY,
-    paternalCenterX: getMemberX(topRootCouple, 0),
-    maternalCenterX:
-      topRootCouple.members.length > 1
+    paternalCenterX: isSeparateRoots
+      ? rootUnits[0].x
+      : getMemberX(topRootCouple, 0),
+    maternalCenterX: isSeparateRoots
+      ? (rootUnits[1]?.x ?? rootUnits[0].x)
+      : topRootCouple.members.length > 1
         ? getMemberX(topRootCouple, 1)
         : topRootCouple.x,
   };

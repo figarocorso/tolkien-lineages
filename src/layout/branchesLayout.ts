@@ -53,7 +53,8 @@ export function computeBranchesAncestryLayout(
     charId: string,
     pathPrefix: string,
     depth: number,
-    side: "paternal" | "maternal"
+    side: "paternal" | "maternal",
+    forceExpand = false
   ): Subtree {
     const instanceId = `${pathPrefix}/${charId}`;
     const char = nodes[charId];
@@ -62,9 +63,11 @@ export function computeBranchesAncestryLayout(
     const hasParents = Boolean(char && char.parents.length > 0);
     const defaultExp = char ? isAutoExpanded(char, nodes, minWeight) : false;
     const isExpanded = hasParents
-      ? manualOverrides[instanceId] !== undefined
-        ? manualOverrides[instanceId]
-        : defaultExp
+      ? forceExpand
+        ? true
+        : manualOverrides[instanceId] !== undefined
+          ? manualOverrides[instanceId]
+          : defaultExp
       : false;
 
     const parentTrees: Subtree[] = isExpanded
@@ -113,34 +116,129 @@ export function computeBranchesAncestryLayout(
     };
   }
 
-  for (const rid of rootPair.ids) {
-    occurrenceCounts[rid] = (occurrenceCounts[rid] || 0) + 1;
+  const hasSharedParents = rootPair.parentIds.length > 0;
+  const isSeparateRoots =
+    !hasSharedParents && rootPair.relation === "relatives";
+
+  if (!isSeparateRoots) {
+    for (const rid of rootPair.ids) {
+      occurrenceCounts[rid] = (occurrenceCounts[rid] || 0) + 1;
+    }
   }
 
-  const [paternalId, maternalId] = rootPair.parentIds;
-  const paternalTree = nodes[paternalId]
-    ? buildSubtree(paternalId, "root", 1, "paternal")
-    : null;
-  const maternalTree = nodes[maternalId]
-    ? buildSubtree(maternalId, "root", 1, "maternal")
-    : null;
+  // Shared-parent siblings vs coupled spouses vs separate relative roots
+  let paternalTree: Subtree | null = null;
+  let maternalTree: Subtree | null = null;
+  let rootParents: Subtree[] = [];
+  let separateRootTrees: Subtree[] = [];
+  let independentRootGroups: Array<{
+    rootId: string;
+    side: "paternal" | "maternal";
+    parents: Subtree[];
+  }> = [];
 
-  const rootParents = [paternalTree, maternalTree].filter(
-    (t): t is Subtree => t !== null
-  );
+  if (hasSharedParents) {
+    const [paternalId, maternalId] = rootPair.parentIds;
+    paternalTree = nodes[paternalId]
+      ? buildSubtree(paternalId, "root", 1, "paternal")
+      : null;
+    maternalTree = nodes[maternalId]
+      ? buildSubtree(maternalId, "root", 1, "maternal")
+      : null;
 
-  if (paternalTree && maternalTree) {
+    rootParents = [paternalTree, maternalTree].filter(
+      (t): t is Subtree => t !== null
+    );
+
+    if (paternalTree && maternalTree) {
+      const sep = computeMinSeparation(
+        paternalTree.contours,
+        maternalTree.contours,
+        CARD_W,
+        26,
+        MIN_COL_GAP
+      );
+      paternalTree.relX = -sep / 2;
+      maternalTree.relX = sep / 2;
+    } else if (rootParents.length === 1) {
+      rootParents[0].relX = 0;
+    }
+  } else if (isSeparateRoots) {
+    const [leftRootId, rightRootId] = rootPair.ids;
+    const leftTree = buildSubtree(leftRootId, "root", 0, "paternal", true);
+    const rightTree = buildSubtree(rightRootId, "root", 0, "maternal", true);
     const sep = computeMinSeparation(
-      paternalTree.contours,
-      maternalTree.contours,
+      leftTree.contours,
+      rightTree.contours,
+      CARD_W,
+      96,
+      MIN_COL_GAP + 36
+    );
+    leftTree.relX = -sep / 2;
+    rightTree.relX = sep / 2;
+    separateRootTrees = [leftTree, rightTree];
+    rootParents = separateRootTrees;
+  } else {
+    const [leftRootId, rightRootId] = rootPair.ids;
+    const buildGroup = (
+      rootId: string,
+      side: "paternal" | "maternal"
+    ): { parents: Subtree[]; contours: ContourMap } => {
+      const char = nodes[rootId];
+      const pTrees = (char?.parents ?? [])
+        .filter((pid) => Boolean(nodes[pid]))
+        .map((pid) => buildSubtree(pid, `root/${rootId}`, 1, side));
+      if (pTrees.length === 0) {
+        return { parents: [], contours: new Map([[0, [-CARD_W / 2, CARD_W / 2]]]) };
+      }
+      if (pTrees.length === 1) {
+        pTrees[0].relX = 0;
+        return { parents: pTrees, contours: pTrees[0].contours };
+      }
+      const [pL, pR] = pTrees;
+      const sep = computeMinSeparation(
+        pL.contours,
+        pR.contours,
+        CARD_W,
+        COUPLE_GAP,
+        MIN_COL_GAP
+      );
+      pL.relX = -sep / 2;
+      pR.relX = sep / 2;
+      const merged: ContourMap = new Map();
+      for (const { c, off } of [
+        { c: pL.contours, off: pL.relX },
+        { c: pR.contours, off: pR.relX },
+      ]) {
+        for (const [d, [l, r]] of c.entries()) {
+          const prev = merged.get(d);
+          merged.set(
+            d,
+            prev ? [Math.min(prev[0], l + off), Math.max(prev[1], r + off)] : [l + off, r + off]
+          );
+        }
+      }
+      return { parents: pTrees, contours: merged };
+    };
+
+    const leftG = buildGroup(leftRootId, "paternal");
+    const rightG = buildGroup(rightRootId, "maternal");
+    const groupSep = computeMinSeparation(
+      leftG.contours,
+      rightG.contours,
       CARD_W,
       26,
-      MIN_COL_GAP
+      MIN_COL_GAP + 8
     );
-    paternalTree.relX = -sep / 2;
-    maternalTree.relX = sep / 2;
-  } else if (rootParents.length === 1) {
-    rootParents[0].relX = 0;
+
+    for (const p of leftG.parents) p.relX -= groupSep / 2;
+    for (const p of rightG.parents) p.relX += groupSep / 2;
+
+    independentRootGroups = [
+      { rootId: leftRootId, side: "paternal", parents: leftG.parents },
+      { rootId: rightRootId, side: "maternal", parents: rightG.parents },
+    ];
+    rootParents = [...leftG.parents, ...rightG.parents];
   }
 
   function assignRawX(node: Subtree, parentX: number) {
@@ -150,8 +248,8 @@ export function computeBranchesAncestryLayout(
   for (const rp of rootParents) assignRawX(rp, 0);
 
   const twinHalfSpan = CARD_W + COUPLE_GAP / 2;
-  let minX = -twinHalfSpan;
-  let maxX = twinHalfSpan;
+  let minX = isSeparateRoots ? Infinity : -twinHalfSpan;
+  let maxX = isSeparateRoots ? -Infinity : twinHalfSpan;
   let maxDepth = 0;
 
   function scanBounds(node: Subtree) {
@@ -174,75 +272,179 @@ export function computeBranchesAncestryLayout(
     PAD_TOP + (maxDepth - depth) * levelH + CARD_H / 2;
 
   const rootY = depthToY(0);
-  const { cards: rootCards, leftTwinX, rightTwinX } = buildRootPairCards(
-    rootPair.ids,
-    nodes,
-    rootCenterX,
-    rootY
-  );
-  const cards: LayoutCard[] = [...rootCards];
+  const cards: LayoutCard[] = [];
   const edges: OrthogonalEdge[] = [];
   const joints: UnionJoint[] = [];
 
+  let leftTwinX = rootCenterX - (CARD_W + COUPLE_GAP) / 2;
+  let rightTwinX = rootCenterX + (CARD_W + COUPLE_GAP) / 2;
+  if (!isSeparateRoots) {
+    const built = buildRootPairCards(rootPair.ids, nodes, rootCenterX, rootY);
+    cards.push(...built.cards);
+    leftTwinX = built.leftTwinX;
+    rightTwinX = built.rightTwinX;
+  }
+
   const [twinLeftId, twinRightId] = rootPair.ids;
-  const { edge: twinBracket, twinBusY } = buildTwinBracketEdge(
-    twinLeftId,
-    twinRightId,
-    leftTwinX,
-    rightTwinX,
-    rootY,
-    14
-  );
-  edges.push(twinBracket);
 
-  if (paternalTree && maternalTree) {
+  if (hasSharedParents) {
+    const { edge: twinBracket, twinBusY } = buildTwinBracketEdge(
+      twinLeftId,
+      twinRightId,
+      leftTwinX,
+      rightTwinX,
+      rootY,
+      14
+    );
+    edges.push(twinBracket);
+
+    if (paternalTree && maternalTree) {
+      const parentBottomY = depthToY(1) + CARD_H / 2;
+      const parentBusY = parentBottomY + 14;
+      const unionMidX = (paternalTree.x + maternalTree.x) / 2;
+
+      joints.push({
+        id: "joint-root-parents",
+        x: unionMidX,
+        y: parentBusY,
+        parentIds: [paternalTree.charId, maternalTree.charId],
+        childId: twinLeftId,
+      });
+
+      edges.push({
+        id: "root-stem",
+        points: [
+          [rootCenterX, twinBusY],
+          [rootCenterX, parentBusY],
+          [unionMidX, parentBusY],
+        ],
+        kind: "lineage",
+        fromCharId: twinLeftId,
+        toCharIds: [paternalTree.charId, maternalTree.charId],
+        side: "root",
+      });
+      edges.push({
+        id: "root-to-paternal",
+        points: [
+          [unionMidX, parentBusY],
+          [paternalTree.x, parentBusY],
+          [paternalTree.x, parentBottomY],
+        ],
+        kind: "union",
+        fromCharId: twinLeftId,
+        toCharIds: [paternalTree.charId],
+        side: "paternal",
+      });
+      edges.push({
+        id: "root-to-maternal",
+        points: [
+          [unionMidX, parentBusY],
+          [maternalTree.x, parentBusY],
+          [maternalTree.x, parentBottomY],
+        ],
+        kind: "union",
+        fromCharId: twinRightId,
+        toCharIds: [maternalTree.charId],
+        side: "maternal",
+      });
+    }
+  } else if (!isSeparateRoots) {
+    if (rootPair.relation === "spouses") {
+      edges.push({
+        id: "root-spouse-bond",
+        points: [
+          [leftTwinX + CARD_W / 2, rootY],
+          [rightTwinX - CARD_W / 2, rootY],
+        ],
+        kind: "union",
+        fromCharId: twinLeftId,
+        toCharIds: [twinRightId],
+        side: "root",
+      });
+    }
+
+    const rootTopY = rootY - CARD_H / 2;
     const parentBottomY = depthToY(1) + CARD_H / 2;
-    const parentBusY = parentBottomY + 14;
-    const unionMidX = (paternalTree.x + maternalTree.x) / 2;
+    const busY = parentBottomY + 14;
+    const routeY = (rootTopY + busY) / 2;
 
-    joints.push({
-      id: "joint-root-parents",
-      x: unionMidX,
-      y: parentBusY,
-      parentIds: [paternalTree.charId, maternalTree.charId],
-      childId: twinLeftId,
-    });
-
-    edges.push({
-      id: "root-stem",
-      points: [
-        [rootCenterX, twinBusY],
-        [rootCenterX, parentBusY],
-        [unionMidX, parentBusY],
-      ],
-      kind: "lineage",
-      fromCharId: twinLeftId,
-      toCharIds: [paternalTree.charId, maternalTree.charId],
-      side: "root",
-    });
-    edges.push({
-      id: "root-to-paternal",
-      points: [
-        [unionMidX, parentBusY],
-        [paternalTree.x, parentBusY],
-        [paternalTree.x, parentBottomY],
-      ],
-      kind: "union",
-      fromCharId: twinLeftId,
-      toCharIds: [paternalTree.charId],
-      side: "paternal",
-    });
-    edges.push({
-      id: "root-to-maternal",
-      points: [
-        [unionMidX, parentBusY],
-        [maternalTree.x, parentBusY],
-        [maternalTree.x, parentBottomY],
-      ],
-      kind: "union",
-      fromCharId: twinRightId,
-      toCharIds: [maternalTree.charId],
-      side: "maternal",
+    independentRootGroups.forEach((group, idx) => {
+      const childX = idx === 0 ? leftTwinX : rightTwinX;
+      if (group.parents.length === 1) {
+        const p = group.parents[0];
+        edges.push({
+          id: `root/${group.rootId}->${p.instanceId}`,
+          points:
+            Math.abs(childX - p.x) < 0.5
+              ? [
+                  [childX, rootTopY],
+                  [p.x, parentBottomY],
+                ]
+              : [
+                  [childX, rootTopY],
+                  [childX, routeY],
+                  [p.x, routeY],
+                  [p.x, parentBottomY],
+                ],
+          kind: "lineage",
+          fromCharId: group.rootId,
+          toCharIds: [p.charId],
+          side: group.side,
+        });
+      } else if (group.parents.length === 2) {
+        const [pLeft, pRight] = group.parents;
+        const midX = (pLeft.x + pRight.x) / 2;
+        joints.push({
+          id: `joint-root/${group.rootId}`,
+          x: midX,
+          y: busY,
+          parentIds: [pLeft.charId, pRight.charId],
+          childId: group.rootId,
+        });
+        edges.push({
+          id: `root/${group.rootId}->bus`,
+          points:
+            Math.abs(childX - midX) < 0.5
+              ? [
+                  [childX, rootTopY],
+                  [midX, busY],
+                ]
+              : [
+                  [childX, rootTopY],
+                  [childX, routeY],
+                  [midX, routeY],
+                  [midX, busY],
+                ],
+          kind: "lineage",
+          fromCharId: group.rootId,
+          toCharIds: [pLeft.charId, pRight.charId],
+          side: group.side,
+        });
+        edges.push({
+          id: `root/${group.rootId}->${pLeft.instanceId}`,
+          points: [
+            [midX, busY],
+            [pLeft.x, busY],
+            [pLeft.x, parentBottomY],
+          ],
+          kind: "union",
+          fromCharId: group.rootId,
+          toCharIds: [pLeft.charId],
+          side: group.side,
+        });
+        edges.push({
+          id: `root/${group.rootId}->${pRight.instanceId}`,
+          points: [
+            [midX, busY],
+            [pRight.x, busY],
+            [pRight.x, parentBottomY],
+          ],
+          kind: "union",
+          fromCharId: group.rootId,
+          toCharIds: [pRight.charId],
+          side: group.side,
+        });
+      }
     });
   }
 
@@ -251,6 +453,7 @@ export function computeBranchesAncestryLayout(
     const y = depthToY(node.depth);
     const trail = [...ancestorTrail, node.charId];
 
+    const isRootNode = node.depth === 0;
     cards.push({
       instanceId: node.instanceId,
       charId: node.charId,
@@ -258,11 +461,12 @@ export function computeBranchesAncestryLayout(
       x: node.x,
       y,
       depth: node.depth,
-      side: node.side,
+      side: isRootNode ? "root" : node.side,
       hasParents: char.parents.length > 0,
       isExpanded: node.isExpanded,
       hiddenAncestorsCount: node.isExpanded ? 0 : char.ancestorsCount,
       isDuplicate: (occurrenceCounts[node.charId] || 0) > 1,
+      isRootTwin: isRootNode,
       lineageIds: trail,
     });
 
@@ -356,7 +560,15 @@ export function computeBranchesAncestryLayout(
     }
   }
 
-  for (const rp of rootParents) collect(rp, [...rootPair.ids]);
+  if (hasSharedParents) {
+    for (const rp of rootParents) collect(rp, [...rootPair.ids]);
+  } else if (isSeparateRoots) {
+    for (const rt of separateRootTrees) collect(rt, []);
+  } else {
+    for (const group of independentRootGroups) {
+      for (const rp of group.parents) collect(rp, [group.rootId]);
+    }
+  }
 
   return {
     cards,

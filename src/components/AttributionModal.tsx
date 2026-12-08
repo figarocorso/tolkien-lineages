@@ -1,18 +1,22 @@
 import { X, ExternalLink } from "lucide-react";
+import { UI, type Lang } from "../i18n";
 import type { AncestryTreeData } from "../types";
 
 interface AttributionModalProps {
   open: boolean;
   source: AncestryTreeData["source"];
+  lang: Lang;
   onClose: () => void;
 }
 
 export function AttributionModal({
   open,
   source,
+  lang,
   onClose,
 }: AttributionModalProps) {
   if (!open) return null;
+  const t = UI[lang];
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -20,16 +24,16 @@ export function AttributionModal({
         className="modal-card"
         role="dialog"
         aria-modal="true"
-        aria-label="Fuentes y sistema de pesos"
+        aria-label={t.modalAria}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header">
-          <h3>Sobre Areion Lineages</h3>
+          <h3>{t.modalTitle}</h3>
           <button
             type="button"
             className="drawer-close"
             onClick={onClose}
-            aria-label="Cerrar"
+            aria-label={t.drawerClose}
           >
             <X size={18} />
           </button>
@@ -37,31 +41,28 @@ export function AttributionModal({
 
         <div className="modal-body">
           <p>
-            <strong>Areion Lineages</strong> muestra genealogías curadas de la
-            Tierra Media pensadas para personas normales: claras, interactivas y
-            sin abrumar con ramas secundarias interminables.
+            <strong>Areion Lineages</strong> {t.modalIntro}
           </p>
 
-          <h4>Sistema de pesos y podado de ramas</h4>
+          <h4>{t.modalWeightsHeading}</h4>
           <p>
-            Cada personaje tiene un <strong>peso del 1 al 5</strong> según su
-            importancia narrativa. En el modo <em>Esencial (3+)</em>, las ramas
-            desconocidas o de lore muy profundo se cortan automáticamente en una
-            etiqueta <code>+ N ancestros</code> que puedes expandir o contraer
-            cuando quieras.
+            {t.modalWeightsBody1} <strong>{t.modalWeightsStrong}</strong>{" "}
+            {t.modalWeightsBody2} <em>{t.modalWeightsEm}</em>
+            {t.modalWeightsBody3} <code>{t.modalWeightsCode}</code>{" "}
+            {t.modalWeightsBody4}
           </p>
 
-          <h4>Fuentes y licencia de datos</h4>
+          <h4>{t.modalSourcesHeading}</h4>
           <p>
-            Los datos genealógicos base, fechas y biografías provienen de{" "}
+            {t.modalSourcesBody1}{" "}
             <a href={source.repo} target="_blank" rel="noreferrer">
               {source.name} <ExternalLink size={12} />
             </a>{" "}
-            bajo licencia{" "}
+            {t.modalSourcesLicense}{" "}
             <a href={source.licenseUrl} target="_blank" rel="noreferrer">
               {source.license} <ExternalLink size={12} />
             </a>
-            . Los enlaces externos dirigen a{" "}
+            . {t.modalSourcesLinks}{" "}
             <a
               href="https://lotr.fandom.com/wiki/Main_Page"
               target="_blank"
@@ -69,7 +70,7 @@ export function AttributionModal({
             >
               LotR Fandom Wiki
             </a>{" "}
-            y{" "}
+            {t.modalSourcesAnd}{" "}
             <a
               href="https://tolkiengateway.net/"
               target="_blank"
@@ -79,10 +80,7 @@ export function AttributionModal({
             </a>
             .
           </p>
-          <p className="modal-footnote">
-            Proyecto fan no oficial, no afiliado con Tolkien Estate ni
-            Middle-earth Enterprises.
-          </p>
+          <p className="modal-footnote">{t.modalFootnote}</p>
         </div>
       </div>
     </div>

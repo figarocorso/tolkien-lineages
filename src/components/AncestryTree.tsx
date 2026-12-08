@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUp, Minus, Plus, Repeat2, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, Minus, Plus, Repeat2, RotateCcw } from "lucide-react";
+import {
+  UI,
+  getLocalizedPruneHint,
+  getLocalizedRootLabel,
+  type Lang,
+} from "../i18n";
 import {
   CARD_H,
   CARD_W,
@@ -10,6 +16,7 @@ import {
   computeAncestryLayout,
   computeRelatedLineage,
   getEdgeHighlight,
+  getGenerationLabel,
   getJointHighlight,
   type LayoutCard,
   type LayoutMode,
@@ -21,6 +28,7 @@ import { HouseSigil } from "./HouseSigil";
 
 interface AncestryTreeProps {
   treeData: AncestryTreeData;
+  lang: Lang;
   minWeight: number;
   layoutMode: LayoutMode;
   manualOverrides: Record<string, boolean>;
@@ -36,6 +44,7 @@ interface AncestryTreeProps {
 
 export function AncestryTree({
   treeData,
+  lang,
   minWeight,
   layoutMode,
   manualOverrides,
@@ -110,6 +119,9 @@ export function AncestryTree({
   const scaledW = Math.round(layout.width * fitScale);
   const scaledH = Math.round(layout.height * fitScale);
   const rootIds = treeData.rootPair.ids;
+  const isDescendants = treeData.direction === "descendants-down";
+  const t = UI[lang];
+  const rootLabelText = getLocalizedRootLabel(treeData, lang);
 
   return (
     <div className="tree-shell">
@@ -137,32 +149,74 @@ export function AncestryTree({
               transform: `scale(${fitScale})`,
             }}
           >
-            {/* Horizontal generation rails (bottom -> top into antiquity) */}
+            {/* Horizontal generation rails */}
             {layout.generations.map((gen) => (
               <div
                 key={gen.depth}
                 className={`gen-rail ${gen.depth === 0 ? "root-rail" : ""}`}
                 style={{ top: gen.y }}
               >
-                <span className="gen-label">{gen.label}</span>
+                <span className="gen-label">
+                  {getGenerationLabel(
+                    gen.depth,
+                    "compact",
+                    treeData.direction,
+                    lang
+                  )}
+                </span>
                 <div className="gen-line" />
               </div>
             ))}
 
-            {/* Bottom focal pedestal behind root pair */}
-            <div
-              className="root-pedestal"
-              style={{
-                left: layout.rootCenterX,
-                top: layout.rootCenterY,
-                width: CARD_W * 2 + 30,
-                height: CARD_H + 22,
-              }}
-            >
-              <span className="root-pedestal-caption">
-                <ArrowUp size={11} /> Punto de partida · Gemelos Peredhil
-              </span>
-            </div>
+            {/* Focal pedestal(s) behind root character(s) */}
+            {treeData.rootPair.relation === "founder" ? (
+              <div
+                className="root-pedestal founder-pedestal"
+                style={{
+                  left: layout.rootCenterX,
+                  top: layout.rootCenterY,
+                  width: CARD_W + 24,
+                  height: CARD_H + 22,
+                }}
+              >
+                <span className="root-pedestal-caption founder-caption">
+                  <ArrowDown size={11} /> {t.founderCaption(rootLabelText)}
+                </span>
+              </div>
+            ) : treeData.rootPair.relation === "relatives" ? (
+              layout.cards
+                .filter((c) => c.depth === 0)
+                .map((rootCard) => (
+                  <div
+                    key={`pedestal-${rootCard.charId}`}
+                    className="root-pedestal"
+                    style={{
+                      left: rootCard.x,
+                      top: rootCard.y,
+                      width: CARD_W + 22,
+                      height: CARD_H + 22,
+                    }}
+                  >
+                    <span className="root-pedestal-caption">
+                      <ArrowUp size={11} /> {t.lineageOf(rootCard.character.name)}
+                    </span>
+                  </div>
+                ))
+            ) : (
+              <div
+                className="root-pedestal"
+                style={{
+                  left: layout.rootCenterX,
+                  top: layout.rootCenterY,
+                  width: CARD_W * 2 + 30,
+                  height: CARD_H + 22,
+                }}
+              >
+                <span className="root-pedestal-caption">
+                  <ArrowUp size={11} /> {t.startingPoint} · {rootLabelText}
+                </span>
+              </div>
+            )}
 
             {/* Orthogonal SVG edges + couple union joints */}
             <svg
@@ -266,24 +320,37 @@ export function AncestryTree({
                     height: CARD_H,
                   }}
                 >
-                  {!card.isRootTwin && card.hasParents && (
+                  {(isDescendants
+                    ? card.hasParents &&
+                      (card.hiddenAncestorsCount > 0 ||
+                        (!card.isRootTwin && card.isExpanded))
+                    : !card.isRootTwin && card.hasParents) && (
                     <>
-                      {!card.isExpanded && <div className="prune-stub" />}
+                      {!card.isExpanded && (
+                        <div
+                          className={`prune-stub ${isDescendants ? "down" : ""}`}
+                        />
+                      )}
                       <button
                         type="button"
                         className={`branch-toggle ${
                           card.isExpanded ? "expanded" : "collapsed"
-                        }`}
+                        } ${isDescendants ? "down" : ""}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           onToggleBranch(card.instanceId, card.isExpanded);
                         }}
                         title={
                           card.isExpanded
-                            ? `Contraer rama de ${card.character.name}`
-                            : card.character.pruneHint
-                              ? `Expandir +${card.hiddenAncestorsCount}: ${card.character.pruneHint}`
-                              : `Expandir +${card.hiddenAncestorsCount} ancestros`
+                            ? t.collapseBranch(card.character.name)
+                            : getLocalizedPruneHint(card.character, lang)
+                              ? t.expandWithHint(
+                                  card.hiddenAncestorsCount,
+                                  getLocalizedPruneHint(card.character, lang)!
+                                )
+                              : isDescendants
+                                ? t.expandDescendants(card.hiddenAncestorsCount)
+                                : t.expandAncestors(card.hiddenAncestorsCount)
                         }
                       >
                         {card.isExpanded ? (
@@ -360,14 +427,14 @@ export function AncestryTree({
                         {card.isDuplicate && (
                           <span
                             className="dup-badge"
-                            title="También aparece en otra rama"
+                            title={t.dupBadgeTitle}
                           >
                             <Repeat2 size={10} />
                           </span>
                         )}
                       </div>
                       <div className="card-role">
-                        {formatShortRole(card.character, 24)}
+                        {formatShortRole(card.character, 24, lang)}
                       </div>
                     </div>
                   </div>
@@ -379,11 +446,13 @@ export function AncestryTree({
       </div>
 
       <HouseLegendFooter
+        nodes={allNodes}
+        lang={lang}
         actions={
           <>
             <span className="bottom-hint">
-              Haz click para fijar ascendencia y descendencia · Pulsa en{" "}
-              <span className="hint-pill">+N</span> para abrir ramas cortadas
+              {t.bottomHintPrefix} <span className="hint-pill">+N</span>{" "}
+              {t.bottomHintSuffix}
             </span>
             {hasManualOverrides && (
               <button
@@ -392,7 +461,7 @@ export function AncestryTree({
                 onClick={onResetBranches}
               >
                 <RotateCcw size={12} />
-                Restablecer ramas
+                {t.resetBranches}
               </button>
             )}
           </>

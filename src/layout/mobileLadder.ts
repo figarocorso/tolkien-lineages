@@ -53,7 +53,8 @@ export function buildMobileLadderLevels(
   treeData: AncestryTreeData,
   minWeight: number,
   branchChoices: Record<number, string>,
-  forceExpandedIds: Set<string>
+  forceExpandedIds: Set<string>,
+  lang: "es" | "en" = "es"
 ): MobileGenerationLevel[] {
   const { nodes, rootPair } = treeData;
   const result: MobileGenerationLevel[] = [];
@@ -63,24 +64,151 @@ export function buildMobileLadderLevels(
     .filter((c): c is CharacterNode => Boolean(c));
   if (rootCards.length === 0) return result;
 
-  result.push({
-    depth: 0,
-    label: getGenerationLabel(0, "mobile"),
-    fromName: null,
-    sourceSlot: "center",
-    cards: rootCards,
-    activeIndex: null,
-  });
+  if (treeData.direction === "descendants-down") {
+    let currentCards = rootCards;
+    let depth = 0;
+    let fromName: string | null = null;
+    let sourceSlot: LadderSourceSlot = "center";
 
-  const firstParents: CharacterNode[] = rootPair.parentIds
-    .map((pid) => nodes[pid])
-    .filter((c): c is CharacterNode => Boolean(c));
-  if (firstParents.length === 0) return result;
+    while (currentCards.length > 0 && depth <= 10) {
+      const chosenId = branchChoices[depth];
+      let activeIndex: number | null = null;
 
-  let currentCards = firstParents;
+      if (chosenId) {
+        const idx = currentCards.findIndex((c) => c.id === chosenId);
+        if (idx !== -1 && currentCards[idx].children.some((c) => nodes[c])) {
+          activeIndex = idx;
+        }
+      }
+
+      if (activeIndex === null) {
+        let bestIdx: number | null = null;
+        let bestScore = -1;
+        currentCards.forEach((c, idx) => {
+          const validKids = c.children.filter((cid) => Boolean(nodes[cid]));
+          if (validKids.length === 0) return;
+          const score =
+            c.weight * 10 +
+            (c.maxWeightBelow ?? 1) * 3 +
+            Math.min(c.descendantsCount ?? 0, 20) * 0.2;
+          if (score > bestScore) {
+            bestScore = score;
+            bestIdx = idx;
+          }
+        });
+        activeIndex = bestIdx;
+      }
+
+      const activeChar = activeIndex !== null ? currentCards[activeIndex] : null;
+      const validKids = activeChar
+        ? activeChar.children.map((cid) => nodes[cid]).filter(Boolean)
+        : [];
+      const filteredKids =
+        minWeight <= 1 || (activeChar && forceExpandedIds.has(activeChar.id))
+          ? validKids
+          : validKids.filter(
+              (k) => k.weight >= minWeight || (k.maxWeightBelow ?? 0) >= minWeight
+            );
+      const nextCards = filteredKids.length > 0 ? filteredKids : validKids;
+      const canStep =
+        activeChar !== null &&
+        nextCards.length > 0 &&
+        (depth === 0 ||
+          minWeight <= 1 ||
+          forceExpandedIds.has(activeChar.id) ||
+          filteredKids.length > 0);
+
+      result.push({
+        depth,
+        label: getGenerationLabel(depth, "mobile", "descendants-down", lang),
+        fromName,
+        sourceSlot,
+        cards: currentCards,
+        activeIndex: canStep ? activeIndex : null,
+      });
+
+      if (!canStep || !activeChar) break;
+
+      sourceSlot =
+        currentCards.length === 1
+          ? "center"
+          : activeIndex === 0
+            ? "left"
+            : activeIndex === currentCards.length - 1
+              ? "right"
+              : "center";
+      fromName = activeChar.name;
+      currentCards = nextCards;
+      depth += 1;
+    }
+
+    return result;
+  }
+
+  const hasSharedParents = rootPair.parentIds.length > 0;
+
+  let currentCards: CharacterNode[];
   let depth = 1;
-  let fromName: string | null = rootCards.map((c) => c.name).join(" y ");
-  let sourceSlot: LadderSourceSlot = "center";
+  let fromName: string | null;
+  let sourceSlot: LadderSourceSlot;
+
+  if (hasSharedParents) {
+    result.push({
+      depth: 0,
+      label: getGenerationLabel(0, "mobile", "ancestors-up", lang),
+      fromName: null,
+      sourceSlot: "center",
+      cards: rootCards,
+      activeIndex: null,
+    });
+
+    const firstParents: CharacterNode[] = rootPair.parentIds
+      .map((pid) => nodes[pid])
+      .filter((c): c is CharacterNode => Boolean(c));
+    if (firstParents.length === 0) return result;
+
+    currentCards = firstParents;
+    fromName = rootCards.map((c) => c.name).join(lang === "en" ? " & " : " y ");
+    sourceSlot = "center";
+  } else {
+    const chosenRootId = branchChoices[0];
+    let rootActiveIndex: number | null = null;
+    if (chosenRootId) {
+      const idx = rootCards.findIndex((c) => c.id === chosenRootId);
+      if (idx !== -1 && rootCards[idx].parents.some((p) => nodes[p])) {
+        rootActiveIndex = idx;
+      }
+    }
+    if (rootActiveIndex === null) {
+      rootActiveIndex =
+        pickDefaultActiveIndex(rootCards, nodes, minWeight) ?? 0;
+    }
+
+    const activeRoot = rootCards[rootActiveIndex];
+    const firstParents = activeRoot
+      ? activeRoot.parents.map((pid) => nodes[pid]).filter(Boolean)
+      : [];
+
+    result.push({
+      depth: 0,
+      label: getGenerationLabel(0, "mobile", "ancestors-up", lang),
+      fromName: null,
+      sourceSlot: "center",
+      cards: rootCards,
+      activeIndex: firstParents.length > 0 ? rootActiveIndex : null,
+    });
+
+    if (firstParents.length === 0 || !activeRoot) return result;
+
+    currentCards = firstParents;
+    fromName = activeRoot.name;
+    sourceSlot =
+      rootCards.length === 1
+        ? "center"
+        : rootActiveIndex === 0
+          ? "left"
+          : "right";
+  }
 
   while (currentCards.length > 0 && depth <= 10) {
     const chosenId = branchChoices[depth];
@@ -107,7 +235,7 @@ export function buildMobileLadderLevels(
 
     result.push({
       depth,
-      label: getGenerationLabel(depth, "mobile"),
+      label: getGenerationLabel(depth, "mobile", "ancestors-up", lang),
       fromName,
       sourceSlot,
       cards: currentCards,

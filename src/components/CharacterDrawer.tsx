@@ -1,11 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { X, ExternalLink, Calendar, Crown, Users, Star } from "lucide-react";
-import type { CharacterNode } from "../types";
-import { getHouseStyle, getWeightLabel } from "../utils/houseTheme";
+import {
+  UI,
+  getLocalizedBio,
+  getLocalizedRoleTag,
+  getLocalizedTags,
+  type Lang,
+} from "../i18n";
+import type { AncestryTreeData, CharacterNode } from "../types";
+import {
+  getHouseLabel,
+  getHouseStyle,
+  getWeightLabel,
+} from "../utils/houseTheme";
 
 interface CharacterDrawerProps {
   character: CharacterNode | null;
   allNodes: Record<string, CharacterNode>;
+  direction: AncestryTreeData["direction"];
+  lang: Lang;
   onClose: () => void;
   onSelectChar: (charId: string) => void;
 }
@@ -13,6 +26,8 @@ interface CharacterDrawerProps {
 export function CharacterDrawer({
   character,
   allNodes,
+  direction,
+  lang,
   onClose,
   onSelectChar,
 }: CharacterDrawerProps) {
@@ -29,7 +44,12 @@ export function CharacterDrawer({
 
   if (!character) return null;
 
+  const t = UI[lang];
   const style = getHouseStyle(character.group);
+  const bioText = getLocalizedBio(character, lang);
+  const tagsList = getLocalizedTags(character, lang);
+  const roleSubtitle = getLocalizedRoleTag(character, lang);
+
   const parents = character.parents
     .map((id) => allNodes[id])
     .filter(Boolean);
@@ -61,10 +81,19 @@ export function CharacterDrawer({
     }
   };
 
+  const genValue =
+    character.generation === 0
+      ? direction === "descendants-down"
+        ? t.genRootDown
+        : t.genRootUp
+      : direction === "descendants-down"
+        ? t.genDown(character.generation)
+        : t.genUp(character.generation);
+
   return (
     <aside
       className={`drawer ${sheetExpanded ? "sheet-expanded" : ""}`}
-      aria-label={`Ficha de ${character.name}`}
+      aria-label={t.drawerAria(character.name)}
     >
       <div
         className="drawer-accent"
@@ -76,7 +105,7 @@ export function CharacterDrawer({
         className="sheet-handle-bar"
         onPointerDown={handleSheetPointerDown}
         onPointerUp={handleSheetPointerUp}
-        aria-label={sheetExpanded ? "Reducir ficha" : "Ampliar ficha"}
+        aria-label={sheetExpanded ? t.sheetReduce : t.sheetExpand}
       >
         <span className="sheet-handle-pill" />
       </button>
@@ -87,23 +116,21 @@ export function CharacterDrawer({
             className="drawer-house"
             style={{ color: style.accent, backgroundColor: style.bgTint }}
           >
-            {style.labelEs}
+            {getHouseLabel(character.group, lang)}
           </span>
           <h2 className="drawer-name">{character.name}</h2>
           {character.aka && (
-            <div className="drawer-aka">También conocido como: {character.aka}</div>
-          )}
-          {(character.roleTag || character.title) && (
-            <div className="drawer-title">
-              {character.roleTag || character.title}
+            <div className="drawer-aka">
+              {t.akaPrefix} {character.aka}
             </div>
           )}
+          {roleSubtitle && <div className="drawer-title">{roleSubtitle}</div>}
         </div>
         <button
           type="button"
           className="drawer-close"
           onClick={onClose}
-          aria-label="Cerrar ficha"
+          aria-label={t.drawerClose}
         >
           <X size={18} />
         </button>
@@ -114,19 +141,15 @@ export function CharacterDrawer({
         <div className="drawer-stat-row">
           <div className="drawer-stat">
             <span className="drawer-stat-label">
-              <Star size={13} /> Relevancia (peso)
+              <Star size={13} /> {t.importanceLabel}
             </span>
             <span className="drawer-stat-value">
-              {character.weight} / 5 · {getWeightLabel(character.weight)}
+              {character.weight} / 5 · {getWeightLabel(character.weight, lang)}
             </span>
           </div>
           <div className="drawer-stat">
-            <span className="drawer-stat-label">Generación</span>
-            <span className="drawer-stat-value">
-              {character.generation === 0
-                ? "Raíz del árbol"
-                : `-${character.generation} hacia la antigüedad`}
-            </span>
+            <span className="drawer-stat-label">{t.generationLabel}</span>
+            <span className="drawer-stat-value">{genValue}</span>
           </div>
         </div>
 
@@ -136,24 +159,24 @@ export function CharacterDrawer({
           character.dates.reign) && (
           <div className="drawer-section">
             <div className="drawer-section-title">
-              <Calendar size={14} /> Cronología
+              <Calendar size={14} /> {t.timelineTitle}
             </div>
             <div className="dates-grid">
               {character.dates.birth && (
                 <div>
-                  <span className="date-lbl">Nacimiento</span>
+                  <span className="date-lbl">{t.birthLabel}</span>
                   <span className="date-val">{character.dates.birth}</span>
                 </div>
               )}
               {character.dates.death && (
                 <div>
-                  <span className="date-lbl">Fallecimiento</span>
+                  <span className="date-lbl">{t.deathLabel}</span>
                   <span className="date-val">{character.dates.death}</span>
                 </div>
               )}
               {character.dates.reign && (
                 <div>
-                  <span className="date-lbl">Reinado</span>
+                  <span className="date-lbl">{t.reignLabel}</span>
                   <span className="date-val">{character.dates.reign}</span>
                 </div>
               )}
@@ -162,23 +185,23 @@ export function CharacterDrawer({
         )}
 
         {/* Bio */}
-        {character.bio && (
+        {bioText && (
           <div className="drawer-section">
-            <div className="drawer-section-title">Historia</div>
-            <p className="drawer-bio">{character.bio}</p>
+            <div className="drawer-section-title">{t.storyTitle}</div>
+            <p className="drawer-bio">{bioText}</p>
           </div>
         )}
 
         {/* Artifacts / Tags */}
-        {character.tags.length > 0 && (
+        {tagsList.length > 0 && (
           <div className="drawer-section">
             <div className="drawer-section-title">
-              <Crown size={14} /> Hitos y reliquias
+              <Crown size={14} /> {t.milestonesTitle}
             </div>
             <div className="chip-list">
-              {character.tags.map((t) => (
-                <span key={t} className="tag-chip">
-                  {t}
+              {tagsList.map((tag) => (
+                <span key={tag} className="tag-chip">
+                  {tag}
                 </span>
               ))}
             </div>
@@ -188,11 +211,11 @@ export function CharacterDrawer({
         {/* Family connections in this tree */}
         <div className="drawer-section">
           <div className="drawer-section-title">
-            <Users size={14} /> Parentesco directo
+            <Users size={14} /> {t.kinshipTitle}
           </div>
 
           <div className="family-group">
-            <span className="family-label">Padres</span>
+            <span className="family-label">{t.parentsLabel}</span>
             {parents.length > 0 ? (
               <div className="chip-list">
                 {parents.map((p) => (
@@ -207,15 +230,13 @@ export function CharacterDrawer({
                 ))}
               </div>
             ) : (
-              <span className="family-empty">
-                Sin padres registrados en el legendarium
-              </span>
+              <span className="family-empty">{t.noParents}</span>
             )}
           </div>
 
           {spouses.length > 0 && (
             <div className="family-group">
-              <span className="family-label">Pareja</span>
+              <span className="family-label">{t.spouseLabel}</span>
               <div className="chip-list">
                 {spouses.map((s) => (
                   <button
@@ -233,7 +254,7 @@ export function CharacterDrawer({
 
           {childrenInTree.length > 0 && (
             <div className="family-group">
-              <span className="family-label">Hijos (en este árbol)</span>
+              <span className="family-label">{t.childrenInTreeLabel}</span>
               <div className="chip-list">
                 {childrenInTree.map((c) => (
                   <button
@@ -252,7 +273,7 @@ export function CharacterDrawer({
 
         {/* External Wiki Links */}
         <div className="drawer-section">
-          <div className="drawer-section-title">Explorar en wikis</div>
+          <div className="drawer-section-title">{t.exploreWikisTitle}</div>
           <div className="wiki-links">
             <a
               href={character.links.fandom}

@@ -76,6 +76,44 @@ export function HouseSigil({ group, color }: HouseSigilProps) {
           <circle cx="16.5" cy="9.5" r="1.4" fill={color} />
         </svg>
       );
+    case "numenor":
+      // Crown & Sea Star of Númenor
+      return (
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+          <path
+            d="M4 17.5 6 8.5l4.2 4L12 6l1.8 6.5 4.2-4 2 9H4Z"
+            fill={color}
+            fillOpacity="0.22"
+            stroke={color}
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <line
+            x1="4.5"
+            y1="20"
+            x2="19.5"
+            y2="20"
+            stroke={color}
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "arnor":
+      // Seven-rayed Star of the North (Elendilmir)
+      return (
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+          <path
+            d="M12 2.8 14 9.2l6.4 1.6-5.2 3.8 1.5 6.4L12 17.2 7.3 21l1.5-6.4-5.2-3.8L10 9.2Z"
+            fill={color}
+            fillOpacity="0.22"
+            stroke={color}
+            strokeWidth="1.35"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="12" r="1.6" fill={color} />
+        </svg>
+      );
     case "maia":
       // Angelic Halo & Flame of Anor
       return (

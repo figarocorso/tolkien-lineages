@@ -1,0 +1,1236 @@
+{
+  "id": "noldor-elves",
+  "title": "Elfos Noldor · Casa de Finwë",
+  "titleEn": "Noldor Elves · House of Finwë",
+  "subtitle": "Desde Finwë hacia sus descendientes: las casas de Fëanor, Fingolfin y Finarfin hasta Celebrimbor, Galadriel y Gil-galad.",
+  "subtitleEn": "Descending from Finwë through the houses of Fëanor, Fingolfin, and Finarfin down to Celebrimbor, Galadriel, and Gil-galad.",
+  "direction": "descendants-down",
+  "rootPair": {
+    "ids": [
+      "finwe"
+    ],
+    "label": "Finwë · Primer Rey Supremo de los Noldor",
+    "labelEn": "Finwë · First High King of the Noldor",
+    "parentIds": [],
+    "relation": "founder"
+  },
+  "defaultMinWeight": 3,
+  "stats": {
+    "totalCharacters": 28,
+    "maxGeneration": 4,
+    "byWeight": {
+      "1": 5,
+      "2": 4,
+      "3": 3,
+      "4": 9,
+      "5": 7
+    }
+  },
+  "source": {
+    "name": "Peoples of Middle-earth (thelegendarium.app) and its contributors",
+    "repo": "https://github.com/ajbates93/tolkien-legendarium",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nodes": {
+    "aegnor": {
+      "id": "aegnor",
+      "name": "Aegnor",
+      "aka": null,
+      "title": "Lord of Dorthonion",
+      "roleTag": "Hijo de Finarfin · Amó a Andreth",
+      "roleTagEn": "Son of Finarfin · Loved Andreth",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Amó a la mujer mortal Andreth, pero no quiso casarse en tiempos de guerra. Cayó junto a Angrod en la Batalla de la Llama Súbita.",
+      "bioEn": "Loved the mortal woman Andreth but would not wed in time of war. Slain beside Angrod in the Battle of Sudden Flame.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 455",
+        "reign": null
+      },
+      "weight": 2,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Aegnor",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Aegnor"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "amras": {
+      "id": "amras",
+      "name": "Amras",
+      "aka": null,
+      "title": "Twin son of Fëanor",
+      "roleTag": "Gemelo de Amrod · Hijo de Fëanor",
+      "roleTagEn": "Twin of Amrod · Son of Fëanor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Gemelo de Amrod y semejante a él en rostro y carácter. Cayó en el ataque a los Puertos del Sirion.",
+      "bioEn": "Twin of Amrod and alike to him in face and mood. Slain in the attack on the Havens of Sirion.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 538",
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "feanor",
+        "nerdanel"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Amras",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Amras"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "amrod": {
+      "id": "amrod",
+      "name": "Amrod",
+      "aka": null,
+      "title": "Twin son of Fëanor",
+      "roleTag": "Hijo menor de Fëanor",
+      "roleTagEn": "Younger son of Fëanor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Uno de los hijos menores, cazador en los bosques de Beleriand Oriental. Cayó en el ataque a los Puertos del Sirion.",
+      "bioEn": "One of the youngest sons, a hunter in the woods of East Beleriand. Slain in the attack on the Havens of Sirion.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 538",
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "feanor",
+        "nerdanel"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Amrod",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Amrod"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "angrod": {
+      "id": "angrod",
+      "name": "Angrod",
+      "aka": null,
+      "title": "Lord of Dorthonion",
+      "roleTag": "Hijo de Finarfin · Padre de Orodreth",
+      "roleTagEn": "Son of Finarfin · Father of Orodreth",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Defendió las tierras altas del norte junto a Aegnor como vasallo de Finrod. Cayó en la Batalla de la Llama Súbita.",
+      "bioEn": "Held the northern highlands with Aegnor as vassal of Finrod. Slain in the Battle of Sudden Flame.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 455",
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [
+        "orodreth"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Angrod",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Angrod"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 3,
+      "maxWeightBelow": 5
+    },
+    "aredhel": {
+      "id": "aredhel",
+      "name": "Aredhel",
+      "aka": null,
+      "title": "The White Lady of the Noldor",
+      "roleTag": "La Dama Blanca de los Noldor",
+      "roleTagEn": "White Lady of the Noldor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Cansada de Gondolin, se internó en Nan Elmoth y fue tomada por esposa por Eöl. Murió protegiendo a su hijo de la jabalina envenenada de Eöl.",
+      "bioEn": "She wearied of Gondolin, strayed into Nan Elmoth and was taken to wife by Eöl. She died shielding her son from Eöl's poisoned javelin.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": "YT 1362",
+        "death": "FA 400",
+        "reign": null
+      },
+      "weight": 3,
+      "parents": [
+        "fingolfin",
+        "anaire"
+      ],
+      "children": [
+        "maeglin"
+      ],
+      "spouses": [
+        "eol"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Aredhel",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Aredhel"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 3
+    },
+    "argon": {
+      "id": "argon",
+      "name": "Argon",
+      "aka": null,
+      "title": "Youngest son of Fingolfin",
+      "roleTag": "Hijo menor de Fingolfin",
+      "roleTagEn": "Youngest son of Fingolfin",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Alto e impetuoso. Cayó en la Batalla de Lammoth, el primer combate tras cruzar el Hielo.",
+      "bioEn": "Tall and impetuous. He fell in the Battle of the Lammoth, the first fight after the crossing of the Ice.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "YT 1500",
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "fingolfin",
+        "anaire"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Argon",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Argon"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "caranthir": {
+      "id": "caranthir",
+      "name": "Caranthir",
+      "aka": null,
+      "title": "Fourth son of Fëanor",
+      "roleTag": "El Oscuro · Señor de Thargelion",
+      "roleTagEn": "The Dark · Lord of Thargelion",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado el Oscuro, señor de Thargelion y el más áspero de los hermanos. Murió en el saqueo de Doriath.",
+      "bioEn": "Called the Dark, lord of Thargelion and the harshest of the brothers. Slain in the sack of Doriath.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 506",
+        "reign": null
+      },
+      "weight": 2,
+      "parents": [
+        "feanor",
+        "nerdanel"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Caranthir",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Caranthir"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "celebrian": {
+      "id": "celebrian",
+      "name": "Celebrían",
+      "aka": null,
+      "title": "Lady of Rivendell",
+      "roleTag": "Esposa de Elrond · Hija de Galadriel",
+      "roleTagEn": "Wife of Elrond · Daughter of Galadriel",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Hija de Galadriel y Celeborn. Emboscada y atormentada por orcos en el Paso del Cuerno Rojo en el 2509 T. E., Elrond sanó su cuerpo, pero zarpó hacia el Oeste al año siguiente.",
+      "bioEn": "Daughter of Galadriel and Celeborn. Waylaid and tormented by Orcs in the Redhorn Pass in T.A. 2509, she was healed in body by Elrond but sailed West the next year.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "~S300",
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "celeborn",
+        "galadriel"
+      ],
+      "children": [],
+      "spouses": [
+        "elrond"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Celebr%C3%ADan",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Celebr%C3%ADan"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "celebrimbor": {
+      "id": "celebrimbor",
+      "name": "Celebrimbor",
+      "aka": null,
+      "title": "Lord of Eregion",
+      "roleTag": "Forjador de los Anillos · Nieto de Fëanor",
+      "roleTagEn": "Forger of the Rings · Grandson of Fëanor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "El mayor herrero de la Segunda Edad. Repudió los actos de su padre, fundó Ost-in-Edhil y forjó los Tres Anillos. Sauron lo torturó y mató en el 1697 S. E.",
+      "bioEn": "Greatest smith of the Second Age. He repudiated his father's deeds, founded Ost-in-Edhil and forged the Three Rings. Sauron tortured and slew him in S.A. 1697.",
+      "tags": [
+        "Forjador de los Tres Anillos"
+      ],
+      "tagsEn": [
+        "Maker of the Three Rings"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "SA 1697",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "curufin"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Celebrimbor",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Celebrimbor"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "celegorm": {
+      "id": "celegorm",
+      "name": "Celegorm",
+      "aka": null,
+      "title": "Third son of Fëanor",
+      "roleTag": "El Hermoso · Hijo de Fëanor",
+      "roleTagEn": "The Fair · Son of Fëanor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado el Hermoso, cazador y amo del sabueso Huan. Murió a manos de Dior en el saqueo de Doriath.",
+      "bioEn": "Called the Fair, a hunter and master of the hound Huan. Slain by Dior in the sack of Doriath.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 506",
+        "reign": null
+      },
+      "weight": 2,
+      "parents": [
+        "feanor",
+        "nerdanel"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Celegorm",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Celegorm"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "curufin": {
+      "id": "curufin",
+      "name": "Curufin",
+      "aka": null,
+      "title": "Fifth son of Fëanor",
+      "roleTag": "El Astuto · Padre de Celebrimbor",
+      "roleTagEn": "The Crafty · Father of Celebrimbor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado el Astuto, heredero de la destreza manual de su padre. Murió en el saqueo de Doriath.",
+      "bioEn": "Called the Crafty, heir to his father's skill of hand. Slain in the sack of Doriath.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 506",
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "feanor",
+        "nerdanel"
+      ],
+      "children": [
+        "celebrimbor"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Curufin",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Curufin"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 5
+    },
+    "feanor": {
+      "id": "feanor",
+      "name": "Fëanor",
+      "aka": "Curufinwë",
+      "title": "High King of the Noldor",
+      "roleTag": "Creador de los Silmarils · Hijo mayor de Finwë",
+      "roleTagEn": "Maker of the Silmarils · Eldest son of Finwë",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "El más dotado de todos los Elfos: creador de los Silmarils, los palantíri y las Tengwar. Su juramento de recuperar las joyas arrastró a los Noldor de regreso a la Tierra Media y a la ruina. Murió a manos de Balrogs poco después de desembarcar.",
+      "bioEn": "The most gifted of all the Elves: maker of the Silmarils, the palantíri and the Tengwar. His oath to recover the jewels brought the Noldor back to Middle-earth and to ruin. He was slain by Balrogs soon after landing.",
+      "tags": [
+        "Creador de los Silmarils"
+      ],
+      "tagsEn": [
+        "Maker of the Silmarils"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": "YT 1169",
+        "death": "YT 1497",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finwe",
+        "miriel"
+      ],
+      "children": [
+        "maedhros",
+        "maglor",
+        "celegorm",
+        "caranthir",
+        "curufin",
+        "amrod",
+        "amras"
+      ],
+      "spouses": [
+        "nerdanel"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/F%C3%ABanor",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/F%C3%ABanor"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 8,
+      "maxWeightBelow": 5
+    },
+    "finarfin": {
+      "id": "finarfin",
+      "name": "Finarfin",
+      "aka": null,
+      "title": "King of the Noldor in Aman",
+      "roleTag": "Rey de los Noldor en Aman · Hijo de Finwë",
+      "roleTagEn": "King of the Noldor in Aman · Son of Finwë",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "El más hermoso y sabio de los hijos de Finwë. Regresó atrás en la huida de los Noldor, fue perdonado y gobierna a quienes permanecieron en Tirion.",
+      "bioEn": "The fairest and wisest of Finwë's sons. He turned back from the flight of the Noldor, was pardoned, and rules those who remained in Tirion.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1230",
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "finwe",
+        "indis"
+      ],
+      "children": [
+        "finrod",
+        "angrod",
+        "aegnor",
+        "galadriel"
+      ],
+      "spouses": [
+        "earwen"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finarfin",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finarfin"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 8,
+      "maxWeightBelow": 5
+    },
+    "findis": {
+      "id": "findis",
+      "name": "Findis",
+      "aka": null,
+      "title": "Daughter of Finwë and Indis",
+      "roleTag": "Hija de Finwë e Indis",
+      "roleTagEn": "Daughter of Finwë & Indis",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "La hija mayor del segundo matrimonio. Tras la muerte de su padre se fue con su madre a vivir entre los Vanyar.",
+      "bioEn": "The eldest child of the second marriage. After her father's death she went with her mother to dwell among the Vanyar.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "finwe",
+        "indis"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Findis",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Findis"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "finduilas": {
+      "id": "finduilas",
+      "name": "Finduilas",
+      "aka": null,
+      "title": "Princess of Nargothrond",
+      "roleTag": "Princesa de Nargothrond · Hija de Orodreth",
+      "roleTagEn": "Princess of Nargothrond · Daughter of Orodreth",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Prometida de Gwindor, pero su corazón se inclinó hacia Túrin. Capturada en el saqueo de Nargothrond, murió a manos de orcos en los Cruces del Teiglin.",
+      "bioEn": "Betrothed to Gwindor, but her heart turned to Túrin. Taken captive in the sack of Nargothrond, she was slain by Orcs at the Crossings of Teiglin.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 495",
+        "reign": null
+      },
+      "weight": 2,
+      "parents": [
+        "orodreth"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finduilas",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finduilas"
+      },
+      "generation": 4,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "fingolfin": {
+      "id": "fingolfin",
+      "name": "Fingolfin",
+      "aka": null,
+      "title": "High King of the Noldor",
+      "roleTag": "Rey Supremo Noldor · Desafió a Morgoth",
+      "roleTagEn": "High King of the Noldor · Challenged Morgoth",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Guió a la hueste más numerosa a través del Hielo Crujiente. Tras la Batalla de la Llama Súbita cabalgó solo hasta Angband e hirió a Morgoth siete veces antes de caer.",
+      "bioEn": "Led the greater host across the Grinding Ice. After the Battle of Sudden Flame he rode alone to Angband and wounded Morgoth seven times before he fell.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": "YT 1190",
+        "death": "FA 456",
+        "reign": "FA 5 – FA 456"
+      },
+      "weight": 5,
+      "parents": [
+        "finwe",
+        "indis"
+      ],
+      "children": [
+        "fingon",
+        "turgon",
+        "aredhel",
+        "argon"
+      ],
+      "spouses": [
+        "anaire"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Fingolfin",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Fingolfin"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 6,
+      "maxWeightBelow": 4
+    },
+    "fingon": {
+      "id": "fingon",
+      "name": "Fingon",
+      "aka": null,
+      "title": "High King of the Noldor",
+      "roleTag": "El Valiente · Rey Supremo de los Noldor",
+      "roleTagEn": "The Valiant · High King of the Noldor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado el Valiente. Rescató a Maedhros de Thangorodrim y sanó la discordia entre las casas. Murió a manos de Gothmog en la Batalla de las Lágrimas Innumerables.",
+      "bioEn": "Called the Valiant. He rescued Maedhros from Thangorodrim and healed the feud between the houses. Slain by Gothmog in the Battle of Unnumbered Tears.",
+      "tags": [
+        "Portó el Yelmo-dragón"
+      ],
+      "tagsEn": [
+        "Bore the Dragon-helm"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 472",
+        "reign": "FA 456 – FA 472"
+      },
+      "weight": 4,
+      "parents": [
+        "fingolfin",
+        "anaire"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Fingon",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Fingon"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "finrod": {
+      "id": "finrod",
+      "name": "Finrod",
+      "aka": "Finrod Felagund",
+      "title": "First King of Nargothrond",
+      "roleTag": "Felagund · Rey de Nargothrond",
+      "roleTagEn": "Felagund · King of Nargothrond",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado Felagund, Excavador de Cavernas y Amigo de los Hombres. Entregó su anillo a Barahir y saldó la deuda con su vida, muerto por un licántropo mientras salvaba a Beren. Camina de nuevo en Aman.",
+      "bioEn": "Called Felagund, Hewer of Caves, and Friend of Men. He gave Barahir his ring and repaid the debt with his life, slain by a werewolf while saving Beren. He walks again in Aman.",
+      "tags": [
+        "Anillo de Barahir",
+        "Reencarnado en Aman"
+      ],
+      "tagsEn": [
+        "Ring of Barahir",
+        "Re-embodied"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1300",
+        "death": "FA 465",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finrod_Felagund",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finrod"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "finwe": {
+      "id": "finwe",
+      "name": "Finwë",
+      "aka": null,
+      "title": "First King of the Noldor",
+      "roleTag": "1er Rey Noldor · Padre de los príncipes",
+      "roleTagEn": "1st High King of the Noldor · Father of princes",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Guió a los Noldor hacia Aman. De forma única entre los Elfos, se casó dos veces. Morgoth lo mató a las puertas de Formenos al robar los Silmarils, el primer crimen en el Reino Bendecido.",
+      "bioEn": "Led the Noldor to Aman. Uniquely among the Elves he married twice. Morgoth slew him at the doors of Formenos when he stole the Silmarils, the first killing in the Blessed Realm.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "YT 1495",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [],
+      "children": [
+        "feanor",
+        "fingolfin",
+        "finarfin",
+        "findis",
+        "irime"
+      ],
+      "spouses": [
+        "indis",
+        "miriel"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finw%C3%AB",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finw%C3%AB"
+      },
+      "generation": 0,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 27,
+      "maxWeightBelow": 5
+    },
+    "galadriel": {
+      "id": "galadriel",
+      "name": "Galadriel",
+      "aka": null,
+      "title": "Lady of Lórien",
+      "roleTag": "Dama de Lothlórien · Portadora de Nenya",
+      "roleTagEn": "Lady of Lothlórien · Bearer of Nenya",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "La más grande de los Noldor después de Fëanor y la última de los líderes de la rebelión en la Tierra Media. Custodió Nenya, rechazó el Anillo Único y zarpó hacia el Oeste al final de la Tercera Edad.",
+      "bioEn": "The greatest of the Noldor after Fëanor, and the last of the leaders of the rebellion in Middle-earth. She kept Nenya, refused the One Ring, and sailed West at the end of the Third Age.",
+      "tags": [
+        "Portadora de Nenya"
+      ],
+      "tagsEn": [
+        "Bearer of Nenya"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1362",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [
+        "celebrian"
+      ],
+      "spouses": [
+        "celeborn"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Galadriel",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Galadriel"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 4
+    },
+    "gilgalad": {
+      "id": "gilgalad",
+      "name": "Gil-galad",
+      "aka": "Ereinion Gil-galad",
+      "title": "Last High King of the Noldor",
+      "roleTag": "Último Rey Supremo de los Noldor",
+      "roleTagEn": "Last High King of the Noldor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Ereinion, Estrella de Resplandor. Gobernó Lindon durante la Segunda Edad, custodió Vilya y cayó junto a Elendil combatiendo contra Sauron al final de la Última Alianza.",
+      "bioEn": "Ereinion, the Star of Radiance. He ruled Lindon through the Second Age, kept Vilya, and fell with Elendil in combat with Sauron at the end of the Last Alliance.",
+      "tags": [
+        "Portador de Vilya"
+      ],
+      "tagsEn": [
+        "Bearer of Vilya"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "SA 3441",
+        "reign": "FA 510 – SA 3441"
+      },
+      "weight": 5,
+      "parents": [
+        "orodreth"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Gil-galad",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Gil-galad"
+      },
+      "generation": 4,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "idril": {
+      "id": "idril",
+      "name": "Idril",
+      "aka": "Idril Celebrindal",
+      "title": "Princess of Gondolin",
+      "roleTag": "Princesa Gondolin · Noldor",
+      "roleTagEn": "Princess of Gondolin · Noldor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamada Celebrindal, Pies de Plata. Su previsión preparó el pasaje secreto por el que escaparon los supervivientes de Gondolin. Zarpó hacia el Oeste junto a Tuor.",
+      "bioEn": "Called Celebrindal, Silver-foot. Her foresight prepared the secret way by which the survivors of Gondolin escaped. She sailed West with Tuor.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "~Y1479",
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "turgon",
+        "elenwe"
+      ],
+      "children": [],
+      "spouses": [
+        "tuor"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Idril",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Idril"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "irime": {
+      "id": "irime",
+      "name": "Irimë",
+      "aka": null,
+      "title": "Daughter of Finwë and Indis",
+      "roleTag": "Lalwen · Hija de Finwë e Indis",
+      "roleTagEn": "Lalwen · Daughter of Finwë & Indis",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "También llamada Lalwen. Era muy cercana a Fingolfin y partió con él al exilio.",
+      "bioEn": "Also called Lalwen. She was close to Fingolfin and went with him into exile.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "finwe",
+        "indis"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Irim%C3%AB",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Irim%C3%AB"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "maedhros": {
+      "id": "maedhros",
+      "name": "Maedhros",
+      "aka": null,
+      "title": "Eldest son of Fëanor",
+      "roleTag": "El Alto · Primogénito de Fëanor",
+      "roleTagEn": "The Tall · Eldest son of Fëanor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado el Alto. Colgado por Morgoth en Thangorodrim y rescatado por Fingon, cedió la corona a Fingolfin. Al final se apoderó de un Silmaril y se arrojó con él a una grieta de fuego.",
+      "bioEn": "Called the Tall. Hung by Morgoth from Thangorodrim and rescued by Fingon, he yielded the kingship to Fingolfin. At the end he seized a Silmaril and cast himself with it into a fiery chasm.",
+      "tags": [
+        "Portó el Yelmo-dragón"
+      ],
+      "tagsEn": [
+        "Bore the Dragon-helm"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 587",
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "feanor",
+        "nerdanel"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Maedhros",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Maedhros"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "maeglin": {
+      "id": "maeglin",
+      "name": "Maeglin",
+      "aka": null,
+      "title": "Lord of the House of the Mole",
+      "roleTag": "Traicionó a Gondolin · Hijo de Aredhel",
+      "roleTagEn": "Betrayed Gondolin · Son of Aredhel",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Hijo de Eöl y Aredhel, gran minero y herrero. Su deseo por Idril y su captura por Morgoth lo llevaron a traicionar Gondolin. Tuor lo arrojó desde las murallas.",
+      "bioEn": "Son of Eöl and Aredhel, a great miner and smith. His desire for Idril and his capture by Morgoth led him to betray Gondolin. Tuor cast him from the walls.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": "FA 320",
+        "death": "FA 510",
+        "reign": null
+      },
+      "weight": 3,
+      "parents": [
+        "eol",
+        "aredhel"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Maeglin",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Maeglin"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "maglor": {
+      "id": "maglor",
+      "name": "Maglor",
+      "aka": null,
+      "title": "Second son of Fëanor",
+      "roleTag": "El Cantor · Crió a Elrond y Elros",
+      "roleTagEn": "The Singer · Fostered Elrond & Elros",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "El gran cantor. Crió a Elrond y a Elros y, tras arrojar el último Silmaril al mar, vagó por las costas entonando lamentos.",
+      "bioEn": "The mighty singer. He fostered Elrond and Elros, and after casting the last Silmaril into the sea wandered the shores in lament.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 3,
+      "parents": [
+        "feanor",
+        "nerdanel"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Maglor",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Maglor"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "orodreth": {
+      "id": "orodreth",
+      "name": "Orodreth",
+      "aka": null,
+      "title": "Second and last King of Nargothrond",
+      "roleTag": "Rey de Nargothrond · Padre de Gil-galad",
+      "roleTagEn": "King of Nargothrond · Father of Gil-galad",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Guardián de Tol Sirion hasta que Sauron la tomó. Gobernó Nargothrond tras Finrod y cayó en la Batalla de Tumhalad. Aquí aparece como hijo de Angrod, según los escritos tardíos de Tolkien; en el Silmarillion publicado es hermano de Angrod.",
+      "bioEn": "Warden of Tol Sirion until Sauron took it. He ruled Nargothrond after Finrod and fell in the Battle of Tumhalad. Here he is Angrod's son, as in Tolkien's later writings; the published Silmarillion makes him Angrod's brother.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 495",
+        "reign": "FA 465 – FA 495"
+      },
+      "weight": 4,
+      "parents": [
+        "angrod"
+      ],
+      "children": [
+        "gilgalad",
+        "finduilas"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Orodreth",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Orodreth"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 2,
+      "maxWeightBelow": 5
+    },
+    "turgon": {
+      "id": "turgon",
+      "name": "Turgon",
+      "aka": null,
+      "title": "King of Gondolin",
+      "roleTag": "Rey de Gondolin · Hijo de Fingolfin",
+      "roleTagEn": "King of Gondolin · Son of Fingolfin",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Construyó la ciudad oculta de Gondolin y la gobernó durante cuatro siglos. Sucedió a Fingon como Rey Supremo y murió en la caída de su ciudad.",
+      "bioEn": "Built the hidden city of Gondolin and ruled it for four centuries. He succeeded Fingon as High King and died in the fall of his city.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": "YT 1300",
+        "death": "FA 510",
+        "reign": "FA 472 – FA 510"
+      },
+      "weight": 4,
+      "parents": [
+        "fingolfin",
+        "anaire"
+      ],
+      "children": [
+        "idril"
+      ],
+      "spouses": [
+        "elenwe"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Turgon",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Turgon"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 4
+    }
+  }
+}

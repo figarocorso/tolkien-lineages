@@ -6,106 +6,126 @@
       "weight": 5,
       "roleTag": "Eligió ser Elfo · Señor de Rivendel",
       "fandomSlug": "Elrond",
-      "gatewaySlug": "Elrond"
+      "gatewaySlug": "Elrond",
+      "roleTagEn": "Chose Elven fate · Lord of Rivendell"
     },
     "elros": {
       "weight": 5,
       "roleTag": "Eligió ser Hombre · 1er Rey de Númenor",
       "fandomSlug": "Elros",
-      "gatewaySlug": "Elros"
+      "gatewaySlug": "Elros",
+      "roleTagEn": "Chose Mortal fate · 1st King of Númenor"
     },
     "earendil": {
       "weight": 5,
       "roleTag": "El Marinero · Estrella del Atardecer",
       "fandomSlug": "Eärendil",
-      "gatewaySlug": "Eärendil"
+      "gatewaySlug": "Eärendil",
+      "roleTagEn": "The Mariner · Evening Star"
     },
     "elwing": {
       "weight": 5,
       "roleTag": "Dama del Silmaril · Sirion",
       "fandomSlug": "Elwing",
-      "gatewaySlug": "Elwing"
+      "gatewaySlug": "Elwing",
+      "roleTagEn": "Lady of the Silmaril · Sirion"
     },
     "tuor": {
       "weight": 4,
       "roleTag": "Héroe de Gondolin · Casa de Hador",
       "fandomSlug": "Tuor",
-      "gatewaySlug": "Tuor"
+      "gatewaySlug": "Tuor",
+      "roleTagEn": "Hero of Gondolin · House of Hador"
     },
     "idril": {
       "weight": 4,
       "roleTag": "Princesa Gondolin · Noldor",
       "fandomSlug": "Idril",
-      "gatewaySlug": "Idril"
+      "gatewaySlug": "Idril",
+      "roleTagEn": "Princess of Gondolin · Noldor"
     },
     "dior": {
       "weight": 4,
       "roleTag": "Heredero de Thingol · Primer Medio-elfo",
       "fandomSlug": "Dior",
-      "gatewaySlug": "Dior"
+      "gatewaySlug": "Dior",
+      "roleTagEn": "Thingol's Heir · First Half-elven"
     },
     "nimloth": {
       "weight": 2,
       "roleTag": "Reina de Doriath · Rama menor de los Sindar",
       "pruneHint": "Rama menor de Doriath (pariente de Celeborn)",
       "fandomSlug": "Nimloth_(Elf)",
-      "gatewaySlug": "Nimloth_of_Doriath"
+      "gatewaySlug": "Nimloth_of_Doriath",
+      "roleTagEn": "Queen of Doriath · Minor Sindar line",
+      "pruneHintEn": "Minor Doriath branch (kin of Celeborn)"
     },
     "huor": {
       "weight": 3,
       "roleTag": "Hermano de Húrin · Casa de Hador",
       "fandomSlug": "Huor",
-      "gatewaySlug": "Huor"
+      "gatewaySlug": "Huor",
+      "roleTagEn": "Brother of Húrin · House of Hador"
     },
     "rian": {
       "weight": 2,
       "roleTag": "Madre de Tuor · Casa de Bëor",
       "pruneHint": "Rama menor de la Casa de Bëor",
       "fandomSlug": "Rían",
-      "gatewaySlug": "Rían"
+      "gatewaySlug": "Rían",
+      "roleTagEn": "Mother of Tuor · House of Bëor",
+      "pruneHintEn": "Minor branch of the House of Bëor"
     },
     "turgon": {
       "weight": 4,
       "roleTag": "Rey de Gondolin · Hijo de Fingolfin",
       "fandomSlug": "Turgon",
-      "gatewaySlug": "Turgon"
+      "gatewaySlug": "Turgon",
+      "roleTagEn": "King of Gondolin · Son of Fingolfin"
     },
     "elenwe": {
       "weight": 2,
       "roleTag": "Vanyar · Esposa de Turgon",
       "fandomSlug": "Elenwë",
-      "gatewaySlug": "Elenwë"
+      "gatewaySlug": "Elenwë",
+      "roleTagEn": "Vanyar · Wife of Turgon"
     },
     "luthien": {
       "weight": 5,
       "roleTag": "Princesa de Doriath · La más bella",
       "fandomSlug": "Lúthien",
-      "gatewaySlug": "Lúthien"
+      "gatewaySlug": "Lúthien",
+      "roleTagEn": "Princess of Doriath · Fairest of all"
     },
     "beren": {
       "weight": 5,
       "roleTag": "Robó un Silmaril · Casa de Bëor",
       "fandomSlug": "Beren",
-      "gatewaySlug": "Beren"
+      "gatewaySlug": "Beren",
+      "roleTagEn": "Won a Silmaril · House of Bëor"
     },
     "galathil": {
       "weight": 1,
       "roleTag": "Príncipe de Doriath · Hermano de Celeborn",
       "fandomSlug": "Galathil",
-      "gatewaySlug": "Galathil"
+      "gatewaySlug": "Galathil",
+      "roleTagEn": "Prince of Doriath · Brother of Celeborn"
     },
     "galdor": {
       "weight": 2,
       "roleTag": "Señor de Dor-lómin",
       "fandomSlug": "Galdor_of_the_House_of_Hador",
-      "gatewaySlug": "Galdor_(Lord_of_Dor-lómin)"
+      "gatewaySlug": "Galdor_(Lord_of_Dor-lómin)",
+      "roleTagEn": "Lord of Dor-lómin"
     },
     "hareth": {
       "weight": 1,
       "roleTag": "Casa de Haleth (Haladin)",
       "pruneHint": "Rama antigua de los Haladin",
       "fandomSlug": "Hareth",
-      "gatewaySlug": "Hareth"
+      "gatewaySlug": "Hareth",
+      "roleTagEn": "House of Haleth (Haladin)",
+      "pruneHintEn": "Ancient branch of the Haladin"
     },
     "belegund": {
       "weight": 1,
@@ -116,39 +136,47 @@
       "weight": 5,
       "roleTag": "Rey Supremo Noldor · Desafió a Morgoth",
       "fandomSlug": "Fingolfin",
-      "gatewaySlug": "Fingolfin"
+      "gatewaySlug": "Fingolfin",
+      "roleTagEn": "High King of the Noldor · Challenged Morgoth"
     },
     "anaire": {
       "weight": 2,
       "roleTag": "Esposa de Fingolfin · Permaneció en Aman",
       "fandomSlug": "Anairë",
-      "gatewaySlug": "Anairë"
+      "gatewaySlug": "Anairë",
+      "roleTagEn": "Wife of Fingolfin · Remained in Aman"
     },
     "elwe": {
       "weight": 5,
       "roleTag": "Rey de Doriath · Señor Sindar",
       "fandomSlug": "Thingol",
-      "gatewaySlug": "Thingol"
+      "gatewaySlug": "Thingol",
+      "roleTagEn": "King of Doriath · Lord of the Sindar"
     },
     "melian": {
       "weight": 5,
       "roleTag": "Maia · Reina de Doriath",
       "fandomSlug": "Melian",
-      "gatewaySlug": "Melian"
+      "gatewaySlug": "Melian",
+      "roleTagEn": "Maia · Queen of Doriath"
     },
     "barahir": {
       "weight": 3,
       "roleTag": "Padre de Beren · Anillo de Barahir",
       "pruneHint": "Ancestros tempranos de la Casa de Bëor",
       "fandomSlug": "Barahir",
-      "gatewaySlug": "Barahir"
+      "gatewaySlug": "Barahir",
+      "roleTagEn": "Father of Beren · Ring of Barahir",
+      "pruneHintEn": "Early ancestors of the House of Bëor"
     },
     "emeldir": {
       "weight": 2,
       "roleTag": "Madre de Beren · La de Corazón de Hombre",
       "pruneHint": "Rama menor de la Casa de Bëor",
       "fandomSlug": "Emeldir",
-      "gatewaySlug": "Emeldir"
+      "gatewaySlug": "Emeldir",
+      "roleTagEn": "Mother of Beren · The Man-hearted",
+      "pruneHintEn": "Minor branch of the House of Bëor"
     },
     "galadhon": {
       "weight": 1,
@@ -160,7 +188,9 @@
       "roleTag": "Fundador de la Casa de Hador",
       "pruneHint": "Ancestros tempranos de los Edain",
       "fandomSlug": "Hador",
-      "gatewaySlug": "Hador"
+      "gatewaySlug": "Hador",
+      "roleTagEn": "Founder of the House of Hador",
+      "pruneHintEn": "Early ancestors of the Edain"
     },
     "gildis": {
       "weight": 1,
@@ -181,13 +211,15 @@
       "weight": 5,
       "roleTag": "1er Rey Noldor · Padre de los príncipes",
       "fandomSlug": "Finwë",
-      "gatewaySlug": "Finwë"
+      "gatewaySlug": "Finwë",
+      "roleTagEn": "1st High King of the Noldor · Father of princes"
     },
     "indis": {
       "weight": 4,
       "roleTag": "Vanyar · Segunda esposa de Finwë",
       "fandomSlug": "Indis",
-      "gatewaySlug": "Indis"
+      "gatewaySlug": "Indis",
+      "roleTagEn": "Vanyar · Second wife of Finwë"
     },
     "bregor": {
       "weight": 1,
@@ -203,7 +235,8 @@
       "weight": 2,
       "roleTag": "Hermano de Thingol y Olwë",
       "fandomSlug": "Elmo",
-      "gatewaySlug": "Elmo"
+      "gatewaySlug": "Elmo",
+      "roleTagEn": "Brother of Thingol and Olwë"
     },
     "hathol": {
       "weight": 1,
@@ -229,7 +262,8 @@
       "weight": 2,
       "roleTag": "Sabia de la Casa de Marach",
       "fandomSlug": "Adanel",
-      "gatewaySlug": "Adanel"
+      "gatewaySlug": "Adanel",
+      "roleTagEn": "Wise woman of the House of Marach"
     },
     "magor": {
       "weight": 1,
@@ -280,13 +314,294 @@
       "weight": 2,
       "roleTag": "Primer caudillo de la Casa de Hador",
       "fandomSlug": "Marach",
-      "gatewaySlug": "Marach"
+      "gatewaySlug": "Marach",
+      "roleTagEn": "First chieftain of the House of Hador"
     },
     "beor": {
       "weight": 3,
       "roleTag": "Primer caudillo de los Edain (Casa de Bëor)",
       "fandomSlug": "Bëor",
-      "gatewaySlug": "Bëor"
+      "gatewaySlug": "Bëor",
+      "roleTagEn": "First chieftain of the Edain (House of Bëor)"
+    },
+    "aragorn": {
+      "weight": 5,
+      "roleTag": "Rey Elessar · Heredero de Isildur",
+      "fandomSlug": "Aragorn_II",
+      "gatewaySlug": "Aragorn",
+      "roleTagEn": "King Elessar · Heir of Isildur"
+    },
+    "arwen": {
+      "weight": 5,
+      "roleTag": "Undómiel · Estrella de la Tarde",
+      "fandomSlug": "Arwen",
+      "gatewaySlug": "Arwen",
+      "roleTagEn": "Undómiel · Evenstar"
+    },
+    "arathorn2": {
+      "weight": 3,
+      "roleTag": "15º Capitán de los Dúnedain",
+      "fandomSlug": "Arathorn_II",
+      "gatewaySlug": "Arathorn_II",
+      "roleTagEn": "15th Chieftain of the Dúnedain"
+    },
+    "gilraen": {
+      "weight": 3,
+      "roleTag": "Madre de Aragorn · Dúnedain del Norte",
+      "pruneHint": "Ancestros maternos de Aragorn (Dúnedain)",
+      "fandomSlug": "Gilraen",
+      "gatewaySlug": "Gilraen",
+      "roleTagEn": "Mother of Aragorn · Dúnedain of the North",
+      "pruneHintEn": "Aragorn's maternal Dúnedain ancestors"
+    },
+    "dirhael": {
+      "weight": 1,
+      "roleTag": "Dúnedain · Padre de Gilraen",
+      "fandomSlug": "Dírhael",
+      "gatewaySlug": "Dírhael",
+      "roleTagEn": "Dúnedain · Father of Gilraen"
+    },
+    "ivorwen": {
+      "weight": 1,
+      "roleTag": "Dúnedain · Madre de Gilraen",
+      "fandomSlug": "Ivorwen",
+      "gatewaySlug": "Ivorwen",
+      "roleTagEn": "Dúnedain · Mother of Gilraen"
+    },
+    "gilbarad": {
+      "weight": 1,
+      "roleTag": "Dúnedain · Padre de Ivorwen",
+      "fandomSlug": "Gilbarad",
+      "gatewaySlug": "Gilbarad",
+      "roleTagEn": "Dúnedain · Father of Ivorwen"
+    },
+    "dunedain-bridge": {
+      "weight": 4,
+      "roleTag": "37 generaciones · Reyes de Arnor y Capitanes",
+      "fandomSlug": "Chieftains_of_the_Dúnedain",
+      "gatewaySlug": "Chieftains_of_the_Dúnedain",
+      "roleTagEn": "37 generations · Kings of Arnor & Chieftains"
+    },
+    "isildur": {
+      "weight": 5,
+      "roleTag": "Cortó el Anillo Único · Rey de Gondor y Arnor",
+      "fandomSlug": "Isildur",
+      "gatewaySlug": "Isildur",
+      "roleTagEn": "Cut the One Ring · King of Gondor & Arnor"
+    },
+    "elendil": {
+      "weight": 5,
+      "roleTag": "El Alto · Fundador de Arnor y Gondor",
+      "pruneHint": "Señores de Andúnië en Númenor",
+      "fandomSlug": "Elendil",
+      "gatewaySlug": "Elendil",
+      "roleTagEn": "The Tall · Founder of Arnor & Gondor",
+      "pruneHintEn": "Lords of Andúnië in Númenor"
+    },
+    "amandil": {
+      "weight": 2,
+      "roleTag": "Último Señor de Andúnië · Líder de los Fieles",
+      "fandomSlug": "Amandil",
+      "gatewaySlug": "Amandil",
+      "roleTagEn": "Last Lord of Andúnië · Leader of the Faithful"
+    },
+    "numendil": {
+      "weight": 1,
+      "roleTag": "Señor de Andúnië · Númenor",
+      "fandomSlug": "Númendil",
+      "gatewaySlug": "Númendil",
+      "roleTagEn": "Lord of Andúnië · Númenor"
+    },
+    "celebrian": {
+      "weight": 4,
+      "roleTag": "Esposa de Elrond · Hija de Galadriel",
+      "fandomSlug": "Celebrían",
+      "gatewaySlug": "Celebrían",
+      "roleTagEn": "Wife of Elrond · Daughter of Galadriel"
+    },
+    "celeborn": {
+      "weight": 4,
+      "roleTag": "Señor de Lothlórien · Príncipe de Doriath",
+      "pruneHint": "Rama antigua de Doriath (Elmo)",
+      "fandomSlug": "Celeborn",
+      "gatewaySlug": "Celeborn",
+      "roleTagEn": "Lord of Lothlórien · Prince of Doriath",
+      "pruneHintEn": "Ancient Doriath branch (Elmo)"
+    },
+    "galadriel": {
+      "weight": 5,
+      "roleTag": "Dama de Lothlórien · Portadora de Nenya",
+      "fandomSlug": "Galadriel",
+      "gatewaySlug": "Galadriel",
+      "roleTagEn": "Lady of Lothlórien · Bearer of Nenya"
+    },
+    "finrod": {
+      "weight": 5,
+      "roleTag": "Felagund · Rey de Nargothrond",
+      "fandomSlug": "Finrod_Felagund",
+      "gatewaySlug": "Finrod",
+      "roleTagEn": "Felagund · King of Nargothrond"
+    },
+    "finarfin": {
+      "weight": 4,
+      "roleTag": "Rey de los Noldor en Aman · Hijo de Finwë",
+      "fandomSlug": "Finarfin",
+      "gatewaySlug": "Finarfin",
+      "roleTagEn": "King of the Noldor in Aman · Son of Finwë"
+    },
+    "earwen": {
+      "weight": 4,
+      "roleTag": "Princesa de Alqualondë · Hija de Olwë",
+      "fandomSlug": "Eärwen",
+      "gatewaySlug": "Eärwen",
+      "roleTagEn": "Princess of Alqualondë · Daughter of Olwë"
+    },
+    "olwe": {
+      "weight": 4,
+      "roleTag": "Rey de los Teleri en Aman · Hermano de Thingol",
+      "fandomSlug": "Olwë",
+      "gatewaySlug": "Olwë",
+      "roleTagEn": "King of the Teleri in Aman · Brother of Thingol"
+    },
+    "feanor": {
+      "weight": 5,
+      "roleTag": "Creador de los Silmarils · Hijo mayor de Finwë",
+      "roleTagEn": "Maker of the Silmarils · Eldest son of Finwë",
+      "fandomSlug": "Fëanor",
+      "gatewaySlug": "Fëanor"
+    },
+    "celebrimbor": {
+      "weight": 5,
+      "roleTag": "Forjador de los Anillos · Nieto de Fëanor",
+      "roleTagEn": "Forger of the Rings · Grandson of Fëanor",
+      "fandomSlug": "Celebrimbor",
+      "gatewaySlug": "Celebrimbor"
+    },
+    "gilgalad": {
+      "weight": 5,
+      "roleTag": "Último Rey Supremo de los Noldor",
+      "roleTagEn": "Last High King of the Noldor",
+      "fandomSlug": "Gil-galad",
+      "gatewaySlug": "Gil-galad"
+    },
+    "maedhros": {
+      "weight": 4,
+      "roleTag": "El Alto · Primogénito de Fëanor",
+      "roleTagEn": "The Tall · Eldest son of Fëanor",
+      "fandomSlug": "Maedhros",
+      "gatewaySlug": "Maedhros"
+    },
+    "maglor": {
+      "weight": 3,
+      "roleTag": "El Cantor · Crió a Elrond y Elros",
+      "roleTagEn": "The Singer · Fostered Elrond & Elros",
+      "fandomSlug": "Maglor",
+      "gatewaySlug": "Maglor"
+    },
+    "curufin": {
+      "weight": 4,
+      "roleTag": "El Astuto · Padre de Celebrimbor",
+      "roleTagEn": "The Crafty · Father of Celebrimbor",
+      "fandomSlug": "Curufin",
+      "gatewaySlug": "Curufin"
+    },
+    "celegorm": {
+      "weight": 2,
+      "roleTag": "El Hermoso · Hijo de Fëanor",
+      "roleTagEn": "The Fair · Son of Fëanor",
+      "fandomSlug": "Celegorm",
+      "gatewaySlug": "Celegorm"
+    },
+    "caranthir": {
+      "weight": 2,
+      "roleTag": "El Oscuro · Señor de Thargelion",
+      "roleTagEn": "The Dark · Lord of Thargelion",
+      "fandomSlug": "Caranthir",
+      "gatewaySlug": "Caranthir"
+    },
+    "amrod": {
+      "weight": 1,
+      "roleTag": "Hijo menor de Fëanor",
+      "roleTagEn": "Younger son of Fëanor",
+      "fandomSlug": "Amrod",
+      "gatewaySlug": "Amrod"
+    },
+    "amras": {
+      "weight": 1,
+      "roleTag": "Gemelo de Amrod · Hijo de Fëanor",
+      "roleTagEn": "Twin of Amrod · Son of Fëanor",
+      "fandomSlug": "Amras",
+      "gatewaySlug": "Amras"
+    },
+    "fingon": {
+      "weight": 4,
+      "roleTag": "El Valiente · Rey Supremo de los Noldor",
+      "roleTagEn": "The Valiant · High King of the Noldor",
+      "fandomSlug": "Fingon",
+      "gatewaySlug": "Fingon"
+    },
+    "aredhel": {
+      "weight": 3,
+      "roleTag": "La Dama Blanca de los Noldor",
+      "roleTagEn": "White Lady of the Noldor",
+      "fandomSlug": "Aredhel",
+      "gatewaySlug": "Aredhel"
+    },
+    "maeglin": {
+      "weight": 3,
+      "roleTag": "Traicionó a Gondolin · Hijo de Aredhel",
+      "roleTagEn": "Betrayed Gondolin · Son of Aredhel",
+      "fandomSlug": "Maeglin",
+      "gatewaySlug": "Maeglin"
+    },
+    "argon": {
+      "weight": 1,
+      "roleTag": "Hijo menor de Fingolfin",
+      "roleTagEn": "Youngest son of Fingolfin",
+      "fandomSlug": "Argon",
+      "gatewaySlug": "Argon"
+    },
+    "angrod": {
+      "weight": 4,
+      "roleTag": "Hijo de Finarfin · Padre de Orodreth",
+      "roleTagEn": "Son of Finarfin · Father of Orodreth",
+      "fandomSlug": "Angrod",
+      "gatewaySlug": "Angrod"
+    },
+    "orodreth": {
+      "weight": 4,
+      "roleTag": "Rey de Nargothrond · Padre de Gil-galad",
+      "roleTagEn": "King of Nargothrond · Father of Gil-galad",
+      "fandomSlug": "Orodreth",
+      "gatewaySlug": "Orodreth"
+    },
+    "aegnor": {
+      "weight": 2,
+      "roleTag": "Hijo de Finarfin · Amó a Andreth",
+      "roleTagEn": "Son of Finarfin · Loved Andreth",
+      "fandomSlug": "Aegnor",
+      "gatewaySlug": "Aegnor"
+    },
+    "finduilas": {
+      "weight": 2,
+      "roleTag": "Princesa de Nargothrond · Hija de Orodreth",
+      "roleTagEn": "Princess of Nargothrond · Daughter of Orodreth",
+      "fandomSlug": "Finduilas",
+      "gatewaySlug": "Finduilas"
+    },
+    "findis": {
+      "weight": 1,
+      "roleTag": "Hija de Finwë e Indis",
+      "roleTagEn": "Daughter of Finwë & Indis",
+      "fandomSlug": "Findis",
+      "gatewaySlug": "Findis"
+    },
+    "irime": {
+      "weight": 1,
+      "roleTag": "Lalwen · Hija de Finwë e Indis",
+      "roleTagEn": "Lalwen · Daughter of Finwë & Indis",
+      "fandomSlug": "Irimë",
+      "gatewaySlug": "Irimë"
     }
   }
 }

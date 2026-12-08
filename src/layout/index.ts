@@ -1,6 +1,7 @@
 import type { AncestryTreeData } from "../types";
 import { computeBranchesAncestryLayout } from "./branchesLayout";
 import { computeCoupledAncestryLayout } from "./couplesLayout";
+import { computeDescendantsLayout } from "./descendantsLayout";
 import type { LayoutMode, TreeLayoutResult } from "./types";
 
 export {
@@ -53,6 +54,14 @@ export function computeAncestryLayout(
   customLevelH?: number,
   mode: LayoutMode = "branches"
 ): TreeLayoutResult {
+  if (data.direction === "descendants-down") {
+    return computeDescendantsLayout(
+      data,
+      minWeight,
+      manualOverrides,
+      customLevelH
+    );
+  }
   if (mode === "couples") {
     return computeCoupledAncestryLayout(
       data,

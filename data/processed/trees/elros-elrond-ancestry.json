@@ -1,7 +1,9 @@
 {
   "id": "elros-elrond-ancestry",
   "title": "Ascendencia de Elros y Elrond",
+  "titleEn": "Ancestry of Elros & Elrond",
   "subtitle": "Hacia la antigüedad por rama paterna y materna — desde los Peredhil hasta los reyes de los Noldor, los Sindar, los Edain y los Maiar.",
+  "subtitleEn": "Upward into antiquity through both paternal and maternal lines — from the Half-elven to the kings of the Noldor, Sindar, Edain, and Maiar.",
   "direction": "ancestors-up",
   "rootPair": {
     "ids": [
@@ -9,10 +11,12 @@
       "elros"
     ],
     "label": "Los gemelos Peredhil (Medio-elfos)",
+    "labelEn": "The Half-elven twins (Peredhil)",
     "parentIds": [
       "earendil",
       "elwing"
-    ]
+    ],
+    "relation": "siblings"
   },
   "defaultMinWeight": 3,
   "stats": {
@@ -39,13 +43,17 @@
       "aka": null,
       "title": "Wise-woman of the House of Marach",
       "roleTag": "Sabia de la Casa de Marach",
+      "roleTagEn": "Wise woman of the House of Marach",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Daughter of Malach. She preserved the Tale of Adanel, the dark legend of how Men first fell under the Shadow, and taught it to Andreth.",
+      "bio": "Hija de Malach. Conservó el Relato de Adanel, la oscura leyenda de cómo los Hombres cayeron por primera vez bajo la Sombra, y se lo enseñó a Andreth.",
+      "bioEn": "Daughter of Malach. She preserved the Tale of Adanel, the dark legend of how Men first fell under the Shadow, and taught it to Andreth.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -69,7 +77,9 @@
       },
       "generation": 6,
       "ancestorsCount": 3,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "anaire": {
       "id": "anaire",
@@ -77,13 +87,17 @@
       "aka": null,
       "title": "Wife of Fingolfin",
       "roleTag": "Esposa de Fingolfin · Permaneció en Aman",
+      "roleTagEn": "Wife of Fingolfin · Remained in Aman",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "noldor",
       "groupLabel": "Noldor",
       "groupSub": "Deep Elves",
-      "bio": "A friend of Eärwen. She would not leave Aman and remained behind when her husband and children went into exile.",
+      "bio": "Amiga de Eärwen. Se negó a abandonar Aman y permaneció allí cuando su esposo y sus hijos partieron al exilio.",
+      "bioEn": "A friend of Eärwen. She would not leave Aman and remained behind when her husband and children went into exile.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -107,7 +121,9 @@
       },
       "generation": 4,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "barahir": {
       "id": "barahir",
@@ -115,13 +131,19 @@
       "aka": null,
       "title": "Last Lord of Ladros",
       "roleTag": "Padre de Beren · Anillo de Barahir",
+      "roleTagEn": "Father of Beren · Ring of Barahir",
       "pruneHint": "Ancestros tempranos de la Casa de Bëor",
+      "pruneHintEn": "Early ancestors of the House of Bëor",
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "He rescued Finrod at the Fen of Serech and received his ring in pledge. He held out as an outlaw in Dorthonion until Gorlim was tricked into betraying the camp at Tarn Aeluin.",
+      "bio": "Rescató a Finrod en el Pantano de Serech y recibió su anillo como prenda. Resistió como proscrito en Dorthonion hasta que Gorlim fue engañado para traicionar el campamento de Tarn Aeluin.",
+      "bioEn": "He rescued Finrod at the Fen of Serech and received his ring in pledge. He held out as an outlaw in Dorthonion until Gorlim was tricked into betraying the camp at Tarn Aeluin.",
       "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
         "Ring of Barahir"
       ],
       "fate": null,
@@ -146,7 +168,9 @@
       },
       "generation": 4,
       "ancestorsCount": 5,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "baran": {
       "id": "baran",
@@ -154,13 +178,17 @@
       "aka": null,
       "title": "Elder son of Bëor",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "He took up the rule of his people in Estolad when his father went to Nargothrond.",
+      "bio": "Asumió el liderazgo de su pueblo en Estolad cuando su padre marchó a Nargothrond.",
+      "bioEn": "He took up the rule of his people in Estolad when his father went to Nargothrond.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 289",
@@ -182,7 +210,9 @@
       },
       "generation": 8,
       "ancestorsCount": 1,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "beldir": {
       "id": "beldir",
@@ -190,13 +220,17 @@
       "aka": null,
       "title": "Son of Belen",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Father of Belemir.",
+      "bio": "Padre de Belemir.",
+      "bioEn": "Father of Belemir.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -217,7 +251,9 @@
       },
       "generation": 7,
       "ancestorsCount": 2,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "belegund": {
       "id": "belegund",
@@ -225,13 +261,17 @@
       "aka": null,
       "title": "Outlaw of Dorthonion",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Brother of Baragund and one of Barahir's twelve, slain at Tarn Aeluin. Father of Rían.",
+      "bio": "Hermano de Baragund y uno de los doce compañeros de Barahir, muerto en Tarn Aeluin. Padre de Rían.",
+      "bioEn": "Brother of Baragund and one of Barahir's twelve, slain at Tarn Aeluin. Father of Rían.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 422",
@@ -252,7 +292,9 @@
       },
       "generation": 4,
       "ancestorsCount": 6,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "belemir": {
       "id": "belemir",
@@ -260,13 +302,17 @@
       "aka": null,
       "title": "Son of Beldir",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "His marriage to Adanel joined the First House to the Third.",
+      "bio": "Su matrimonio con Adanel unió la Primera Casa de los Edain con la Tercera.",
+      "bioEn": "His marriage to Adanel joined the First House to the Third.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -289,7 +335,9 @@
       },
       "generation": 6,
       "ancestorsCount": 3,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "belen": {
       "id": "belen",
@@ -297,13 +345,17 @@
       "aka": null,
       "title": "Younger son of Bëor",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Ancestor of Emeldir, and through her of Beren.",
+      "bio": "Ancestro de Emeldir y, a través de ella, de Beren.",
+      "bioEn": "Ancestor of Emeldir, and through her of Beren.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 292",
@@ -324,7 +376,9 @@
       },
       "generation": 8,
       "ancestorsCount": 1,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "beor": {
       "id": "beor",
@@ -332,13 +386,17 @@
       "aka": null,
       "title": "First chieftain of the First House",
       "roleTag": "Primer caudillo de los Edain (Casa de Bëor)",
+      "roleTagEn": "First chieftain of the Edain (House of Bëor)",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Born Balan. He led the first Men into Beleriand, where Finrod found them sleeping and woke them with song. He served Finrod in Nargothrond until he died of his own will, aged 93.",
+      "bio": "Nacido como Balan. Guió a los primeros Hombres hacia Beleriand, donde Finrod los halló dormidos y los despertó con su canto. Sirvió a Finrod en Nargothrond hasta morir por voluntad propia a los 93 años.",
+      "bioEn": "Born Balan. He led the first Men into Beleriand, where Finrod found them sleeping and woke them with song. He served Finrod in Nargothrond until he died of his own will, aged 93.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 262",
@@ -358,7 +416,9 @@
       },
       "generation": 9,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "beren": {
       "id": "beren",
@@ -366,13 +426,20 @@
       "aka": "Beren Erchamion",
       "title": "Lord of the House of Bëor",
       "roleTag": "Robó un Silmaril · Casa de Bëor",
+      "roleTagEn": "Won a Silmaril · House of Bëor",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Erchamion, the One-handed. Last survivor of Barahir's outlaws, he cut a Silmaril from Morgoth's crown for the hand of Lúthien, died, and was returned to life.",
+      "bio": "Erchamion, el Manco. Último superviviente de los proscritos de Barahir, arrancó un Silmaril de la corona de Morgoth por la mano de Lúthien, murió y fue devuelto a la vida.",
+      "bioEn": "Erchamion, the One-handed. Last survivor of Barahir's outlaws, he cut a Silmaril from Morgoth's crown for the hand of Lúthien, died, and was returned to life.",
       "tags": [
+        "Anillo de Barahir",
+        "Regresó de la muerte"
+      ],
+      "tagsEn": [
         "Ring of Barahir",
         "Returned from death"
       ],
@@ -399,7 +466,9 @@
       },
       "generation": 3,
       "ancestorsCount": 15,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "beren1": {
       "id": "beren1",
@@ -407,13 +476,17 @@
       "aka": null,
       "title": "Son of Belemir and Adanel",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Grandfather of Beren Erchamion, who was named for him.",
+      "bio": "Abuelo de Beren Erchamion, que recibió su nombre en su honor.",
+      "bioEn": "Grandfather of Beren Erchamion, who was named for him.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -435,7 +508,9 @@
       },
       "generation": 5,
       "ancestorsCount": 8,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "boromir_b": {
       "id": "boromir_b",
@@ -443,13 +518,17 @@
       "aka": null,
       "title": "First Lord of Ladros",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "The Noldor granted him the lordship of Ladros in Dorthonion. The later Boromirs of Gondor were named for him.",
+      "bio": "Los Noldor le concedieron el señorío de Ladros en Dorthonion. Los posteriores Boromir de Gondor recibieron su nombre en su honor.",
+      "bioEn": "The Noldor granted him the lordship of Ladros in Dorthonion. The later Boromirs of Gondor were named for him.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 338",
@@ -472,7 +551,9 @@
       },
       "generation": 6,
       "ancestorsCount": 3,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "boron": {
       "id": "boron",
@@ -480,13 +561,17 @@
       "aka": null,
       "title": "Chieftain of the First House",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Son of Baran and third lord of his people.",
+      "bio": "Hijo de Baran y tercer señor de su pueblo.",
+      "bioEn": "Son of Baran and third lord of his people.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 315",
@@ -508,7 +593,9 @@
       },
       "generation": 7,
       "ancestorsCount": 2,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "bregolas": {
       "id": "bregolas",
@@ -516,13 +603,17 @@
       "aka": null,
       "title": "Lord of Ladros",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Elder son of Bregor. He fell in the Battle of Sudden Flame beside Angrod and Aegnor.",
+      "bio": "Hijo mayor de Bregor. Cayó en la Batalla de la Llama Súbita junto a Angrod y Aegnor.",
+      "bioEn": "Elder son of Bregor. He fell in the Battle of Sudden Flame beside Angrod and Aegnor.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 393",
@@ -545,7 +636,9 @@
       },
       "generation": 5,
       "ancestorsCount": 5,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "bregor": {
       "id": "bregor",
@@ -553,13 +646,17 @@
       "aka": null,
       "title": "Lord of Ladros",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Father of Bregolas and Barahir. His bow was kept as an heirloom in Númenor.",
+      "bio": "Padre de Bregolas y Barahir. Su arco se conservó como reliquia en Númenor.",
+      "bioEn": "Father of Bregolas and Barahir. His bow was kept as an heirloom in Númenor.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 359",
@@ -584,7 +681,9 @@
       },
       "generation": 5,
       "ancestorsCount": 4,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "dior": {
       "id": "dior",
@@ -592,13 +691,19 @@
       "aka": "Dior Eluchíl",
       "title": "Last King of Doriath",
       "roleTag": "Heredero de Thingol · Primer Medio-elfo",
+      "roleTagEn": "Thingol's Heir · First Half-elven",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "halfelven",
       "groupLabel": "Peredhil",
       "groupSub": "Half-elven",
-      "bio": "Eluchíl, Thingol's Heir, the first of the Half-elven. He restored Doriath and wore the Silmaril openly, and was slain when the sons of Fëanor came to claim it.",
+      "bio": "Eluchíl, Heredero de Thingol, el primero de los Medio-elfos. Restauró Doriath y llevó el Silmaril a la vista de todos; cayó cuando los hijos de Fëanor acudieron a reclamarlo.",
+      "bioEn": "Eluchíl, Thingol's Heir, the first of the Half-elven. He restored Doriath and wore the Silmaril openly, and was slain when the sons of Fëanor came to claim it.",
       "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
         "Ring of Barahir"
       ],
       "fate": null,
@@ -626,7 +731,9 @@
       },
       "generation": 2,
       "ancestorsCount": 19,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "earendil": {
       "id": "earendil",
@@ -634,13 +741,17 @@
       "aka": null,
       "title": "The Mariner",
       "roleTag": "El Marinero · Estrella del Atardecer",
+      "roleTagEn": "The Mariner · Evening Star",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "halfelven",
       "groupLabel": "Peredhil",
       "groupSub": "Half-elven",
-      "bio": "Son of Tuor and Idril. He sailed to Valinor to plead for Elves and Men, and now sails the sky in Vingilot with the Silmaril on his brow as the Evening Star.",
+      "bio": "Hijo de Tuor e Idril. Navegó hasta Valinor para interceder por Elfos y Hombres, y hoy surca los cielos en Vingilot con el Silmaril en la frente como la Estrella del Atardecer.",
+      "bioEn": "Son of Tuor and Idril. He sailed to Valinor to plead for Elves and Men, and now sails the sky in Vingilot with the Silmaril on his brow as the Evening Star.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": "FA 503",
@@ -665,7 +776,9 @@
       },
       "generation": 1,
       "ancestorsCount": 30,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "elenwe": {
       "id": "elenwe",
@@ -673,13 +786,17 @@
       "aka": null,
       "title": "Wife of Turgon",
       "roleTag": "Vanyar · Esposa de Turgon",
+      "roleTagEn": "Vanyar · Wife of Turgon",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "vanyar",
       "groupLabel": "Vanyar",
       "groupSub": "Fair Elves",
-      "bio": "A Vanya who followed her husband into exile. She perished in the crossing of the Helcaraxë; Turgon barely saved their daughter Idril.",
+      "bio": "Una Vanya que siguió a su esposo al exilio. Pereció al cruzar el Helcaraxë; Turgon apenas logró salvar a su hija Idril.",
+      "bioEn": "A Vanya who followed her husband into exile. She perished in the crossing of the Helcaraxë; Turgon barely saved their daughter Idril.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -700,7 +817,9 @@
       },
       "generation": 3,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "elmo": {
       "id": "elmo",
@@ -708,13 +827,17 @@
       "aka": null,
       "title": "Brother of Elwë and Olwë",
       "roleTag": "Hermano de Thingol y Olwë",
+      "roleTagEn": "Brother of Thingol and Olwë",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "sindar",
       "groupLabel": "Sindar",
       "groupSub": "Grey Elves",
-      "bio": "The youngest of the three brothers, who stayed in Beleriand out of love for Elwë. Grandfather of Celeborn.",
+      "bio": "El menor de los tres hermanos, que permaneció en Beleriand por amor a Elwë. Abuelo de Celeborn.",
+      "bioEn": "The youngest of the three brothers, who stayed in Beleriand out of love for Elwë. Grandfather of Celeborn.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": null,
@@ -733,7 +856,9 @@
       },
       "generation": 5,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "elrond": {
       "id": "elrond",
@@ -741,13 +866,19 @@
       "aka": null,
       "title": "Lord of Rivendell",
       "roleTag": "Eligió ser Elfo · Señor de Rivendel",
+      "roleTagEn": "Chose Elven fate · Lord of Rivendell",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "halfelven",
       "groupLabel": "Peredhil",
       "groupSub": "Half-elven",
-      "bio": "He chose the fate of the Elves. Herald of Gil-galad, founder of Imladris and keeper of Vilya, he sheltered the heirs of Isildur for an age and sailed West after the War of the Ring.",
+      "bio": "Eligió el destino de los Elfos. Heraldo de Gil-galad, fundador de Imladris y portador de Vilya, protegió a los herederos de Isildur durante toda una edad y zarpó hacia el Oeste tras la Guerra del Anillo.",
+      "bioEn": "He chose the fate of the Elves. Herald of Gil-galad, founder of Imladris and keeper of Vilya, he sheltered the heirs of Isildur for an age and sailed West after the War of the Ring.",
       "tags": [
+        "Portador de Vilya"
+      ],
+      "tagsEn": [
         "Bearer of Vilya"
       ],
       "fate": "a",
@@ -775,7 +906,9 @@
       },
       "generation": 0,
       "ancestorsCount": 48,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "elros": {
       "id": "elros",
@@ -783,13 +916,19 @@
       "aka": "Tar-Minyatur",
       "title": "First King of Númenor",
       "roleTag": "Eligió ser Hombre · 1er Rey de Númenor",
+      "roleTagEn": "Chose Mortal fate · 1st King of Númenor",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "halfelven",
       "groupLabel": "Peredhil",
       "groupSub": "Half-elven",
-      "bio": "Twin of Elrond. He chose the fate of Men and ruled Númenor as Tar-Minyatur for 410 years. From him descend the Kings of Númenor, Arnor and Gondor.",
+      "bio": "Gemelo de Elrond. Eligió el destino de los Hombres y gobernó Númenor como Tar-Minyatur durante 410 años. De él descienden los Reyes de Númenor, Arnor y Gondor.",
+      "bioEn": "Twin of Elrond. He chose the fate of Men and ruled Númenor as Tar-Minyatur for 410 years. From him descend the Kings of Númenor, Arnor and Gondor.",
       "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
         "Ring of Barahir"
       ],
       "fate": null,
@@ -816,7 +955,9 @@
       },
       "generation": 0,
       "ancestorsCount": 48,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "elwe": {
       "id": "elwe",
@@ -824,13 +965,19 @@
       "aka": "Elu Thingol, Singollo",
       "title": "First King of Doriath",
       "roleTag": "Rey de Doriath · Señor Sindar",
+      "roleTagEn": "King of Doriath · Lord of the Sindar",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "sindar",
       "groupLabel": "Sindar",
       "groupSub": "Grey Elves",
-      "bio": "Elu Thingol, Greycloak. He alone of the Sindar had seen the Light of the Trees. Lost in Nan Elmoth under Melian's enchantment, he stayed and became High King of the Sindar. Dwarves of Nogrod slew him for the Nauglamír and its Silmaril.",
+      "bio": "Elu Thingol, Mantogrís. Fue el único de los Sindar que vio la Luz de los Árboles. Perdido en Nan Elmoth bajo el encantamiento de Melian, se quedó y se convirtió en Rey Supremo de los Sindar. Enanos de Nogrod lo asesinaron por el Nauglamír y su Silmaril.",
+      "bioEn": "Elu Thingol, Greycloak. He alone of the Sindar had seen the Light of the Trees. Lost in Nan Elmoth under Melian's enchantment, he stayed and became High King of the Sindar. Dwarves of Nogrod slew him for the Nauglamír and its Silmaril.",
       "tags": [
+        "Calaquendi (Elfo de la Luz)"
+      ],
+      "tagsEn": [
         "Calaquendi"
       ],
       "fate": null,
@@ -853,7 +1000,9 @@
       },
       "generation": 4,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "elwing": {
       "id": "elwing",
@@ -861,13 +1010,19 @@
       "aka": null,
       "title": "Lady of the Havens of Sirion",
       "roleTag": "Dama del Silmaril · Sirion",
+      "roleTagEn": "Lady of the Silmaril · Sirion",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "halfelven",
       "groupLabel": "Peredhil",
       "groupSub": "Half-elven",
-      "bio": "She escaped Doriath with the Silmaril. When the sons of Fëanor attacked again she cast herself into the sea, and Ulmo bore her as a white bird to Eärendil's ship.",
+      "bio": "Escapó de Doriath con el Silmaril. Cuando los hijos de Fëanor atacaron de nuevo, se arrojó al mar, y Ulmo la llevó transformada en un ave blanca hasta el barco de Eärendil.",
+      "bioEn": "She escaped Doriath with the Silmaril. When the sons of Fëanor attacked again she cast herself into the sea, and Ulmo bore her as a white bird to Eärendil's ship.",
       "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
         "Ring of Barahir"
       ],
       "fate": "a",
@@ -894,7 +1049,9 @@
       },
       "generation": 1,
       "ancestorsCount": 24,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "emeldir": {
       "id": "emeldir",
@@ -902,13 +1059,17 @@
       "aka": null,
       "title": "The Man-hearted",
       "roleTag": "Madre de Beren · La de Corazón de Hombre",
+      "roleTagEn": "Mother of Beren · The Man-hearted",
       "pruneHint": "Rama menor de la Casa de Bëor",
+      "pruneHintEn": "Minor branch of the House of Bëor",
       "sex": "f",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "When Dorthonion fell she armed the women and children and led them over the mountains to Brethil rather than flee without a fight.",
+      "bio": "Cuando cayó Dorthonion, armó a las mujeres y los niños y los guió a través de las montañas hasta Brethil en lugar de huir sin luchar.",
+      "bioEn": "When Dorthonion fell she armed the women and children and led them over the mountains to Brethil rather than flee without a fight.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 406",
@@ -931,7 +1092,9 @@
       },
       "generation": 4,
       "ancestorsCount": 9,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "fingolfin": {
       "id": "fingolfin",
@@ -939,13 +1102,17 @@
       "aka": null,
       "title": "High King of the Noldor",
       "roleTag": "Rey Supremo Noldor · Desafió a Morgoth",
+      "roleTagEn": "High King of the Noldor · Challenged Morgoth",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "noldor",
       "groupLabel": "Noldor",
       "groupSub": "Deep Elves",
-      "bio": "Led the greater host across the Grinding Ice. After the Battle of Sudden Flame he rode alone to Angband and wounded Morgoth seven times before he fell.",
+      "bio": "Guió a la hueste más numerosa a través del Hielo Crujiente. Tras la Batalla de la Llama Súbita cabalgó solo hasta Angband e hirió a Morgoth siete veces antes de caer.",
+      "bioEn": "Led the greater host across the Grinding Ice. After the Battle of Sudden Flame he rode alone to Angband and wounded Morgoth seven times before he fell.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "YT 1190",
@@ -972,7 +1139,9 @@
       },
       "generation": 4,
       "ancestorsCount": 2,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "finwe": {
       "id": "finwe",
@@ -980,13 +1149,17 @@
       "aka": null,
       "title": "First King of the Noldor",
       "roleTag": "1er Rey Noldor · Padre de los príncipes",
+      "roleTagEn": "1st High King of the Noldor · Father of princes",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "noldor",
       "groupLabel": "Noldor",
       "groupSub": "Deep Elves",
-      "bio": "Led the Noldor to Aman. Uniquely among the Elves he married twice. Morgoth slew him at the doors of Formenos when he stole the Silmarils, the first killing in the Blessed Realm.",
+      "bio": "Guió a los Noldor hacia Aman. De forma única entre los Elfos, se casó dos veces. Morgoth lo mató a las puertas de Formenos al robar los Silmarils, el primer crimen en el Reino Bendecido.",
+      "bioEn": "Led the Noldor to Aman. Uniquely among the Elves he married twice. Morgoth slew him at the doors of Formenos when he stole the Silmarils, the first killing in the Blessed Realm.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -1012,7 +1185,9 @@
       },
       "generation": 5,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "galadhon": {
       "id": "galadhon",
@@ -1020,13 +1195,17 @@
       "aka": null,
       "title": "Son of Elmo",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "sindar",
       "groupLabel": "Sindar",
       "groupSub": "Grey Elves",
-      "bio": "Known only as the father of Celeborn and Galathil.",
+      "bio": "Conocido únicamente como el padre de Celeborn y Galathil.",
+      "bioEn": "Known only as the father of Celeborn and Galathil.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": null,
@@ -1048,7 +1227,9 @@
       },
       "generation": 4,
       "ancestorsCount": 1,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "galathil": {
       "id": "galathil",
@@ -1056,13 +1237,17 @@
       "aka": null,
       "title": "Prince of Doriath",
       "roleTag": "Príncipe de Doriath · Hermano de Celeborn",
+      "roleTagEn": "Prince of Doriath · Brother of Celeborn",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "sindar",
       "groupLabel": "Sindar",
       "groupSub": "Grey Elves",
-      "bio": "Brother of Celeborn and father of Nimloth.",
+      "bio": "Hermano de Celeborn y padre de Nimloth.",
+      "bioEn": "Brother of Celeborn and father of Nimloth.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": null,
@@ -1083,7 +1268,9 @@
       },
       "generation": 3,
       "ancestorsCount": 2,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "galdor": {
       "id": "galdor",
@@ -1091,13 +1278,19 @@
       "aka": null,
       "title": "Lord of Dor-lómin",
       "roleTag": "Señor de Dor-lómin",
+      "roleTagEn": "Lord of Dor-lómin",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Called the Tall. He held Eithel Sirion for Fingon and was killed there by an arrow seven years after his father.",
+      "bio": "Llamado el Alto. Defendió Eithel Sirion para Fingon y murió allí atravesado por una flecha siete años después que su padre.",
+      "bioEn": "Called the Tall. He held Eithel Sirion for Fingon and was killed there by an arrow seven years after his father.",
       "tags": [
+        "Portó el Yelmo-dragón"
+      ],
+      "tagsEn": [
         "Bore the Dragon-helm"
       ],
       "fate": null,
@@ -1124,7 +1317,9 @@
       },
       "generation": 4,
       "ancestorsCount": 7,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "gildis": {
       "id": "gildis",
@@ -1132,13 +1327,17 @@
       "aka": null,
       "title": "Wife of Hador",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Mother of Galdor, Glóredhel and Gundor.",
+      "bio": "Madre de Galdor, Glóredhel y Gundor.",
+      "bioEn": "Mother of Galdor, Glóredhel and Gundor.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -1160,7 +1359,9 @@
       },
       "generation": 5,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "hador": {
       "id": "hador",
@@ -1168,13 +1369,19 @@
       "aka": "Hador Lórindol",
       "title": "First Lord of Dor-lómin",
       "roleTag": "Fundador de la Casa de Hador",
+      "roleTagEn": "Founder of the House of Hador",
       "pruneHint": "Ancestros tempranos de los Edain",
+      "pruneHintEn": "Early ancestors of the Edain",
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Lórindol, the Golden-headed. Fingolfin gave him Dor-lómin in fief, and Fingon gave him the Dragon-helm. He died defending the rearguard at Eithel Sirion in the Battle of Sudden Flame.",
+      "bio": "Lórindol, Cabeza de Oro. Fingolfin le otorgó Dor-lómin en feudo y Fingon le entregó el Yelmo-dragón. Murió defendiendo la retaguardia en Eithel Sirion durante la Batalla de la Llama Súbita.",
+      "bioEn": "Lórindol, the Golden-headed. Fingolfin gave him Dor-lómin in fief, and Fingon gave him the Dragon-helm. He died defending the rearguard at Eithel Sirion in the Battle of Sudden Flame.",
       "tags": [
+        "Portó el Yelmo-dragón"
+      ],
+      "tagsEn": [
         "Bore the Dragon-helm"
       ],
       "fate": null,
@@ -1200,7 +1407,9 @@
       },
       "generation": 5,
       "ancestorsCount": 5,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "haldad": {
       "id": "haldad",
@@ -1208,13 +1417,17 @@
       "aka": null,
       "title": "Leader of the Haladin",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "haladin",
       "groupLabel": "Haladin",
       "groupSub": "Second House of the Edain",
-      "bio": "When Orcs fell on his scattered people in Thargelion he gathered them behind a stockade between the rivers. He was killed in a sortie.",
+      "bio": "Cuando los orcos atacaron a su pueblo disperso en Thargelion, los reunió tras una empalizada entre los ríos. Murió en una salida.",
+      "bioEn": "When Orcs fell on his scattered people in Thargelion he gathered them behind a stockade between the rivers. He was killed in a sortie.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 315",
@@ -1234,7 +1447,9 @@
       },
       "generation": 8,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "haldan": {
       "id": "haldan",
@@ -1242,13 +1457,17 @@
       "aka": null,
       "title": "First Lord of Brethil",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "haladin",
       "groupLabel": "Haladin",
       "groupSub": "Second House of the Edain",
-      "bio": "Son of Haldar. He ruled the Folk of Brethil after his aunt Haleth.",
+      "bio": "Hijo de Haldar. Gobernó al Pueblo de Brethil tras su tía Haleth.",
+      "bioEn": "Son of Haldar. He ruled the Folk of Brethil after his aunt Haleth.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 366",
@@ -1269,7 +1488,9 @@
       },
       "generation": 6,
       "ancestorsCount": 2,
-      "maxWeightAbove": 1
+      "maxWeightAbove": 1,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "haldar": {
       "id": "haldar",
@@ -1277,13 +1498,17 @@
       "aka": null,
       "title": "Son of Haldad",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "haladin",
       "groupLabel": "Haladin",
       "groupSub": "Second House of the Edain",
-      "bio": "Twin brother of Haleth. He was cut down trying to save his father's body.",
+      "bio": "Hermano gemelo de Haleth. Cayó intentando rescatar el cuerpo de su padre.",
+      "bioEn": "Twin brother of Haleth. He was cut down trying to save his father's body.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 341",
@@ -1304,7 +1529,9 @@
       },
       "generation": 7,
       "ancestorsCount": 1,
-      "maxWeightAbove": 1
+      "maxWeightAbove": 1,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "halmir": {
       "id": "halmir",
@@ -1312,13 +1539,17 @@
       "aka": null,
       "title": "Lord of Brethil",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "haladin",
       "groupLabel": "Haladin",
       "groupSub": "Second House of the Edain",
-      "bio": "With Beleg and the archers of Doriath he destroyed an Orc-legion at the Crossings of Teiglin.",
+      "bio": "Junto a Beleg y los arqueros de Doriath destruyó una legión de orcos en los Cruces del Teiglin.",
+      "bioEn": "With Beleg and the archers of Doriath he destroyed an Orc-legion at the Crossings of Teiglin.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 390",
@@ -1342,7 +1573,9 @@
       },
       "generation": 5,
       "ancestorsCount": 3,
-      "maxWeightAbove": 1
+      "maxWeightAbove": 1,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "hareth": {
       "id": "hareth",
@@ -1350,13 +1583,17 @@
       "aka": null,
       "title": "Daughter of Halmir",
       "roleTag": "Casa de Haleth (Haladin)",
+      "roleTagEn": "House of Haleth (Haladin)",
       "pruneHint": "Rama antigua de los Haladin",
+      "pruneHintEn": "Ancient branch of the Haladin",
       "sex": "f",
       "group": "haladin",
       "groupLabel": "Haladin",
       "groupSub": "Second House of the Edain",
-      "bio": "Her marriage to Galdor, and her brother's to Glóredhel, bound the Haladin to the House of Hador at a single feast.",
+      "bio": "Su matrimonio con Galdor, y el de su hermano con Glóredhel, unieron a los Haladin con la Casa de Hador en un mismo banquete.",
+      "bioEn": "Her marriage to Galdor, and her brother's to Glóredhel, bound the Haladin to the House of Hador at a single feast.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -1380,7 +1617,9 @@
       },
       "generation": 4,
       "ancestorsCount": 4,
-      "maxWeightAbove": 1
+      "maxWeightAbove": 1,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "hathol": {
       "id": "hathol",
@@ -1388,13 +1627,17 @@
       "aka": null,
       "title": "The Axe",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Son of Magor and father of Hador.",
+      "bio": "Hijo de Magor y padre de Hador.",
+      "bioEn": "Son of Magor and father of Hador.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 365",
@@ -1415,7 +1658,9 @@
       },
       "generation": 6,
       "ancestorsCount": 4,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "huor": {
       "id": "huor",
@@ -1423,13 +1668,17 @@
       "aka": null,
       "title": "Brother of Húrin",
       "roleTag": "Hermano de Húrin · Casa de Hador",
+      "roleTagEn": "Brother of Húrin · House of Hador",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "As a boy he was a guest in Gondolin. He fell covering Turgon's retreat from the Nirnaeth, foretelling that a new star would rise from their two houses.",
+      "bio": "De niño fue huésped en Gondolin. Cayó cubriendo la retirada de Turgon en la Nirnaeth, profetizando que una nueva estrella nacería de sus dos casas.",
+      "bioEn": "As a boy he was a guest in Gondolin. He fell covering Turgon's retreat from the Nirnaeth, foretelling that a new star would rise from their two houses.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 444",
@@ -1453,7 +1702,9 @@
       },
       "generation": 3,
       "ancestorsCount": 13,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "idril": {
       "id": "idril",
@@ -1461,13 +1712,17 @@
       "aka": "Idril Celebrindal",
       "title": "Princess of Gondolin",
       "roleTag": "Princesa Gondolin · Noldor",
+      "roleTagEn": "Princess of Gondolin · Noldor",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "noldor",
       "groupLabel": "Noldor",
       "groupSub": "Deep Elves",
-      "bio": "Called Celebrindal, Silver-foot. Her foresight prepared the secret way by which the survivors of Gondolin escaped. She sailed West with Tuor.",
+      "bio": "Llamada Celebrindal, Pies de Plata. Su previsión preparó el pasaje secreto por el que escaparon los supervivientes de Gondolin. Zarpó hacia el Oeste junto a Tuor.",
+      "bioEn": "Called Celebrindal, Silver-foot. Her foresight prepared the secret way by which the survivors of Gondolin escaped. She sailed West with Tuor.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": "~Y1479",
@@ -1491,7 +1746,9 @@
       },
       "generation": 2,
       "ancestorsCount": 6,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "indis": {
       "id": "indis",
@@ -1499,13 +1756,17 @@
       "aka": null,
       "title": "Second wife of Finwë",
       "roleTag": "Vanyar · Segunda esposa de Finwë",
+      "roleTagEn": "Vanyar · Second wife of Finwë",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "vanyar",
       "groupLabel": "Vanyar",
       "groupSub": "Fair Elves",
-      "bio": "Close kin of Ingwë (his sister or niece, by differing accounts). Her marriage to Finwë after Míriel's death divided his house between the line of Fëanor and the lines of Fingolfin and Finarfin.",
+      "bio": "Pariente cercana de Ingwë (su hermana o sobrina, según las versiones). Su matrimonio con Finwë tras la muerte de Míriel dividió su casa entre la línea de Fëanor y las de Fingolfin y Finarfin.",
+      "bioEn": "Close kin of Ingwë (his sister or niece, by differing accounts). Her marriage to Finwë after Míriel's death divided his house between the line of Fëanor and the lines of Fingolfin and Finarfin.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": null,
@@ -1529,7 +1790,9 @@
       },
       "generation": 5,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "luthien": {
       "id": "luthien",
@@ -1537,13 +1800,19 @@
       "aka": "Lúthien Tinúviel",
       "title": "Princess of Doriath",
       "roleTag": "Princesa de Doriath · La más bella",
+      "roleTagEn": "Princess of Doriath · Fairest of all",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "sindar",
       "groupLabel": "Sindar",
       "groupSub": "Grey Elves",
-      "bio": "Tinúviel, fairest of all the Children of Ilúvatar. She won a Silmaril from Morgoth's crown with Beren, chose mortality to follow him, and returned with him to live and die in Ossiriand.",
+      "bio": "Tinúviel, la más bella de todos los Hijos de Ilúvatar. Arrebató un Silmaril de la corona de Morgoth junto a Beren, eligió la mortalidad para seguirlo y regresó con él para vivir y morir en Ossiriand.",
+      "bioEn": "Tinúviel, fairest of all the Children of Ilúvatar. She won a Silmaril from Morgoth's crown with Beren, chose mortality to follow him, and returned with him to live and die in Ossiriand.",
       "tags": [
+        "Regresó de la muerte"
+      ],
+      "tagsEn": [
         "Returned from death"
       ],
       "fate": null,
@@ -1569,7 +1838,9 @@
       },
       "generation": 3,
       "ancestorsCount": 2,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "magor": {
       "id": "magor",
@@ -1577,13 +1848,17 @@
       "aka": null,
       "title": "The Sword",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Son of Malach. He led his people south to the springs of Teiglin and served no Elf-lord.",
+      "bio": "Hijo de Malach. Guió a su pueblo hacia el sur hasta las fuentes del Teiglin y no sirvió a ningún señor élfico.",
+      "bioEn": "Son of Malach. He led his people south to the springs of Teiglin and served no Elf-lord.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 341",
@@ -1605,7 +1880,9 @@
       },
       "generation": 7,
       "ancestorsCount": 3,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "malach": {
       "id": "malach",
@@ -1613,13 +1890,17 @@
       "aka": null,
       "title": "Chieftain of the Third House",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Named Aradan in the Elven-tongue. He spent fourteen years in the service of Fingolfin in Hithlum.",
+      "bio": "Llamado Aradan en lengua élfica. Pasó catorce años al servicio de Fingolfin en Hithlum.",
+      "bioEn": "Named Aradan in the Elven-tongue. He spent fourteen years in the service of Fingolfin in Hithlum.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 307",
@@ -1643,7 +1924,9 @@
       },
       "generation": 7,
       "ancestorsCount": 1,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "marach": {
       "id": "marach",
@@ -1651,13 +1934,17 @@
       "aka": null,
       "title": "First chieftain of the Third House",
       "roleTag": "Primer caudillo de la Casa de Hador",
+      "roleTagEn": "First chieftain of the House of Hador",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "He led the largest and most warlike host of the Edain over the Blue Mountains, tall and golden-haired.",
+      "bio": "Condujo la hueste más numerosa y guerrera de los Edain más allá de las Montañas Azules; era alto y de cabellos dorados.",
+      "bioEn": "He led the largest and most warlike host of the Edain over the Blue Mountains, tall and golden-haired.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 282",
@@ -1677,7 +1964,9 @@
       },
       "generation": 8,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "melian": {
       "id": "melian",
@@ -1685,13 +1974,17 @@
       "aka": null,
       "title": "Queen of Doriath",
       "roleTag": "Maia · Reina de Doriath",
+      "roleTagEn": "Maia · Queen of Doriath",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "maia",
       "groupLabel": "Maiar",
       "groupSub": "Spirits of the Ainur",
-      "bio": "A Maia of the gardens of Lórien who took Elvish form for love of Thingol. Her Girdle kept Doriath from harm until his death, when she returned to Valinor.",
+      "bio": "Una Maia de los jardines de Lórien que tomó forma élfica por amor a Thingol. Su Cintura protegió Doriath de todo mal hasta la muerte de él, momento en que regresó a Valinor.",
+      "bioEn": "A Maia of the gardens of Lórien who took Elvish form for love of Thingol. Her Girdle kept Doriath from harm until his death, when she returned to Valinor.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": null,
@@ -1712,7 +2005,9 @@
       },
       "generation": 4,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "nimloth": {
       "id": "nimloth",
@@ -1720,13 +2015,17 @@
       "aka": null,
       "title": "Queen of Doriath",
       "roleTag": "Reina de Doriath · Rama menor de los Sindar",
+      "roleTagEn": "Queen of Doriath · Minor Sindar line",
       "pruneHint": "Rama menor de Doriath (pariente de Celeborn)",
+      "pruneHintEn": "Minor Doriath branch (kin of Celeborn)",
       "sex": "f",
       "group": "sindar",
       "groupLabel": "Sindar",
       "groupSub": "Grey Elves",
-      "bio": "Wife of Dior. Slain in Menegroth when the sons of Fëanor attacked Doriath for the Silmaril.",
+      "bio": "Esposa de Dior. Asesinada en Menegroth cuando los hijos de Fëanor atacaron Doriath por el Silmaril.",
+      "bioEn": "Wife of Dior. Slain in Menegroth when the sons of Fëanor attacked Doriath for the Silmaril.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -1751,7 +2050,9 @@
       },
       "generation": 2,
       "ancestorsCount": 3,
-      "maxWeightAbove": 2
+      "maxWeightAbove": 2,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "rian": {
       "id": "rian",
@@ -1759,13 +2060,17 @@
       "aka": null,
       "title": "Wife of Huor",
       "roleTag": "Madre de Tuor · Casa de Bëor",
+      "roleTagEn": "Mother of Tuor · House of Bëor",
       "pruneHint": "Rama menor de la Casa de Bëor",
+      "pruneHintEn": "Minor branch of the House of Bëor",
       "sex": "f",
       "group": "beor",
       "groupLabel": "House of Bëor",
       "groupSub": "First House of the Edain",
-      "bio": "Married two months before the Nirnaeth. She bore Tuor in the wild, gave him to the Elves of Mithrim, and laid herself down to die on the Hill of the Slain.",
+      "bio": "Casada dos meses antes de la Nirnaeth. Dio a luz a Tuor en la espesura, lo confió a los Elfos de Mithrim y se recostó para morir en la Colina de los Muertos.",
+      "bioEn": "Married two months before the Nirnaeth. She bore Tuor in the wild, gave him to the Elves of Mithrim, and laid herself down to die on the Hill of the Slain.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "FA 450",
@@ -1788,7 +2093,9 @@
       },
       "generation": 3,
       "ancestorsCount": 7,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "tuor": {
       "id": "tuor",
@@ -1796,13 +2103,17 @@
       "aka": null,
       "title": "Lord of the House of the Wing",
       "roleTag": "Héroe de Gondolin · Casa de Hador",
+      "roleTagEn": "Hero of Gondolin · House of Hador",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Son of Huor, raised by Elves in Mithrim and sent by Ulmo to warn Turgon. He wed Idril and led the survivors from Gondolin. It is said he alone of mortal Men was numbered among the Elves.",
+      "bio": "Hijo de Huor, criado por los Elfos en Mithrim y enviado por Ulmo para advertir a Turgon. Se casó con Idril y guió a los supervivientes de Gondolin. Se dice que fue el único Hombre mortal contado entre los Elfos.",
+      "bioEn": "Son of Huor, raised by Elves in Mithrim and sent by Ulmo to warn Turgon. He wed Idril and led the survivors from Gondolin. It is said he alone of mortal Men was numbered among the Elves.",
       "tags": [],
+      "tagsEn": [],
       "fate": "a",
       "dates": {
         "birth": "FA 472",
@@ -1826,7 +2137,9 @@
       },
       "generation": 2,
       "ancestorsCount": 22,
-      "maxWeightAbove": 3
+      "maxWeightAbove": 3,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "turgon": {
       "id": "turgon",
@@ -1834,13 +2147,17 @@
       "aka": null,
       "title": "King of Gondolin",
       "roleTag": "Rey de Gondolin · Hijo de Fingolfin",
+      "roleTagEn": "King of Gondolin · Son of Fingolfin",
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "m",
       "group": "noldor",
       "groupLabel": "Noldor",
       "groupSub": "Deep Elves",
-      "bio": "Built the hidden city of Gondolin and ruled it for four centuries. He succeeded Fingon as High King and died in the fall of his city.",
+      "bio": "Construyó la ciudad oculta de Gondolin y la gobernó durante cuatro siglos. Sucedió a Fingon como Rey Supremo y murió en la caída de su ciudad.",
+      "bioEn": "Built the hidden city of Gondolin and ruled it for four centuries. He succeeded Fingon as High King and died in the fall of his city.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": "YT 1300",
@@ -1864,7 +2181,9 @@
       },
       "generation": 3,
       "ancestorsCount": 4,
-      "maxWeightAbove": 5
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "zimrahin": {
       "id": "zimrahin",
@@ -1872,13 +2191,17 @@
       "aka": null,
       "title": "Wife of Malach",
       "roleTag": null,
+      "roleTagEn": null,
       "pruneHint": null,
+      "pruneHintEn": null,
       "sex": "f",
       "group": "hador",
       "groupLabel": "House of Hador",
       "groupSub": "Third House of the Edain",
-      "bio": "Called Meldis by the Elves.",
+      "bio": "Llamada Meldis por los Elfos.",
+      "bioEn": "Called Meldis by the Elves.",
       "tags": [],
+      "tagsEn": [],
       "fate": null,
       "dates": {
         "birth": null,
@@ -1900,7 +2223,9 @@
       },
       "generation": 7,
       "ancestorsCount": 0,
-      "maxWeightAbove": 0
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     }
   }
 }

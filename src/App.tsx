@@ -4,17 +4,43 @@ import { AncestryTree } from "./components/AncestryTree";
 import { CharacterDrawer } from "./components/CharacterDrawer";
 import { MobileLineageView } from "./components/MobileLineageView";
 import { TopBar } from "./components/TopBar";
-import { DEFAULT_TREE_ID, getTreeDefinition } from "./config/trees";
+import {
+  DEFAULT_TREE_ID,
+  TREE_CATALOG,
+  getTreeDefinition,
+} from "./config/trees";
 import { useIsMobile } from "./hooks/useIsMobile";
 import { useTreeData } from "./hooks/useTreeData";
+import { UI, type Lang } from "./i18n";
 import {
   computeAncestryLayout,
   searchCharacters,
   type LayoutMode,
 } from "./layout";
 
+function getInitialTreeId(): string {
+  const param = new URLSearchParams(window.location.search).get("tree");
+  if (param && TREE_CATALOG.some((t) => t.id === param && t.available)) {
+    return param;
+  }
+  return DEFAULT_TREE_ID;
+}
+
+function getInitialLang(): Lang {
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param === "en" || param === "es") return param;
+  try {
+    const saved = window.localStorage.getItem("areion-lang");
+    if (saved === "en" || saved === "es") return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return "es";
+}
+
 export function App() {
-  const [activeTreeId, setActiveTreeId] = useState<string>(DEFAULT_TREE_ID);
+  const [activeTreeId, setActiveTreeId] = useState<string>(getInitialTreeId);
+  const [lang, setLang] = useState<Lang>(getInitialLang);
   const { treeData, error } = useTreeData(activeTreeId);
   const [minWeight, setMinWeight] = useState<number>(3);
   const [layoutMode, setLayoutMode] = useState<LayoutMode>("couples");
@@ -27,6 +53,28 @@ export function App() {
   const isMobile = useIsMobile();
 
   const activeTree = getTreeDefinition(activeTreeId);
+  const t = UI[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem("areion-lang", lang);
+    } catch {
+      // ignore storage errors
+    }
+    const url = new URL(window.location.href);
+    if (activeTreeId === DEFAULT_TREE_ID) {
+      url.searchParams.delete("tree");
+    } else {
+      url.searchParams.set("tree", activeTreeId);
+    }
+    if (lang === "es") {
+      url.searchParams.delete("lang");
+    } else {
+      url.searchParams.set("lang", lang);
+    }
+    window.history.replaceState({}, "", url);
+  }, [activeTreeId, lang]);
 
   useEffect(() => {
     if (!treeData) return;
@@ -70,10 +118,11 @@ export function App() {
   if (error) {
     return (
       <div className="state-screen">
-        <h1>No se pudieron cargar los datos</h1>
+        <h1>{t.errorTitle}</h1>
         <p>{error}</p>
         <p className="hint">
-          Ejecuta <code>./areion-lineages data</code> y vuelve a intentarlo.
+          {t.errorHintPrefix} <code>./areion-lineages data</code>{" "}
+          {t.errorHintSuffix}
         </p>
       </div>
     );
@@ -83,7 +132,7 @@ export function App() {
     return (
       <div className="state-screen">
         <div className="spinner" />
-        <p>Cargando linajes de la Tierra Media…</p>
+        <p>{t.loadingText}</p>
       </div>
     );
   }
@@ -96,7 +145,10 @@ export function App() {
     <div className="app-shell">
       <TopBar
         activeTree={activeTree}
+        direction={treeData.direction}
         onSelectTree={setActiveTreeId}
+        lang={lang}
+        onChangeLang={setLang}
         minWeight={minWeight}
         onChangeMinWeight={handleChangeMinWeight}
         layoutMode={layoutMode}
@@ -113,6 +165,7 @@ export function App() {
         {isMobile ? (
           <MobileLineageView
             treeData={treeData}
+            lang={lang}
             minWeight={minWeight}
             selectedCharId={selectedCharId}
             highlightedIds={highlightedIds}
@@ -122,6 +175,7 @@ export function App() {
         ) : (
           <AncestryTree
             treeData={treeData}
+            lang={lang}
             minWeight={minWeight}
             layoutMode={layoutMode}
             manualOverrides={manualOverrides}
@@ -139,6 +193,8 @@ export function App() {
         <CharacterDrawer
           character={selectedCharacter}
           allNodes={treeData.nodes}
+          direction={treeData.direction}
+          lang={lang}
           onClose={() => setSelectedCharId(null)}
           onSelectChar={setSelectedCharId}
         />
@@ -147,6 +203,7 @@ export function App() {
       <AttributionModal
         open={attributionOpen}
         source={treeData.source}
+        lang={lang}
         onClose={() => setAttributionOpen(false)}
       />
     </div>

@@ -1,28 +1,53 @@
 import type { AncestryTreeData, CharacterNode } from "../types";
 import type { RelatedLineage } from "./types";
 
-const COMPACT_GEN_LABELS: Record<number, string> = {
+const COMPACT_GEN_LABELS_ES: Record<number, string> = {
   0: "Raíz",
   1: "Padres",
   2: "Abuelos",
   3: "Bisabuelos",
 };
 
-const MOBILE_GEN_LABELS: Record<number, string> = {
-  0: "Raíz · Gemelos",
-  1: "Padres",
-  2: "Abuelos",
-  3: "Bisabuelos",
+const COMPACT_GEN_LABELS_EN: Record<number, string> = {
+  0: "Root",
+  1: "Parents",
+  2: "Grandparents",
+  3: "Great-gp.",
+};
+
+const DESC_GEN_LABELS_ES: Record<number, string> = {
+  0: "Fundador",
+  1: "Hijos",
+  2: "Nietos",
+  3: "Bisnietos",
+  4: "Tataranietos",
+};
+
+const DESC_GEN_LABELS_EN: Record<number, string> = {
+  0: "Founder",
+  1: "Children",
+  2: "Grandkids",
+  3: "Great-grand.",
+  4: "4th Gen.",
 };
 
 export function getGenerationLabel(
   depth: number,
-  variant: "compact" | "mobile" = "compact"
+  variant: "compact" | "mobile" = "compact",
+  direction: "ancestors-up" | "descendants-down" = "ancestors-up",
+  lang: "es" | "en" = "es"
 ): string {
-  if (variant === "mobile") {
-    return MOBILE_GEN_LABELS[depth] ?? `Generación -${depth}`;
+  if (direction === "descendants-down") {
+    const map = lang === "en" ? DESC_GEN_LABELS_EN : DESC_GEN_LABELS_ES;
+    if (map[depth]) return map[depth];
+    return lang === "en" ? `Gen +${depth}` : `Gen +${depth}`;
   }
-  return COMPACT_GEN_LABELS[depth] ?? `Gen -${depth}`;
+  const map = lang === "en" ? COMPACT_GEN_LABELS_EN : COMPACT_GEN_LABELS_ES;
+  if (map[depth]) return map[depth];
+  if (variant === "mobile") {
+    return lang === "en" ? `Generation -${depth}` : `Generación -${depth}`;
+  }
+  return `Gen -${depth}`;
 }
 
 export function isAutoExpanded(
@@ -64,21 +89,52 @@ export function computeRelatedLineage(
 }
 
 /**
- * Finds the shortest path of charIds from root parents up to `targetId`
+ * Finds the shortest path of charIds from root up to `targetId`
  * (used by the mobile ladder to auto-route to search hits or tapped relatives).
+ * For sibling-root trees (shared parentIds), path[0] is at depth 1.
+ * For independent-root trees (empty parentIds), path[0] is at depth 0 (the root char).
  */
 export function findPathToAncestor(
   targetId: string,
   treeData: AncestryTreeData
 ): string[] | null {
   const { nodes, rootPair } = treeData;
-  if (rootPair.ids.includes(targetId)) return [];
 
-  const rootParents = rootPair.parentIds.filter((pid) => Boolean(nodes[pid]));
-  const queue: Array<{ id: string; path: string[] }> = rootParents.map(
-    (pid) => ({ id: pid, path: [pid] })
-  );
-  const visited = new Set<string>(rootParents);
+  if (treeData.direction === "descendants-down") {
+    const startIds = rootPair.ids.filter((rid) => Boolean(nodes[rid]));
+    const queue: Array<{ id: string; path: string[] }> = startIds.map((id) => ({
+      id,
+      path: [id],
+    }));
+    const visited = new Set<string>(startIds);
+
+    while (queue.length > 0) {
+      const { id, path } = queue.shift()!;
+      if (id === targetId) return path;
+      const char = nodes[id];
+      if (!char) continue;
+      for (const cid of char.children) {
+        if (!nodes[cid] || visited.has(cid)) continue;
+        visited.add(cid);
+        queue.push({ id: cid, path: [...path, cid] });
+      }
+    }
+    return null;
+  }
+
+  const hasSharedParents = rootPair.parentIds.length > 0;
+
+  if (hasSharedParents && rootPair.ids.includes(targetId)) return [];
+
+  const startIds = hasSharedParents
+    ? rootPair.parentIds.filter((pid) => Boolean(nodes[pid]))
+    : rootPair.ids.filter((rid) => Boolean(nodes[rid]));
+
+  const queue: Array<{ id: string; path: string[] }> = startIds.map((id) => ({
+    id,
+    path: [id],
+  }));
+  const visited = new Set<string>(startIds);
 
   while (queue.length > 0) {
     const { id, path } = queue.shift()!;
@@ -103,7 +159,7 @@ export function searchCharacters(
   const matches = new Set<string>();
   for (const node of Object.values(nodes)) {
     const haystack =
-      `${node.name} ${node.aka || ""} ${node.title || ""} ${node.roleTag || ""} ${node.groupLabel}`.toLowerCase();
+      `${node.name} ${node.aka || ""} ${node.title || ""} ${node.roleTag || ""} ${node.roleTagEn || ""} ${node.groupLabel}`.toLowerCase();
     if (haystack.includes(q)) {
       matches.add(node.id);
     }

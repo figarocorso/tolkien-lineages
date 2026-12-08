@@ -13,7 +13,7 @@ import {
 } from "./types";
 
 export function buildRootPairCards(
-  rootPairIds: [string, string],
+  rootPairIds: string[],
   nodes: Record<string, CharacterNode>,
   rootCenterX: number,
   rootY: number
@@ -163,7 +163,9 @@ export function getEdgeHighlight(
     return selfIsRoot ? "ancestor" : "descendant";
   }
 
-  const fromIn = rootIds.includes(edge.fromCharId)
+  const isSharedRootEdge =
+    edge.id === "root-to-paternal" || edge.id === "root-to-maternal";
+  const fromIn = isSharedRootEdge
     ? hasAnyRoot
     : related.all.has(edge.fromCharId);
   const matchingTargets = edge.toCharIds.filter((id) => related.all.has(id));

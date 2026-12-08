@@ -1,0 +1,357 @@
+{
+  "id": "galadriel-finrod-ancestry",
+  "title": "Ascendencia de Galadriel y Finrod",
+  "titleEn": "Ancestry of Galadriel & Finrod",
+  "subtitle": "Los hijos de Finarfin y Eärwen — unión de las casas reales de los Noldor, los Vanyar y los Teleri en Valinor.",
+  "subtitleEn": "Children of Finarfin and Eärwen — union of the royal houses of the Noldor, Vanyar, and Teleri in Valinor.",
+  "direction": "ancestors-up",
+  "rootPair": {
+    "ids": [
+      "galadriel",
+      "finrod"
+    ],
+    "label": "Hermanos de la Casa de Finarfin",
+    "labelEn": "Siblings of the House of Finarfin",
+    "parentIds": [
+      "finarfin",
+      "earwen"
+    ],
+    "relation": "siblings"
+  },
+  "defaultMinWeight": 3,
+  "stats": {
+    "totalCharacters": 7,
+    "maxGeneration": 2,
+    "byWeight": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 4,
+      "5": 3
+    }
+  },
+  "source": {
+    "name": "Peoples of Middle-earth (thelegendarium.app) and its contributors",
+    "repo": "https://github.com/ajbates93/tolkien-legendarium",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nodes": {
+    "earwen": {
+      "id": "earwen",
+      "name": "Eärwen",
+      "aka": null,
+      "title": "Swan-maiden of Alqualondë",
+      "roleTag": "Princesa de Alqualondë · Hija de Olwë",
+      "roleTagEn": "Princess of Alqualondë · Daughter of Olwë",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "teleri",
+      "groupLabel": "Falmari",
+      "groupSub": "Sea-elves of the Teleri",
+      "bio": "Hija de Olwë y esposa de Finarfin. Gracias a ella, Finrod y Galadriel eran parientes de Thingol y bienvenidos en Doriath.",
+      "bioEn": "Daughter of Olwë and wife of Finarfin. Through her, Finrod and Galadriel were kin to Thingol and welcome in Doriath.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "olwe"
+      ],
+      "children": [
+        "aegnor",
+        "angrod",
+        "finrod",
+        "galadriel"
+      ],
+      "spouses": [
+        "finarfin"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/E%C3%A4rwen",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/E%C3%A4rwen"
+      },
+      "generation": 1,
+      "ancestorsCount": 1,
+      "maxWeightAbove": 4,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "finarfin": {
+      "id": "finarfin",
+      "name": "Finarfin",
+      "aka": null,
+      "title": "King of the Noldor in Aman",
+      "roleTag": "Rey de los Noldor en Aman · Hijo de Finwë",
+      "roleTagEn": "King of the Noldor in Aman · Son of Finwë",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "El más hermoso y sabio de los hijos de Finwë. Regresó atrás en la huida de los Noldor, fue perdonado y gobierna a quienes permanecieron en Tirion.",
+      "bioEn": "The fairest and wisest of Finwë's sons. He turned back from the flight of the Noldor, was pardoned, and rules those who remained in Tirion.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1230",
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "finwe",
+        "indis"
+      ],
+      "children": [
+        "aegnor",
+        "angrod",
+        "finrod",
+        "galadriel"
+      ],
+      "spouses": [
+        "earwen"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finarfin",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finarfin"
+      },
+      "generation": 1,
+      "ancestorsCount": 2,
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "finrod": {
+      "id": "finrod",
+      "name": "Finrod",
+      "aka": "Finrod Felagund",
+      "title": "First King of Nargothrond",
+      "roleTag": "Felagund · Rey de Nargothrond",
+      "roleTagEn": "Felagund · King of Nargothrond",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado Felagund, Excavador de Cavernas y Amigo de los Hombres. Entregó su anillo a Barahir y saldó la deuda con su vida, muerto por un licántropo mientras salvaba a Beren. Camina de nuevo en Aman.",
+      "bioEn": "Called Felagund, Hewer of Caves, and Friend of Men. He gave Barahir his ring and repaid the debt with his life, slain by a werewolf while saving Beren. He walks again in Aman.",
+      "tags": [
+        "Anillo de Barahir",
+        "Reencarnado en Aman"
+      ],
+      "tagsEn": [
+        "Ring of Barahir",
+        "Re-embodied"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1300",
+        "death": "FA 465",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finrod_Felagund",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finrod"
+      },
+      "generation": 0,
+      "ancestorsCount": 5,
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "finwe": {
+      "id": "finwe",
+      "name": "Finwë",
+      "aka": null,
+      "title": "First King of the Noldor",
+      "roleTag": "1er Rey Noldor · Padre de los príncipes",
+      "roleTagEn": "1st High King of the Noldor · Father of princes",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Guió a los Noldor hacia Aman. De forma única entre los Elfos, se casó dos veces. Morgoth lo mató a las puertas de Formenos al robar los Silmarils, el primer crimen en el Reino Bendecido.",
+      "bioEn": "Led the Noldor to Aman. Uniquely among the Elves he married twice. Morgoth slew him at the doors of Formenos when he stole the Silmarils, the first killing in the Blessed Realm.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "YT 1495",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [],
+      "children": [
+        "feanor",
+        "finarfin",
+        "findis",
+        "fingolfin",
+        "irime"
+      ],
+      "spouses": [
+        "indis",
+        "miriel"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finw%C3%AB",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finw%C3%AB"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "galadriel": {
+      "id": "galadriel",
+      "name": "Galadriel",
+      "aka": null,
+      "title": "Lady of Lórien",
+      "roleTag": "Dama de Lothlórien · Portadora de Nenya",
+      "roleTagEn": "Lady of Lothlórien · Bearer of Nenya",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "La más grande de los Noldor después de Fëanor y la última de los líderes de la rebelión en la Tierra Media. Custodió Nenya, rechazó el Anillo Único y zarpó hacia el Oeste al final de la Tercera Edad.",
+      "bioEn": "The greatest of the Noldor after Fëanor, and the last of the leaders of the rebellion in Middle-earth. She kept Nenya, refused the One Ring, and sailed West at the end of the Third Age.",
+      "tags": [
+        "Portadora de Nenya"
+      ],
+      "tagsEn": [
+        "Bearer of Nenya"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1362",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [
+        "celebrian"
+      ],
+      "spouses": [
+        "celeborn"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Galadriel",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Galadriel"
+      },
+      "generation": 0,
+      "ancestorsCount": 5,
+      "maxWeightAbove": 5,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "indis": {
+      "id": "indis",
+      "name": "Indis",
+      "aka": null,
+      "title": "Second wife of Finwë",
+      "roleTag": "Vanyar · Segunda esposa de Finwë",
+      "roleTagEn": "Vanyar · Second wife of Finwë",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "vanyar",
+      "groupLabel": "Vanyar",
+      "groupSub": "Fair Elves",
+      "bio": "Pariente cercana de Ingwë (su hermana o sobrina, según las versiones). Su matrimonio con Finwë tras la muerte de Míriel dividió su casa entre la línea de Fëanor y las de Fingolfin y Finarfin.",
+      "bioEn": "Close kin of Ingwë (his sister or niece, by differing accounts). Her marriage to Finwë after Míriel's death divided his house between the line of Fëanor and the lines of Fingolfin and Finarfin.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [],
+      "children": [
+        "finarfin",
+        "findis",
+        "fingolfin",
+        "irime"
+      ],
+      "spouses": [
+        "finwe"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Indis",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Indis"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "olwe": {
+      "id": "olwe",
+      "name": "Olwë",
+      "aka": null,
+      "title": "King of Alqualondë",
+      "roleTag": "Rey de los Teleri en Aman · Hermano de Thingol",
+      "roleTagEn": "King of the Teleri in Aman · Brother of Thingol",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "teleri",
+      "groupLabel": "Falmari",
+      "groupSub": "Sea-elves of the Teleri",
+      "bio": "Hermano de Elwë, que condujo a la mayoría de los Teleri hasta Aman cuando su hermano se extravió. Su negativa a prestar barcos a Fëanor desencadenó la Primera Matanza entre Hermanos.",
+      "bioEn": "Brother of Elwë, who led most of the Teleri to Aman when his brother was lost. His refusal to lend ships to Fëanor led to the First Kinslaying.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [],
+      "children": [
+        "earwen"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Olw%C3%AB",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Olw%C3%AB"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    }
+  }
+}

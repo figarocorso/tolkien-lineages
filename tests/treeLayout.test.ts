@@ -146,3 +146,120 @@ describe("mobile ladder", () => {
     expect(findPathToAncestor("elrond", treeData)).toEqual([]);
   });
 });
+
+describe("additional curated trees (Aragorn & Arwen, Galadriel & Finrod, Galadriel & Elrond)", () => {
+  const extraTrees = [
+    {
+      id: "aragorn-arwen-ancestry",
+      roots: ["aragorn", "arwen"],
+      sampleSearchId: "isildur",
+      expectedSearchRoot: "aragorn",
+    },
+    {
+      id: "galadriel-finrod-ancestry",
+      roots: ["galadriel", "finrod"],
+      sampleSearchId: "finwe",
+      expectedSearchRoot: "finarfin",
+    },
+    {
+      id: "galadriel-elrond-ancestry",
+      roots: ["galadriel", "elrond"],
+      sampleSearchId: "luthien",
+      expectedSearchRoot: "elrond",
+    },
+  ] as const;
+
+  for (const spec of extraTrees) {
+    const data: AncestryTreeData = JSON.parse(
+      fs.readFileSync(
+        path.resolve(__dirname, `../public/data/${spec.id}.json`),
+        "utf8"
+      )
+    );
+
+    for (const mode of ["couples", "branches"] as const) {
+      for (const minWeight of [4, 3, 2, 1]) {
+        it(`${spec.id} mode=${mode} minWeight=${minWeight}: zero overlaps and strictly orthogonal edges`, () => {
+          const layout = computeAncestryLayout(
+            data,
+            minWeight,
+            {},
+            undefined,
+            mode
+          );
+          expect(layout.cards.length).toBeGreaterThanOrEqual(4);
+          assertNoOverlaps(layout.cards);
+          assertStrictlyOrthogonal(layout.edges);
+
+          const rootCards = layout.cards.filter((c) => c.depth === 0);
+          expect(rootCards.map((c) => c.charId).sort()).toEqual(
+            [...spec.roots].sort()
+          );
+        });
+      }
+    }
+
+    it(`${spec.id}: builds valid mobile ladder and auto-routes search`, () => {
+      const levels = buildMobileLadderLevels(
+        data,
+        data.defaultMinWeight,
+        {},
+        new Set()
+      );
+      expect(levels.length).toBeGreaterThanOrEqual(2);
+      expect(levels[0].cards.map((c) => c.id)).toEqual([...spec.roots]);
+
+      const path = findPathToAncestor(spec.sampleSearchId, data);
+      expect(path).not.toBeNull();
+      expect(path![0]).toBe(spec.expectedSearchRoot);
+      expect(path![path!.length - 1]).toBe(spec.sampleSearchId);
+    });
+  }
+});
+
+describe("Noldor Elves top-down descendants tree", () => {
+  const noldorData: AncestryTreeData = JSON.parse(
+    fs.readFileSync(
+      path.resolve(__dirname, "../public/data/noldor-elves.json"),
+      "utf8"
+    )
+  );
+
+  for (const minWeight of [4, 3, 2, 1]) {
+    it(`produces zero overlaps and strictly orthogonal edges at minWeight=${minWeight}`, () => {
+      const layout = computeAncestryLayout(noldorData, minWeight, {});
+      expect(layout.cards.length).toBeGreaterThanOrEqual(10);
+      assertNoOverlaps(layout.cards);
+      assertStrictlyOrthogonal(layout.edges);
+
+      // Top-down ordering: Finwë (depth 0) is at the top (smallest Y)
+      const rootCards = layout.cards.filter((c) => c.depth === 0);
+      expect(rootCards.map((c) => c.charId)).toEqual(["finwe"]);
+      for (const card of layout.cards) {
+        if (card.depth > 0) {
+          expect(card.y).toBeGreaterThan(layout.rootCenterY);
+        }
+      }
+    });
+  }
+
+  it("builds a valid downward mobile ladder and auto-routes to Celebrimbor & Gil-galad", () => {
+    const levels = buildMobileLadderLevels(noldorData, 3, {}, new Set(), "es");
+    expect(levels.length).toBeGreaterThanOrEqual(3);
+    expect(levels[0].cards.map((c) => c.id)).toEqual(["finwe"]);
+
+    expect(findPathToAncestor("celebrimbor", noldorData)).toEqual([
+      "finwe",
+      "feanor",
+      "curufin",
+      "celebrimbor",
+    ]);
+    expect(findPathToAncestor("gilgalad", noldorData)).toEqual([
+      "finwe",
+      "finarfin",
+      "angrod",
+      "orodreth",
+      "gilgalad",
+    ]);
+  });
+});

@@ -96,6 +96,11 @@
   white-space: nowrap;
 }
 
+.root-pedestal-caption.founder-caption {
+  bottom: auto;
+  top: -20px;
+}
+
 /* Orthogonal SVG Edges & Union Joints */
 .tree-edges-svg {
   position: absolute;
@@ -187,6 +192,21 @@
   white-space: nowrap;
   z-index: 6;
   transition: transform 0.12s, background 0.12s, opacity 0.15s;
+}
+
+.prune-stub.down {
+  top: auto;
+  bottom: -12px;
+}
+
+.branch-toggle.down {
+  top: auto;
+  bottom: -22px;
+}
+
+.branch-toggle.down.expanded {
+  top: auto;
+  bottom: -14px;
 }
 
 .branch-toggle.collapsed {

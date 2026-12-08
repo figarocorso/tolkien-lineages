@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowUp,
+  ChevronDown,
   ChevronUp,
   GitBranch,
   Plus,
   RotateCcw,
 } from "lucide-react";
+import { UI, getLocalizedRootLabel, type Lang } from "../i18n";
 import {
   buildMobileLadderLevels,
   findPathToAncestor,
@@ -18,6 +21,7 @@ import { HouseSigil } from "./HouseSigil";
 
 interface MobileLineageViewProps {
   treeData: AncestryTreeData;
+  lang: Lang;
   minWeight: number;
   selectedCharId: string | null;
   highlightedIds: Set<string>;
@@ -27,6 +31,7 @@ interface MobileLineageViewProps {
 
 export function MobileLineageView({
   treeData,
+  lang,
   minWeight,
   selectedCharId,
   highlightedIds,
@@ -40,6 +45,15 @@ export function MobileLineageView({
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const didInitialScrollRef = useRef(false);
+  const isDescendants = treeData.direction === "descendants-down";
+  const t = UI[lang];
+
+  // Reset mobile ladder state when switching to a different tree
+  useEffect(() => {
+    setBranchChoices({});
+    setForceExpandedIds(new Set());
+    didInitialScrollRef.current = false;
+  }, [treeData.id]);
 
   // Reset forced expansions when weight preset changes
   useEffect(() => {
@@ -56,11 +70,16 @@ export function MobileLineageView({
     const path = findPathToAncestor(targetId, treeData);
     if (!path || path.length === 0) return;
 
+    const depthOffset =
+      isDescendants || treeData.rootPair.parentIds.length === 0 ? 0 : 1;
+
     setBranchChoices((prev) => {
       const next = { ...prev };
       let changed = false;
-      for (let i = 0; i < path.length - 1; i++) {
-        const depth = i + 1;
+      const limit =
+        depthOffset === 0 && path.length === 1 ? 1 : path.length - 1;
+      for (let i = 0; i < limit; i++) {
+        const depth = i + depthOffset;
         if (next[depth] !== path[i]) {
           next[depth] = path[i];
           changed = true;
@@ -74,8 +93,12 @@ export function MobileLineageView({
       let changed = false;
       for (let i = 0; i < path.length - 1; i++) {
         const id = path[i];
-        if (!isAutoExpanded(treeData.nodes[id], treeData.nodes, minWeight)) {
-          if (!next.has(id)) {
+        const depth = i + depthOffset;
+        if (depth > 0) {
+          const needsForce = isDescendants
+            ? true
+            : !isAutoExpanded(treeData.nodes[id], treeData.nodes, minWeight);
+          if (needsForce && !next.has(id)) {
             next.add(id);
             changed = true;
           }
@@ -83,7 +106,7 @@ export function MobileLineageView({
       }
       return changed ? next : prev;
     });
-  }, [selectedCharId, highlightedIds, treeData, minWeight]);
+  }, [selectedCharId, highlightedIds, treeData, minWeight, isDescendants]);
 
   const levels = useMemo(
     () =>
@@ -91,20 +114,21 @@ export function MobileLineageView({
         treeData,
         minWeight,
         branchChoices,
-        forceExpandedIds
+        forceExpandedIds,
+        lang
       ),
-    [treeData, minWeight, branchChoices, forceExpandedIds]
+    [treeData, minWeight, branchChoices, forceExpandedIds, lang]
   );
 
-  // Start at the bottom (Raíz) so the user climbs upward into antiquity
+  // Start at the root (bottom for ancestors-up, top for descendants-down)
   useEffect(() => {
     const el = scrollRef.current;
     if (!el || didInitialScrollRef.current) return;
     didInitialScrollRef.current = true;
     requestAnimationFrame(() => {
-      el.scrollTop = el.scrollHeight;
+      el.scrollTop = isDescendants ? 0 : el.scrollHeight;
     });
-  }, [levels.length]);
+  }, [levels.length, isDescendants]);
 
   const handleActivateBranch = (depth: number, char: CharacterNode) => {
     setBranchChoices((prev) => {
@@ -117,7 +141,10 @@ export function MobileLineageView({
       return next;
     });
 
-    if (!isAutoExpanded(char, treeData.nodes, minWeight)) {
+    if (
+      isDescendants ||
+      !isAutoExpanded(char, treeData.nodes, minWeight)
+    ) {
       setForceExpandedIds((prev) => {
         const next = new Set(prev);
         next.add(char.id);
@@ -131,7 +158,7 @@ export function MobileLineageView({
     setForceExpandedIds(new Set());
     requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({
-        top: scrollRef.current.scrollHeight,
+        top: isDescendants ? 0 : scrollRef.current.scrollHeight,
         behavior: "smooth",
       });
     });
@@ -139,7 +166,10 @@ export function MobileLineageView({
 
   const hasCustomPath =
     Object.keys(branchChoices).length > 0 || forceExpandedIds.size > 0;
-  const displayLevels = useMemo(() => [...levels].reverse(), [levels]);
+  const displayLevels = useMemo(
+    () => (isDescendants ? levels : [...levels].reverse()),
+    [levels, isDescendants]
+  );
 
   return (
     <div className="mobile-lineage-shell">
@@ -157,8 +187,12 @@ export function MobileLineageView({
       >
         <div className="mobile-lineage-column">
           <div className="m-antiquity-cap">
-            <ChevronUp size={13} />
-            <span>Hacia la antigüedad · Nivel -{levels.length - 1}</span>
+            {isDescendants ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
+            <span>
+              {isDescendants
+                ? t.antiquityCapDown(levels.length)
+                : t.antiquityCapUp(levels.length - 1)}
+            </span>
           </div>
 
           {displayLevels.map((level) => {
@@ -171,9 +205,30 @@ export function MobileLineageView({
                 className={`m-gen-section ${isRoot ? "is-root" : ""}`}
                 aria-label={level.label}
               >
+                {isDescendants && !isRoot && (
+                  <div
+                    className={`m-step-bridge down from-${level.sourceSlot}`}
+                    aria-hidden="true"
+                  >
+                    <div className="m-bridge-stem-top" />
+                    <div className="m-bridge-stem-bottom" />
+                    <div className="m-bridge-pill">
+                      <ChevronDown size={13} className="m-bridge-arrow" />
+                      <span className="m-bridge-gen">{level.label}</span>
+                      {level.fromName && (
+                        <span className="m-bridge-of">· {level.fromName}</span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 <div
                   className={`m-couple-grid ${isSingle ? "single" : ""} ${
-                    isRoot ? "root-pedestal-mobile" : ""
+                    isRoot
+                      ? treeData.rootPair.relation === "relatives"
+                        ? "separate-roots-mobile"
+                        : "root-pedestal-mobile"
+                      : ""
                   }`}
                 >
                   {level.cards.map((char, idx) => {
@@ -182,44 +237,67 @@ export function MobileLineageView({
                     const isSearchHit = highlightedIds.has(char.id);
                     const isDimmed =
                       highlightedIds.size > 0 && !isSearchHit && !isSelected;
-                    const validParents = char.parents.filter((pid) =>
-                      Boolean(treeData.nodes[pid])
-                    );
-                    const hasParents = !isRoot && validParents.length > 0;
+
+                    const validNext = isDescendants
+                      ? char.children.filter((cid) => Boolean(treeData.nodes[cid]))
+                      : char.parents.filter((pid) => Boolean(treeData.nodes[pid]));
+                    const hasSharedRootParents =
+                      treeData.rootPair.parentIds.length > 0;
+                    const canSwitchAtThisLevel = isDescendants
+                      ? !isRoot
+                      : !isRoot || !hasSharedRootParents;
+                    const hasNext = canSwitchAtThisLevel && validNext.length > 0;
                     const isActiveBranch = level.activeIndex === idx;
-                    const isPruned =
-                      hasParents &&
-                      !isAutoExpanded(char, treeData.nodes, minWeight) &&
-                      !forceExpandedIds.has(char.id);
+                    const isPruned = isDescendants
+                      ? hasNext &&
+                        !isActiveBranch &&
+                        minWeight > 1 &&
+                        (char.maxWeightBelow ?? 0) < minWeight &&
+                        !forceExpandedIds.has(char.id)
+                      : !isRoot &&
+                        hasNext &&
+                        !isAutoExpanded(char, treeData.nodes, minWeight) &&
+                        !forceExpandedIds.has(char.id);
+
+                    const branchPill =
+                      hasNext && !isActiveBranch ? (
+                        <button
+                          type="button"
+                          className={`m-branch-pill ${
+                            isPruned ? "pruned" : "switch"
+                          } ${isDescendants ? "down" : ""}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleActivateBranch(level.depth, char);
+                          }}
+                        >
+                          {isPruned ? (
+                            <>
+                              <Plus size={11} />
+                              <span>
+                                {isDescendants
+                                  ? t.nDescendants(char.descendantsCount ?? validNext.length)
+                                  : t.nAncestors(char.ancestorsCount)}
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <GitBranch size={11} />
+                              <span>
+                                {isDescendants ? t.viewChildren : t.viewParents}
+                              </span>
+                            </>
+                          )}
+                        </button>
+                      ) : null;
 
                     return (
-                      <div key={char.id} className="m-card-slot">
-                        {hasParents && !isActiveBranch && (
-                          <button
-                            type="button"
-                            className={`m-branch-pill ${
-                              isPruned ? "pruned" : "switch"
-                            }`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleActivateBranch(level.depth, char);
-                            }}
-                          >
-                            {isPruned ? (
-                              <>
-                                <Plus size={11} />
-                                <span>{char.ancestorsCount} ancestros</span>
-                              </>
-                            ) : (
-                              <>
-                                <GitBranch size={11} />
-                                <span>Ver padres</span>
-                              </>
-                            )}
-                          </button>
-                        )}
-
-                        {hasParents && isActiveBranch && (
+                      <div
+                        key={char.id}
+                        className={`m-card-slot ${isDescendants ? "down" : ""}`}
+                      >
+                        {!isDescendants && branchPill}
+                        {!isDescendants && hasNext && isActiveBranch && (
                           <div className="m-active-stem" aria-hidden="true" />
                         )}
 
@@ -276,9 +354,11 @@ export function MobileLineageView({
 
                           <div className="m-card-name">{char.name}</div>
                           <div className="m-card-role">
-                            {formatShortRole(char, 26)}
+                            {formatShortRole(char, 26, lang)}
                           </div>
                         </div>
+
+                        {isDescendants && branchPill}
                       </div>
                     );
                   })}
@@ -286,12 +366,12 @@ export function MobileLineageView({
 
                 {isRoot && (
                   <div className="m-root-caption">
-                    <ArrowUp size={12} />
-                    <span>Punto de partida · Sube para explorar linajes</span>
+                    {isDescendants ? <ArrowDown size={12} /> : <ArrowUp size={12} />}
+                    <span>{getLocalizedRootLabel(treeData, lang)}</span>
                   </div>
                 )}
 
-                {!isRoot && (
+                {!isDescendants && !isRoot && (
                   <div
                     className={`m-step-bridge from-${level.sourceSlot}`}
                     aria-hidden="true"
@@ -319,6 +399,8 @@ export function MobileLineageView({
       </div>
 
       <HouseLegendFooter
+        nodes={treeData.nodes}
+        lang={lang}
         actions={
           hasCustomPath ? (
             <button
@@ -327,7 +409,7 @@ export function MobileLineageView({
               onClick={handleResetView}
             >
               <RotateCcw size={12} />
-              Inicio
+              {t.mobileReset}
             </button>
           ) : undefined
         }
