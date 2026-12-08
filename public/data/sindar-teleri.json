@@ -5,7 +5,10 @@
   "subtitle": "Desde Enel y Enelyë (1ª generación en Cuiviénen) hacia los tres hermanos Elwë Thingol, Olwë y Elmo — y sus descendientes hasta Elrond y Galadriel.",
   "subtitleEn": "From Enel and Enelyë (1st generation at Cuiviénen) to the three brothers Elwë Thingol, Olwë, and Elmo — down to Elrond and Galadriel.",
   "direction": "descendants-down",
-  "showSpouses": true,
+  "showSpouses": false,
+  "spousesFor": [
+    "enel"
+  ],
   "rootPair": {
     "ids": [
       "enel"
@@ -17,14 +20,14 @@
   },
   "defaultMinWeight": 3,
   "stats": {
-    "totalCharacters": 20,
-    "maxGeneration": 5,
+    "totalCharacters": 13,
+    "maxGeneration": 3,
     "byWeight": {
-      "1": 4,
-      "2": 2,
+      "1": 2,
+      "2": 1,
       "3": 0,
-      "4": 5,
-      "5": 9
+      "4": 4,
+      "5": 6
     }
   },
   "source": {
@@ -61,9 +64,7 @@
       "parents": [
         "galadhon"
       ],
-      "children": [
-        "celebrian"
-      ],
+      "children": [],
       "spouses": [
         "galadriel"
       ],
@@ -72,48 +73,6 @@
         "tolkienGateway": "https://tolkiengateway.net/wiki/Celeborn"
       },
       "generation": 3,
-      "ancestorsCount": 0,
-      "maxWeightAbove": 0,
-      "descendantsCount": 1,
-      "maxWeightBelow": 4
-    },
-    "celebrian": {
-      "id": "celebrian",
-      "name": "Celebrían",
-      "aka": null,
-      "title": "Lady of Rivendell",
-      "roleTag": "Esposa de Elrond · Hija de Galadriel",
-      "roleTagEn": "Wife of Elrond · Daughter of Galadriel",
-      "pruneHint": null,
-      "pruneHintEn": null,
-      "sex": "f",
-      "group": "sindar",
-      "groupLabel": "Sindar",
-      "groupSub": "Grey Elves",
-      "bio": "Hija de Galadriel y Celeborn. Emboscada y atormentada por orcos en el Paso del Cuerno Rojo en el 2509 T. E., Elrond sanó su cuerpo, pero zarpó hacia el Oeste al año siguiente.",
-      "bioEn": "Daughter of Galadriel and Celeborn. Waylaid and tormented by Orcs in the Redhorn Pass in T.A. 2509, she was healed in body by Elrond but sailed West the next year.",
-      "tags": [],
-      "tagsEn": [],
-      "fate": "a",
-      "dates": {
-        "birth": "~S300",
-        "death": null,
-        "reign": null
-      },
-      "weight": 4,
-      "parents": [
-        "celeborn",
-        "galadriel"
-      ],
-      "children": [],
-      "spouses": [
-        "elrond"
-      ],
-      "links": {
-        "fandom": "https://lotr.fandom.com/wiki/Celebr%C3%ADan",
-        "tolkienGateway": "https://tolkiengateway.net/wiki/Celebr%C3%ADan"
-      },
-      "generation": 4,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
       "descendantsCount": 0,
@@ -151,11 +110,7 @@
         "beren",
         "luthien"
       ],
-      "children": [
-        "elwing",
-        "elured",
-        "elurin"
-      ],
+      "children": [],
       "spouses": [
         "nimloth"
       ],
@@ -166,8 +121,8 @@
       "generation": 3,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 5,
-      "maxWeightBelow": 5
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "earwen": {
       "id": "earwen",
@@ -210,7 +165,7 @@
       "generation": 2,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 3,
+      "descendantsCount": 2,
       "maxWeightBelow": 5
     },
     "elmo": {
@@ -251,178 +206,8 @@
       "generation": 1,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 10,
-      "maxWeightBelow": 5
-    },
-    "elrond": {
-      "id": "elrond",
-      "name": "Elrond",
-      "aka": null,
-      "title": "Lord of Rivendell",
-      "roleTag": "Eligió ser Elfo · Señor de Rivendel",
-      "roleTagEn": "Chose Elven fate · Lord of Rivendell",
-      "pruneHint": null,
-      "pruneHintEn": null,
-      "sex": "m",
-      "group": "halfelven",
-      "groupLabel": "Peredhil",
-      "groupSub": "Half-elven",
-      "bio": "Eligió el destino de los Elfos. Heraldo de Gil-galad, fundador de Imladris y portador de Vilya, protegió a los herederos de Isildur durante toda una edad y zarpó hacia el Oeste tras la Guerra del Anillo.",
-      "bioEn": "He chose the fate of the Elves. Herald of Gil-galad, founder of Imladris and keeper of Vilya, he sheltered the heirs of Isildur for an age and sailed West after the War of the Ring.",
-      "tags": [
-        "Portador de Vilya"
-      ],
-      "tagsEn": [
-        "Bearer of Vilya"
-      ],
-      "fate": "a",
-      "dates": {
-        "birth": "FA 532",
-        "death": null,
-        "reign": null
-      },
-      "weight": 5,
-      "parents": [
-        "earendil",
-        "elwing"
-      ],
-      "children": [],
-      "spouses": [
-        "celebrian"
-      ],
-      "links": {
-        "fandom": "https://lotr.fandom.com/wiki/Elrond",
-        "tolkienGateway": "https://tolkiengateway.net/wiki/Elrond"
-      },
-      "generation": 5,
-      "ancestorsCount": 0,
-      "maxWeightAbove": 0,
-      "descendantsCount": 0,
-      "maxWeightBelow": 0
-    },
-    "elros": {
-      "id": "elros",
-      "name": "Elros",
-      "aka": "Tar-Minyatur",
-      "title": "First King of Númenor",
-      "roleTag": "Eligió ser Hombre · 1er Rey de Númenor",
-      "roleTagEn": "Chose Mortal fate · 1st King of Númenor",
-      "pruneHint": null,
-      "pruneHintEn": null,
-      "sex": "m",
-      "group": "halfelven",
-      "groupLabel": "Peredhil",
-      "groupSub": "Half-elven",
-      "bio": "Gemelo de Elrond. Eligió el destino de los Hombres y gobernó Númenor como Tar-Minyatur durante 410 años. De él descienden los Reyes de Númenor, Arnor y Gondor.",
-      "bioEn": "Twin of Elrond. He chose the fate of Men and ruled Númenor as Tar-Minyatur for 410 years. From him descend the Kings of Númenor, Arnor and Gondor.",
-      "tags": [
-        "Anillo de Barahir"
-      ],
-      "tagsEn": [
-        "Ring of Barahir"
-      ],
-      "fate": null,
-      "dates": {
-        "birth": "FA 532",
-        "death": "SA 442",
-        "reign": "SA 32 – SA 442"
-      },
-      "weight": 5,
-      "parents": [
-        "earendil",
-        "elwing"
-      ],
-      "children": [],
-      "spouses": [],
-      "links": {
-        "fandom": "https://lotr.fandom.com/wiki/Elros",
-        "tolkienGateway": "https://tolkiengateway.net/wiki/Elros"
-      },
-      "generation": 5,
-      "ancestorsCount": 0,
-      "maxWeightAbove": 0,
-      "descendantsCount": 0,
-      "maxWeightBelow": 0
-    },
-    "elured": {
-      "id": "elured",
-      "name": "Eluréd",
-      "aka": null,
-      "title": "Son of Dior",
-      "roleTag": "Hijo de Dior · Gemelo de Elurín",
-      "roleTagEn": "Son of Dior · Twin of Elurín",
-      "pruneHint": null,
-      "pruneHintEn": null,
-      "sex": "m",
-      "group": "halfelven",
-      "groupLabel": "Peredhil",
-      "groupSub": "Half-elven",
-      "bio": "Gemelo de Elurín, abandonado con él en los bosques de Doriath. Maedhros los buscó en vano.",
-      "bioEn": "Twin of Elurín, abandoned with him in the woods of Doriath. Maedhros searched for them in vain.",
-      "tags": [],
-      "tagsEn": [],
-      "fate": null,
-      "dates": {
-        "birth": "FA 500",
-        "death": "FA 506",
-        "reign": null
-      },
-      "weight": 1,
-      "parents": [
-        "dior",
-        "nimloth"
-      ],
-      "children": [],
-      "spouses": [],
-      "links": {
-        "fandom": "https://lotr.fandom.com/wiki/Elur%C3%A9d",
-        "tolkienGateway": "https://tolkiengateway.net/wiki/Elur%C3%A9d"
-      },
-      "generation": 4,
-      "ancestorsCount": 0,
-      "maxWeightAbove": 0,
-      "descendantsCount": 0,
-      "maxWeightBelow": 0
-    },
-    "elurin": {
-      "id": "elurin",
-      "name": "Elurín",
-      "aka": null,
-      "title": "Son of Dior",
-      "roleTag": "Hijo de Dior · Gemelo de Eluréd",
-      "roleTagEn": "Son of Dior · Twin of Eluréd",
-      "pruneHint": null,
-      "pruneHintEn": null,
-      "sex": "m",
-      "group": "halfelven",
-      "groupLabel": "Peredhil",
-      "groupSub": "Half-elven",
-      "bio": "Secuestrado junto a su gemelo por sirvientes de Celegorm y abandonado a morir de hambre en el bosque. Su destino sigue siendo un misterio.",
-      "bioEn": "Seized with his twin by servants of Celegorm and left to starve in the forest. Their fate is unknown.",
-      "tags": [],
-      "tagsEn": [],
-      "fate": null,
-      "dates": {
-        "birth": "FA 500",
-        "death": "FA 506",
-        "reign": null
-      },
-      "weight": 1,
-      "parents": [
-        "dior",
-        "nimloth"
-      ],
-      "children": [],
-      "spouses": [],
-      "links": {
-        "fandom": "https://lotr.fandom.com/wiki/Elur%C3%ADn",
-        "tolkienGateway": "https://tolkiengateway.net/wiki/Elur%C3%ADn"
-      },
-      "generation": 4,
-      "ancestorsCount": 0,
-      "maxWeightAbove": 0,
-      "descendantsCount": 0,
-      "maxWeightBelow": 0
+      "descendantsCount": 3,
+      "maxWeightBelow": 4
     },
     "elwe": {
       "id": "elwe",
@@ -468,55 +253,6 @@
       "generation": 1,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 7,
-      "maxWeightBelow": 5
-    },
-    "elwing": {
-      "id": "elwing",
-      "name": "Elwing",
-      "aka": null,
-      "title": "Lady of the Havens of Sirion",
-      "roleTag": "Dama del Silmaril · Sirion",
-      "roleTagEn": "Lady of the Silmaril · Sirion",
-      "pruneHint": null,
-      "pruneHintEn": null,
-      "sex": "f",
-      "group": "halfelven",
-      "groupLabel": "Peredhil",
-      "groupSub": "Half-elven",
-      "bio": "Escapó de Doriath con el Silmaril. Cuando los hijos de Fëanor atacaron de nuevo, se arrojó al mar, y Ulmo la llevó transformada en un ave blanca hasta el barco de Eärendil.",
-      "bioEn": "She escaped Doriath with the Silmaril. When the sons of Fëanor attacked again she cast herself into the sea, and Ulmo bore her as a white bird to Eärendil's ship.",
-      "tags": [
-        "Anillo de Barahir"
-      ],
-      "tagsEn": [
-        "Ring of Barahir"
-      ],
-      "fate": "a",
-      "dates": {
-        "birth": "FA 503",
-        "death": null,
-        "reign": null
-      },
-      "weight": 5,
-      "parents": [
-        "dior",
-        "nimloth"
-      ],
-      "children": [
-        "elrond",
-        "elros"
-      ],
-      "spouses": [
-        "earendil"
-      ],
-      "links": {
-        "fandom": "https://lotr.fandom.com/wiki/Elwing",
-        "tolkienGateway": "https://tolkiengateway.net/wiki/Elwing"
-      },
-      "generation": 4,
-      "ancestorsCount": 0,
-      "maxWeightAbove": 0,
       "descendantsCount": 2,
       "maxWeightBelow": 5
     },
@@ -560,7 +296,7 @@
       "generation": 0,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 18,
+      "descendantsCount": 11,
       "maxWeightBelow": 5
     },
     "enelye": {
@@ -687,8 +423,8 @@
       "generation": 2,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 9,
-      "maxWeightBelow": 5
+      "descendantsCount": 2,
+      "maxWeightBelow": 4
     },
     "galadriel": {
       "id": "galadriel",
@@ -722,9 +458,7 @@
         "finarfin",
         "earwen"
       ],
-      "children": [
-        "celebrian"
-      ],
+      "children": [],
       "spouses": [
         "celeborn"
       ],
@@ -735,8 +469,8 @@
       "generation": 3,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 1,
-      "maxWeightBelow": 4
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "galathil": {
       "id": "galathil",
@@ -765,9 +499,7 @@
       "parents": [
         "galadhon"
       ],
-      "children": [
-        "nimloth"
-      ],
+      "children": [],
       "spouses": [],
       "links": {
         "fandom": "https://lotr.fandom.com/wiki/Galathil",
@@ -776,8 +508,8 @@
       "generation": 3,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 6,
-      "maxWeightBelow": 5
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
     },
     "luthien": {
       "id": "luthien",
@@ -824,53 +556,8 @@
       "generation": 2,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 6,
-      "maxWeightBelow": 5
-    },
-    "nimloth": {
-      "id": "nimloth",
-      "name": "Nimloth",
-      "aka": null,
-      "title": "Queen of Doriath",
-      "roleTag": "Reina de Doriath · Rama menor de los Sindar",
-      "roleTagEn": "Queen of Doriath · Minor Sindar line",
-      "pruneHint": "Rama menor de Doriath (pariente de Celeborn)",
-      "pruneHintEn": "Minor Doriath branch (kin of Celeborn)",
-      "sex": "f",
-      "group": "sindar",
-      "groupLabel": "Sindar",
-      "groupSub": "Grey Elves",
-      "bio": "Esposa de Dior. Asesinada en Menegroth cuando los hijos de Fëanor atacaron Doriath por el Silmaril.",
-      "bioEn": "Wife of Dior. Slain in Menegroth when the sons of Fëanor attacked Doriath for the Silmaril.",
-      "tags": [],
-      "tagsEn": [],
-      "fate": null,
-      "dates": {
-        "birth": null,
-        "death": "FA 506",
-        "reign": null
-      },
-      "weight": 2,
-      "parents": [
-        "galathil"
-      ],
-      "children": [
-        "elured",
-        "elurin",
-        "elwing"
-      ],
-      "spouses": [
-        "dior"
-      ],
-      "links": {
-        "fandom": "https://lotr.fandom.com/wiki/Nimloth_(Elf)",
-        "tolkienGateway": "https://tolkiengateway.net/wiki/Nimloth_of_Doriath"
-      },
-      "generation": 4,
-      "ancestorsCount": 0,
-      "maxWeightAbove": 0,
-      "descendantsCount": 5,
-      "maxWeightBelow": 5
+      "descendantsCount": 1,
+      "maxWeightBelow": 4
     },
     "olwe": {
       "id": "olwe",
@@ -910,7 +597,7 @@
       "generation": 1,
       "ancestorsCount": 0,
       "maxWeightAbove": 0,
-      "descendantsCount": 4,
+      "descendantsCount": 3,
       "maxWeightBelow": 5
     }
   }

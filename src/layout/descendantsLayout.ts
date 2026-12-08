@@ -91,7 +91,9 @@ export function computeDescendantsLayout(
     const char = nodes[charId];
     occurrenceCounts[charId] = (occurrenceCounts[charId] || 0) + 1;
 
-    const spouseId = data.showSpouses
+    const allowSpouse =
+      Boolean(data.showSpouses) || Boolean(data.spousesFor?.includes(charId));
+    const spouseId = allowSpouse
       ? char.spouses.find((sid) => Boolean(nodes[sid]) && !rootIds.includes(sid)) ?? null
       : null;
     if (spouseId) {

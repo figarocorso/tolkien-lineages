@@ -271,8 +271,8 @@ describe("Sindar/Teleri and Woodland Elves multi-founder trees", () => {
     {
       id: "sindar-teleri",
       roots: ["enel"],
-      searchId: "elrond",
-      expectedPath: ["enel", "elwe", "luthien", "dior", "elwing", "elrond"],
+      searchId: "galadriel",
+      expectedPath: ["enel", "olwe", "earwen", "galadriel"],
     },
     {
       id: "woodland-elves",

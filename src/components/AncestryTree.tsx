@@ -175,7 +175,9 @@ export function AncestryTree({
                   (c) => c.depth === 0 && c.charId === treeData.rootPair.ids[0]
                 );
                 const spouseCard =
-                  primary && treeData.showSpouses
+                  primary &&
+                  (treeData.showSpouses ||
+                    treeData.spousesFor?.includes(primary.charId))
                     ? layout.cards.find(
                         (c) =>
                           c.depth === 0 &&

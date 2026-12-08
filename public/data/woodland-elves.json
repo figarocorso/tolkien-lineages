@@ -6,6 +6,7 @@
   "subtitleEn": "The two great forest realms: Legolas's line (Mirkwood) beside Celeborn and Arwen's line (Lothlórien).",
   "direction": "descendants-down",
   "showSpouses": true,
+  "spousesFor": [],
   "rootPair": {
     "ids": [
       "oropher",

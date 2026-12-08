@@ -48,6 +48,7 @@ export interface AncestryTreeData {
   subtitleEn?: string;
   direction: "ancestors-up" | "descendants-down";
   showSpouses?: boolean;
+  spousesFor?: string[];
   rootPair: {
     ids: string[];
     label: string;

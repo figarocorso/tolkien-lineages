@@ -119,7 +119,9 @@ export function buildMobileLadderLevels(
           filteredKids.length > 0);
 
       const displayCards =
-        treeData.showSpouses && currentCards.length === 1
+        currentCards.length === 1 &&
+        (Boolean(treeData.showSpouses) ||
+          Boolean(treeData.spousesFor?.includes(currentCards[0].id)))
           ? (() => {
               const primary = currentCards[0];
               const spouseId = primary.spouses.find(
