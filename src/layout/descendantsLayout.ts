@@ -4,6 +4,7 @@ import { getGenerationLabel } from "./lineage";
 import {
   CARD_H,
   CARD_W,
+  COUPLE_GAP,
   LEVEL_H,
   MIN_COL_GAP,
   PAD_BOTTOM,
@@ -15,11 +16,14 @@ import {
   type LayoutCard,
   type OrthogonalEdge,
   type TreeLayoutResult,
+  type UnionJoint,
 } from "./types";
 
 interface DescSubtree {
   instanceId: string;
   charId: string;
+  spouseId: string | null;
+  unitWidth: number;
   depth: number;
   isExpanded: boolean;
   allChildrenCount: number;
@@ -75,7 +79,7 @@ export function computeDescendantsLayout(
 ): TreeLayoutResult {
   const levelH = customLevelH ?? LEVEL_H;
   const { nodes, rootPair } = data;
-  const rootId = rootPair.ids[0];
+  const rootIds = rootPair.ids.filter((rid) => Boolean(nodes[rid]));
   const occurrenceCounts: Record<string, number> = {};
 
   function buildSubtree(
@@ -86,6 +90,14 @@ export function computeDescendantsLayout(
     const instanceId = `${pathPrefix}/${charId}`;
     const char = nodes[charId];
     occurrenceCounts[charId] = (occurrenceCounts[charId] || 0) + 1;
+
+    const spouseId = data.showSpouses
+      ? char.spouses.find((sid) => Boolean(nodes[sid]) && !rootIds.includes(sid)) ?? null
+      : null;
+    if (spouseId) {
+      occurrenceCounts[spouseId] = (occurrenceCounts[spouseId] || 0) + 1;
+    }
+    const unitWidth = spouseId ? CARD_W * 2 + COUPLE_GAP : CARD_W;
 
     const validChildIds = char.children.filter((cid) => Boolean(nodes[cid]));
     const override = manualOverrides[instanceId];
@@ -103,7 +115,7 @@ export function computeDescendantsLayout(
     const isExpanded =
       validChildIds.length > 0 && visibleChildren.length === validChildIds.length;
 
-    const halfW = CARD_W / 2;
+    const halfW = unitWidth / 2;
     let contours: ContourMap;
 
     if (visibleChildren.length === 0) {
@@ -166,6 +178,8 @@ export function computeDescendantsLayout(
     return {
       instanceId,
       charId,
+      spouseId,
+      unitWidth,
       depth,
       isExpanded,
       allChildrenCount: validChildIds.length,
@@ -177,13 +191,39 @@ export function computeDescendantsLayout(
     };
   }
 
-  const rootTree = buildSubtree(rootId, "root", 0);
+  const rootTrees = rootIds.map((rid) => buildSubtree(rid, "root", 0));
+
+  if (rootTrees.length > 1) {
+    let combinedContours: ContourMap = new Map(rootTrees[0].contours);
+    rootTrees[0].relX = 0;
+    for (let i = 1; i < rootTrees.length; i++) {
+      const sep = computeMinSeparation(
+        combinedContours,
+        rootTrees[i].contours,
+        CARD_W,
+        MIN_COL_GAP + 72,
+        MIN_COL_GAP + 48
+      );
+      rootTrees[i].relX = sep;
+      const nextCombined: ContourMap = new Map(combinedContours);
+      for (const [d, [l, r]] of rootTrees[i].contours.entries()) {
+        const prev = nextCombined.get(d);
+        nextCombined.set(
+          d,
+          prev
+            ? [Math.min(prev[0], l + sep), Math.max(prev[1], r + sep)]
+            : [l + sep, r + sep]
+        );
+      }
+      combinedContours = nextCombined;
+    }
+  }
 
   function assignRawX(node: DescSubtree, parentX: number) {
     node.x = parentX + node.relX;
     for (const c of node.visibleChildren) assignRawX(c, node.x);
   }
-  assignRawX(rootTree, 0);
+  for (const rt of rootTrees) assignRawX(rt, 0);
 
   let minX = Infinity;
   let maxX = -Infinity;
@@ -191,34 +231,38 @@ export function computeDescendantsLayout(
 
   function scanBounds(node: DescSubtree) {
     if (node.depth > maxDepth) maxDepth = node.depth;
-    if (node.x - CARD_W / 2 < minX) minX = node.x - CARD_W / 2;
-    if (node.x + CARD_W / 2 > maxX) maxX = node.x + CARD_W / 2;
+    if (node.x - node.unitWidth / 2 < minX) minX = node.x - node.unitWidth / 2;
+    if (node.x + node.unitWidth / 2 > maxX) maxX = node.x + node.unitWidth / 2;
     for (const c of node.visibleChildren) scanBounds(c);
   }
-  scanBounds(rootTree);
+  for (const rt of rootTrees) scanBounds(rt);
 
   const shiftX = PAD_LEFT - minX;
   function applyShift(node: DescSubtree) {
     node.x += shiftX;
     for (const c of node.visibleChildren) applyShift(c);
   }
-  applyShift(rootTree);
+  for (const rt of rootTrees) applyShift(rt);
 
   const depthToY = (depth: number) => PAD_TOP + depth * levelH + CARD_H / 2;
 
   const cards: LayoutCard[] = [];
   const edges: OrthogonalEdge[] = [];
+  const joints: UnionJoint[] = [];
 
   function collect(node: DescSubtree, trail: string[]) {
     const char = nodes[node.charId];
     const y = depthToY(node.depth);
     const nextTrail = [...trail, node.charId];
+    const offset = node.spouseId ? (CARD_W + COUPLE_GAP) / 2 : 0;
+    const primaryX = node.x - offset;
+    const spouseX = node.x + offset;
 
     cards.push({
       instanceId: node.instanceId,
       charId: node.charId,
       character: char,
-      x: node.x,
+      x: primaryX,
       y,
       depth: node.depth,
       side: node.depth === 0 ? "root" : "paternal",
@@ -230,29 +274,74 @@ export function computeDescendantsLayout(
       lineageIds: nextTrail,
     });
 
+    if (node.spouseId && nodes[node.spouseId]) {
+      const spouseChar = nodes[node.spouseId];
+      cards.push({
+        instanceId: `${node.instanceId}+${node.spouseId}`,
+        charId: node.spouseId,
+        character: spouseChar,
+        x: spouseX,
+        y,
+        depth: node.depth,
+        side: node.depth === 0 ? "root" : "maternal",
+        hasParents: false,
+        isExpanded: false,
+        hiddenAncestorsCount: 0,
+        isDuplicate: (occurrenceCounts[node.spouseId] || 0) > 1,
+        isRootTwin: node.depth === 0,
+        lineageIds: [...trail, node.spouseId],
+      });
+
+      edges.push({
+        id: `${node.instanceId}~spouse~${node.spouseId}`,
+        points: [
+          [primaryX + CARD_W / 2, y],
+          [spouseX - CARD_W / 2, y],
+        ],
+        kind: "union",
+        fromCharId: node.charId,
+        toCharIds: [node.spouseId],
+        side: "root",
+      });
+
+      joints.push({
+        id: `joint-${node.instanceId}`,
+        x: node.x,
+        y,
+        parentIds: [node.charId, node.spouseId],
+        childId: node.visibleChildren[0]?.charId ?? node.charId,
+      });
+    }
+
     if (node.visibleChildren.length > 0) {
-      const parentBottomY = y + CARD_H / 2;
+      const parentBottomY = node.spouseId ? y : y + CARD_H / 2;
       const childTopY = depthToY(node.depth + 1) - CARD_H / 2;
-      const busY = Math.round((parentBottomY + childTopY) / 2);
+      const busY = Math.round((y + CARD_H / 2 + childTopY) / 2);
+      const parentIds = node.spouseId
+        ? [node.charId, node.spouseId]
+        : [node.charId];
 
       for (const child of node.visibleChildren) {
+        const childAnchorX = child.spouseId
+          ? child.x - (CARD_W + COUPLE_GAP) / 2
+          : child.x;
         edges.push({
           id: `${node.instanceId}->${child.instanceId}`,
           points:
-            Math.abs(node.x - child.x) < 0.5
+            Math.abs(node.x - childAnchorX) < 0.5
               ? [
                   [node.x, parentBottomY],
-                  [child.x, childTopY],
+                  [childAnchorX, childTopY],
                 ]
               : [
                   [node.x, parentBottomY],
                   [node.x, busY],
-                  [child.x, busY],
-                  [child.x, childTopY],
+                  [childAnchorX, busY],
+                  [childAnchorX, childTopY],
                 ],
           kind: "lineage",
           fromCharId: child.charId,
-          toCharIds: [node.charId],
+          toCharIds: parentIds,
           side: "paternal",
         });
         collect(child, nextTrail);
@@ -260,7 +349,7 @@ export function computeDescendantsLayout(
     }
   }
 
-  collect(rootTree, []);
+  for (const rt of rootTrees) collect(rt, []);
 
   const generations: GenerationBand[] = [];
   for (let d = 0; d <= maxDepth; d++) {
@@ -271,18 +360,21 @@ export function computeDescendantsLayout(
     });
   }
 
+  const firstRootX = rootTrees[0]?.x ?? PAD_LEFT + CARD_W / 2;
+  const lastRootX = rootTrees[rootTrees.length - 1]?.x ?? firstRootX;
+
   return {
     cards,
     edges,
-    joints: [],
+    joints,
     generations,
     width: maxX - minX + PAD_LEFT + PAD_RIGHT,
     height: maxDepth * levelH + CARD_H + PAD_TOP + PAD_BOTTOM,
-    visibleCount: cards.length,
+    visibleCount: new Set(cards.map((c) => c.charId)).size,
     maxDepth,
-    rootCenterX: rootTree.x,
+    rootCenterX: (firstRootX + lastRootX) / 2,
     rootCenterY: depthToY(0),
-    paternalCenterX: rootTree.x,
-    maternalCenterX: rootTree.x,
+    paternalCenterX: firstRootX,
+    maternalCenterX: lastRootX,
   };
 }

@@ -71,6 +71,28 @@ export const TREE_CATALOG: TreeDefinition[] = [
     dataUrl: "./data/noldor-elves.json",
     available: true,
   },
+  {
+    id: "sindar-teleri",
+    title: "Elfos Sindar y Teleri · De Cuiviénen a Doriath",
+    titleEn: "Sindar & Teleri Elves · From Cuiviénen to Doriath",
+    shortTitle: "Sindar y Teleri",
+    shortTitleEn: "Sindar & Teleri",
+    subtitle: "Enel y Enelyë (1ª gen.) → Elwë Thingol, Olwë y Elmo",
+    subtitleEn: "Enel & Enelyë (1st gen.) → Elwë Thingol, Olwë & Elmo",
+    dataUrl: "./data/sindar-teleri.json",
+    available: true,
+  },
+  {
+    id: "woodland-elves",
+    title: "Elfos de los Bosques · Bosque Negro y Lothlórien",
+    titleEn: "Woodland Elves · Mirkwood & Lothlórien",
+    shortTitle: "Elfos del Bosque",
+    shortTitleEn: "Woodland Elves",
+    subtitle: "Oropher, Thranduil y Legolas · Celeborn, Celebrían y Arwen",
+    subtitleEn: "Oropher, Thranduil & Legolas · Celeborn, Celebrían & Arwen",
+    dataUrl: "./data/woodland-elves.json",
+    available: true,
+  },
 ];
 
 export function getTreeDefinition(id: string): TreeDefinition {

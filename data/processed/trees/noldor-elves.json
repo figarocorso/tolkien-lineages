@@ -5,6 +5,7 @@
   "subtitle": "Desde Finwë hacia sus descendientes: las casas de Fëanor, Fingolfin y Finarfin hasta Celebrimbor, Galadriel y Gil-galad.",
   "subtitleEn": "Descending from Finwë through the houses of Fëanor, Fingolfin, and Finarfin down to Celebrimbor, Galadriel, and Gil-galad.",
   "direction": "descendants-down",
+  "showSpouses": false,
   "rootPair": {
     "ids": [
       "finwe"

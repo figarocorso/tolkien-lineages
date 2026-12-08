@@ -225,7 +225,8 @@ export function MobileLineageView({
                 <div
                   className={`m-couple-grid ${isSingle ? "single" : ""} ${
                     isRoot
-                      ? treeData.rootPair.relation === "relatives"
+                      ? treeData.rootPair.relation === "relatives" ||
+                        treeData.rootPair.relation === "founders"
                         ? "separate-roots-mobile"
                         : "root-pedestal-mobile"
                       : ""
@@ -244,7 +245,7 @@ export function MobileLineageView({
                     const hasSharedRootParents =
                       treeData.rootPair.parentIds.length > 0;
                     const canSwitchAtThisLevel = isDescendants
-                      ? !isRoot
+                      ? !isRoot || level.cards.length > 1
                       : !isRoot || !hasSharedRootParents;
                     const hasNext = canSwitchAtThisLevel && validNext.length > 0;
                     const isActiveBranch = level.activeIndex === idx;

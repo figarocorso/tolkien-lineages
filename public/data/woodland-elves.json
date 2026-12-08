@@ -1,0 +1,425 @@
+{
+  "id": "woodland-elves",
+  "title": "Elfos de los Bosques · Bosque Negro y Lothlórien",
+  "titleEn": "Woodland Elves · Mirkwood & Lothlórien",
+  "subtitle": "Los dos grandes reinos élficos del bosque: el linaje de Legolas (Bosque Negro) y el de Celeborn y Arwen (Lothlórien).",
+  "subtitleEn": "The two great forest realms: Legolas's line (Mirkwood) beside Celeborn and Arwen's line (Lothlórien).",
+  "direction": "descendants-down",
+  "showSpouses": true,
+  "rootPair": {
+    "ids": [
+      "oropher",
+      "celeborn"
+    ],
+    "label": "Reyes del Bosque Negro y Señores de Lothlórien",
+    "labelEn": "Kings of Mirkwood & Lords of Lothlórien",
+    "parentIds": [],
+    "relation": "founders"
+  },
+  "defaultMinWeight": 3,
+  "stats": {
+    "totalCharacters": 9,
+    "maxGeneration": 2,
+    "byWeight": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 3,
+      "5": 6
+    }
+  },
+  "source": {
+    "name": "Peoples of Middle-earth (thelegendarium.app) and its contributors",
+    "repo": "https://github.com/ajbates93/tolkien-legendarium",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nodes": {
+    "aragorn": {
+      "id": "aragorn",
+      "name": "Aragorn",
+      "aka": "Aragorn II, Elessar Telcontar, Strider",
+      "title": "King Elessar of the Reunited Kingdom",
+      "roleTag": "Rey Elessar · Heredero de Isildur",
+      "roleTagEn": "King Elessar · Heir of Isildur",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "arnor",
+      "groupLabel": "Arnor & the Dúnedain",
+      "groupSub": "The northern line of Isildur",
+      "bio": "Decimosexto Capitán de los Dúnedain y trigésimo noveno heredero de Isildur en línea directa. Trancos en el Norte, Thorongil en Rohan y Gondor, capitán del Oeste. Coronado en el 3019, reinó 122 años.",
+      "bioEn": "Sixteenth Chieftain and thirty-ninth heir of Isildur in the direct line. Strider of the North, Thorongil in Rohan and Gondor, captain of the West. Crowned in 3019, he reigned 122 years.",
+      "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
+        "Ring of Barahir"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "TA 2931",
+        "death": "Q120",
+        "reign": "TA 3019 – Q120"
+      },
+      "weight": 5,
+      "parents": [
+        "arathorn2",
+        "gilraen"
+      ],
+      "children": [],
+      "spouses": [
+        "arwen"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Aragorn_II",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Aragorn"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "arwen": {
+      "id": "arwen",
+      "name": "Arwen",
+      "aka": "Arwen Undómiel",
+      "title": "Queen of the Reunited Kingdom",
+      "roleTag": "Undómiel · Estrella de la Tarde",
+      "roleTagEn": "Undómiel · Evenstar",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Undómiel, la Estrella de la Tarde. Nacida en la Tercera Edad, unas sesenta generaciones de Hombres después de su tío Elros. Eligió la mortalidad para casarse con Aragorn y, tras su muerte, se recostó para descansar en Cerin Amroth.",
+      "bioEn": "Undómiel, the Evenstar. Born in the Third Age, some sixty generations of Men after her uncle Elros. She chose mortality to wed Aragorn, and after his death laid herself to rest on Cerin Amroth.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "TA 241",
+        "death": "Q121",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "elrond",
+        "celebrian"
+      ],
+      "children": [],
+      "spouses": [
+        "aragorn"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Arwen",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Arwen"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "celeborn": {
+      "id": "celeborn",
+      "name": "Celeborn",
+      "aka": null,
+      "title": "Lord of Lórien",
+      "roleTag": "Señor de Lothlórien · Príncipe de Doriath",
+      "roleTagEn": "Lord of Lothlórien · Prince of Doriath",
+      "pruneHint": "Rama antigua de Doriath (Elmo)",
+      "pruneHintEn": "Ancient Doriath branch (Elmo)",
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Llamado el Sabio, príncipe de Doriath. Gobernó Lórien junto a Galadriel, fundó Lórien del Este tras la Guerra del Anillo y fue uno de los últimos en recordar los Días Antiguos en la Tierra Media.",
+      "bioEn": "Called the Wise, a prince of Doriath. He ruled Lórien with Galadriel, founded East Lórien after the War of the Ring, and was among the last to remember the Elder Days in Middle-earth.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "galadhon"
+      ],
+      "children": [
+        "celebrian"
+      ],
+      "spouses": [
+        "galadriel"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Celeborn",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Celeborn"
+      },
+      "generation": 0,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 2,
+      "maxWeightBelow": 5
+    },
+    "celebrian": {
+      "id": "celebrian",
+      "name": "Celebrían",
+      "aka": null,
+      "title": "Lady of Rivendell",
+      "roleTag": "Esposa de Elrond · Hija de Galadriel",
+      "roleTagEn": "Wife of Elrond · Daughter of Galadriel",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Hija de Galadriel y Celeborn. Emboscada y atormentada por orcos en el Paso del Cuerno Rojo en el 2509 T. E., Elrond sanó su cuerpo, pero zarpó hacia el Oeste al año siguiente.",
+      "bioEn": "Daughter of Galadriel and Celeborn. Waylaid and tormented by Orcs in the Redhorn Pass in T.A. 2509, she was healed in body by Elrond but sailed West the next year.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "~S300",
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "celeborn",
+        "galadriel"
+      ],
+      "children": [
+        "arwen"
+      ],
+      "spouses": [
+        "elrond"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Celebr%C3%ADan",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Celebr%C3%ADan"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 5
+    },
+    "elrond": {
+      "id": "elrond",
+      "name": "Elrond",
+      "aka": null,
+      "title": "Lord of Rivendell",
+      "roleTag": "Eligió ser Elfo · Señor de Rivendel",
+      "roleTagEn": "Chose Elven fate · Lord of Rivendell",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Eligió el destino de los Elfos. Heraldo de Gil-galad, fundador de Imladris y portador de Vilya, protegió a los herederos de Isildur durante toda una edad y zarpó hacia el Oeste tras la Guerra del Anillo.",
+      "bioEn": "He chose the fate of the Elves. Herald of Gil-galad, founder of Imladris and keeper of Vilya, he sheltered the heirs of Isildur for an age and sailed West after the War of the Ring.",
+      "tags": [
+        "Portador de Vilya"
+      ],
+      "tagsEn": [
+        "Bearer of Vilya"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "FA 532",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "earendil",
+        "elwing"
+      ],
+      "children": [],
+      "spouses": [
+        "celebrian"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Elrond",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Elrond"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "galadriel": {
+      "id": "galadriel",
+      "name": "Galadriel",
+      "aka": null,
+      "title": "Lady of Lórien",
+      "roleTag": "Dama de Lothlórien · Portadora de Nenya",
+      "roleTagEn": "Lady of Lothlórien · Bearer of Nenya",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "La más grande de los Noldor después de Fëanor y la última de los líderes de la rebelión en la Tierra Media. Custodió Nenya, rechazó el Anillo Único y zarpó hacia el Oeste al final de la Tercera Edad.",
+      "bioEn": "The greatest of the Noldor after Fëanor, and the last of the leaders of the rebellion in Middle-earth. She kept Nenya, refused the One Ring, and sailed West at the end of the Third Age.",
+      "tags": [
+        "Portadora de Nenya"
+      ],
+      "tagsEn": [
+        "Bearer of Nenya"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1362",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [],
+      "spouses": [
+        "celeborn"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Galadriel",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Galadriel"
+      },
+      "generation": 0,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "legolas": {
+      "id": "legolas",
+      "name": "Legolas",
+      "aka": null,
+      "title": "Prince of the Woodland Realm",
+      "roleTag": "Hojaverde · La Comunidad del Anillo",
+      "roleTagEn": "Greenleaf · Fellowship of the Ring",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Uno de los Nueve Caminantes de la Comunidad del Anillo. Tras la Guerra fundó una colonia élfica en Ithilien y, finalmente, zarpó hacia el Oeste junto al enano Gimli.",
+      "bioEn": "One of the Nine Walkers. After the War he founded an Elvish colony in Ithilien, and at last sailed West with Gimli the Dwarf.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "~T100",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "thranduil"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Legolas",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Legolas"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "oropher": {
+      "id": "oropher",
+      "name": "Oropher",
+      "aka": null,
+      "title": "First King of Greenwood the Great",
+      "roleTag": "1er Rey del Bosque Negro · Sinda de Doriath",
+      "roleTagEn": "1st King of Mirkwood · Sinda of Doriath",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Un elfo Sinda de Doriath que asumió el señorío de los Elfos Silvanos al este del Anduin. Cargó demasiado pronto en la Batalla de Dagorlad y cayó en combate.",
+      "bioEn": "A Sinda of Doriath who took the lordship of the Silvan Elves east of Anduin. He charged too soon at the Battle of Dagorlad and was slain.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "SA 3434",
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [],
+      "children": [
+        "thranduil"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Oropher",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Oropher"
+      },
+      "generation": 0,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 2,
+      "maxWeightBelow": 5
+    },
+    "thranduil": {
+      "id": "thranduil",
+      "name": "Thranduil",
+      "aka": null,
+      "title": "King of the Woodland Realm",
+      "roleTag": "Rey del Bosque Negro · Padre de Legolas",
+      "roleTagEn": "King of Mirkwood · Father of Legolas",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Regresó a casa apenas con un tercio del ejército de su padre y gobernó el norte del Bosque Negro durante toda la Tercera Edad. Combatió en la Batalla de los Cinco Ejércitos y en la Batalla bajo los Árboles.",
+      "bioEn": "He brought home barely a third of his father's army, and ruled northern Mirkwood through the Third Age. He fought in the Battle of Five Armies and the Battle under the Trees.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "~F400",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "oropher"
+      ],
+      "children": [
+        "legolas"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Thranduil",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Thranduil"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 5
+    }
+  }
+}

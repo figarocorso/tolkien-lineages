@@ -1,0 +1,917 @@
+{
+  "id": "sindar-teleri",
+  "title": "Elfos Sindar y Teleri · De Cuiviénen a Doriath",
+  "titleEn": "Sindar & Teleri Elves · From Cuiviénen to Doriath",
+  "subtitle": "Desde Enel y Enelyë (1ª generación en Cuiviénen) hacia los tres hermanos Elwë Thingol, Olwë y Elmo — y sus descendientes hasta Elrond y Galadriel.",
+  "subtitleEn": "From Enel and Enelyë (1st generation at Cuiviénen) to the three brothers Elwë Thingol, Olwë, and Elmo — down to Elrond and Galadriel.",
+  "direction": "descendants-down",
+  "showSpouses": true,
+  "rootPair": {
+    "ids": [
+      "enel"
+    ],
+    "label": "Enel y Enelyë · 1ª generación Teleri (Cuiviénen)",
+    "labelEn": "Enel & Enelyë · 1st Generation Teleri (Cuiviénen)",
+    "parentIds": [],
+    "relation": "founder"
+  },
+  "defaultMinWeight": 3,
+  "stats": {
+    "totalCharacters": 20,
+    "maxGeneration": 5,
+    "byWeight": {
+      "1": 4,
+      "2": 2,
+      "3": 0,
+      "4": 5,
+      "5": 9
+    }
+  },
+  "source": {
+    "name": "Peoples of Middle-earth (thelegendarium.app) and its contributors",
+    "repo": "https://github.com/ajbates93/tolkien-legendarium",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nodes": {
+    "celeborn": {
+      "id": "celeborn",
+      "name": "Celeborn",
+      "aka": null,
+      "title": "Lord of Lórien",
+      "roleTag": "Señor de Lothlórien · Príncipe de Doriath",
+      "roleTagEn": "Lord of Lothlórien · Prince of Doriath",
+      "pruneHint": "Rama antigua de Doriath (Elmo)",
+      "pruneHintEn": "Ancient Doriath branch (Elmo)",
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Llamado el Sabio, príncipe de Doriath. Gobernó Lórien junto a Galadriel, fundó Lórien del Este tras la Guerra del Anillo y fue uno de los últimos en recordar los Días Antiguos en la Tierra Media.",
+      "bioEn": "Called the Wise, a prince of Doriath. He ruled Lórien with Galadriel, founded East Lórien after the War of the Ring, and was among the last to remember the Elder Days in Middle-earth.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "galadhon"
+      ],
+      "children": [
+        "celebrian"
+      ],
+      "spouses": [
+        "galadriel"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Celeborn",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Celeborn"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 4
+    },
+    "celebrian": {
+      "id": "celebrian",
+      "name": "Celebrían",
+      "aka": null,
+      "title": "Lady of Rivendell",
+      "roleTag": "Esposa de Elrond · Hija de Galadriel",
+      "roleTagEn": "Wife of Elrond · Daughter of Galadriel",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Hija de Galadriel y Celeborn. Emboscada y atormentada por orcos en el Paso del Cuerno Rojo en el 2509 T. E., Elrond sanó su cuerpo, pero zarpó hacia el Oeste al año siguiente.",
+      "bioEn": "Daughter of Galadriel and Celeborn. Waylaid and tormented by Orcs in the Redhorn Pass in T.A. 2509, she was healed in body by Elrond but sailed West the next year.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": "~S300",
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "celeborn",
+        "galadriel"
+      ],
+      "children": [],
+      "spouses": [
+        "elrond"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Celebr%C3%ADan",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Celebr%C3%ADan"
+      },
+      "generation": 4,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "dior": {
+      "id": "dior",
+      "name": "Dior",
+      "aka": "Dior Eluchíl",
+      "title": "Last King of Doriath",
+      "roleTag": "Heredero de Thingol · Primer Medio-elfo",
+      "roleTagEn": "Thingol's Heir · First Half-elven",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Eluchíl, Heredero de Thingol, el primero de los Medio-elfos. Restauró Doriath y llevó el Silmaril a la vista de todos; cayó cuando los hijos de Fëanor acudieron a reclamarlo.",
+      "bioEn": "Eluchíl, Thingol's Heir, the first of the Half-elven. He restored Doriath and wore the Silmaril openly, and was slain when the sons of Fëanor came to claim it.",
+      "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
+        "Ring of Barahir"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": "FA 470",
+        "death": "FA 506",
+        "reign": "FA 503 – FA 506"
+      },
+      "weight": 4,
+      "parents": [
+        "beren",
+        "luthien"
+      ],
+      "children": [
+        "elwing",
+        "elured",
+        "elurin"
+      ],
+      "spouses": [
+        "nimloth"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Dior",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Dior"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 5,
+      "maxWeightBelow": 5
+    },
+    "earwen": {
+      "id": "earwen",
+      "name": "Eärwen",
+      "aka": null,
+      "title": "Swan-maiden of Alqualondë",
+      "roleTag": "Princesa de Alqualondë · Hija de Olwë",
+      "roleTagEn": "Princess of Alqualondë · Daughter of Olwë",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "teleri",
+      "groupLabel": "Falmari",
+      "groupSub": "Sea-elves of the Teleri",
+      "bio": "Hija de Olwë y esposa de Finarfin. Gracias a ella, Finrod y Galadriel eran parientes de Thingol y bienvenidos en Doriath.",
+      "bioEn": "Daughter of Olwë and wife of Finarfin. Through her, Finrod and Galadriel were kin to Thingol and welcome in Doriath.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "olwe"
+      ],
+      "children": [
+        "finrod",
+        "galadriel"
+      ],
+      "spouses": [
+        "finarfin"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/E%C3%A4rwen",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/E%C3%A4rwen"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 3,
+      "maxWeightBelow": 5
+    },
+    "elmo": {
+      "id": "elmo",
+      "name": "Elmo",
+      "aka": null,
+      "title": "Brother of Elwë and Olwë",
+      "roleTag": "Hermano de Thingol y Olwë",
+      "roleTagEn": "Brother of Thingol and Olwë",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "El menor de los tres hermanos, que permaneció en Beleriand por amor a Elwë. Abuelo de Celeborn.",
+      "bioEn": "The youngest of the three brothers, who stayed in Beleriand out of love for Elwë. Grandfather of Celeborn.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 2,
+      "parents": [
+        "enel"
+      ],
+      "children": [
+        "galadhon"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Elmo",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Elmo"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 10,
+      "maxWeightBelow": 5
+    },
+    "elrond": {
+      "id": "elrond",
+      "name": "Elrond",
+      "aka": null,
+      "title": "Lord of Rivendell",
+      "roleTag": "Eligió ser Elfo · Señor de Rivendel",
+      "roleTagEn": "Chose Elven fate · Lord of Rivendell",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Eligió el destino de los Elfos. Heraldo de Gil-galad, fundador de Imladris y portador de Vilya, protegió a los herederos de Isildur durante toda una edad y zarpó hacia el Oeste tras la Guerra del Anillo.",
+      "bioEn": "He chose the fate of the Elves. Herald of Gil-galad, founder of Imladris and keeper of Vilya, he sheltered the heirs of Isildur for an age and sailed West after the War of the Ring.",
+      "tags": [
+        "Portador de Vilya"
+      ],
+      "tagsEn": [
+        "Bearer of Vilya"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "FA 532",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "earendil",
+        "elwing"
+      ],
+      "children": [],
+      "spouses": [
+        "celebrian"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Elrond",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Elrond"
+      },
+      "generation": 5,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "elros": {
+      "id": "elros",
+      "name": "Elros",
+      "aka": "Tar-Minyatur",
+      "title": "First King of Númenor",
+      "roleTag": "Eligió ser Hombre · 1er Rey de Númenor",
+      "roleTagEn": "Chose Mortal fate · 1st King of Númenor",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Gemelo de Elrond. Eligió el destino de los Hombres y gobernó Númenor como Tar-Minyatur durante 410 años. De él descienden los Reyes de Númenor, Arnor y Gondor.",
+      "bioEn": "Twin of Elrond. He chose the fate of Men and ruled Númenor as Tar-Minyatur for 410 years. From him descend the Kings of Númenor, Arnor and Gondor.",
+      "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
+        "Ring of Barahir"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": "FA 532",
+        "death": "SA 442",
+        "reign": "SA 32 – SA 442"
+      },
+      "weight": 5,
+      "parents": [
+        "earendil",
+        "elwing"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Elros",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Elros"
+      },
+      "generation": 5,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "elured": {
+      "id": "elured",
+      "name": "Eluréd",
+      "aka": null,
+      "title": "Son of Dior",
+      "roleTag": "Hijo de Dior · Gemelo de Elurín",
+      "roleTagEn": "Son of Dior · Twin of Elurín",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Gemelo de Elurín, abandonado con él en los bosques de Doriath. Maedhros los buscó en vano.",
+      "bioEn": "Twin of Elurín, abandoned with him in the woods of Doriath. Maedhros searched for them in vain.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": "FA 500",
+        "death": "FA 506",
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "dior",
+        "nimloth"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Elur%C3%A9d",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Elur%C3%A9d"
+      },
+      "generation": 4,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "elurin": {
+      "id": "elurin",
+      "name": "Elurín",
+      "aka": null,
+      "title": "Son of Dior",
+      "roleTag": "Hijo de Dior · Gemelo de Eluréd",
+      "roleTagEn": "Son of Dior · Twin of Eluréd",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Secuestrado junto a su gemelo por sirvientes de Celegorm y abandonado a morir de hambre en el bosque. Su destino sigue siendo un misterio.",
+      "bioEn": "Seized with his twin by servants of Celegorm and left to starve in the forest. Their fate is unknown.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": "FA 500",
+        "death": "FA 506",
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "dior",
+        "nimloth"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Elur%C3%ADn",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Elur%C3%ADn"
+      },
+      "generation": 4,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "elwe": {
+      "id": "elwe",
+      "name": "Elwë Thingol",
+      "aka": "Elu Thingol, Singollo",
+      "title": "First King of Doriath",
+      "roleTag": "Rey de Doriath · Señor Sindar",
+      "roleTagEn": "King of Doriath · Lord of the Sindar",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Elu Thingol, Mantogrís. Fue el único de los Sindar que vio la Luz de los Árboles. Perdido en Nan Elmoth bajo el encantamiento de Melian, se quedó y se convirtió en Rey Supremo de los Sindar. Enanos de Nogrod lo asesinaron por el Nauglamír y su Silmaril.",
+      "bioEn": "Elu Thingol, Greycloak. He alone of the Sindar had seen the Light of the Trees. Lost in Nan Elmoth under Melian's enchantment, he stayed and became High King of the Sindar. Dwarves of Nogrod slew him for the Nauglamír and its Silmaril.",
+      "tags": [
+        "Calaquendi (Elfo de la Luz)"
+      ],
+      "tagsEn": [
+        "Calaquendi"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 502",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "enel"
+      ],
+      "children": [
+        "luthien"
+      ],
+      "spouses": [
+        "melian"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Thingol",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Thingol"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 7,
+      "maxWeightBelow": 5
+    },
+    "elwing": {
+      "id": "elwing",
+      "name": "Elwing",
+      "aka": null,
+      "title": "Lady of the Havens of Sirion",
+      "roleTag": "Dama del Silmaril · Sirion",
+      "roleTagEn": "Lady of the Silmaril · Sirion",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "halfelven",
+      "groupLabel": "Peredhil",
+      "groupSub": "Half-elven",
+      "bio": "Escapó de Doriath con el Silmaril. Cuando los hijos de Fëanor atacaron de nuevo, se arrojó al mar, y Ulmo la llevó transformada en un ave blanca hasta el barco de Eärendil.",
+      "bioEn": "She escaped Doriath with the Silmaril. When the sons of Fëanor attacked again she cast herself into the sea, and Ulmo bore her as a white bird to Eärendil's ship.",
+      "tags": [
+        "Anillo de Barahir"
+      ],
+      "tagsEn": [
+        "Ring of Barahir"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "FA 503",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "dior",
+        "nimloth"
+      ],
+      "children": [
+        "elrond",
+        "elros"
+      ],
+      "spouses": [
+        "earendil"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Elwing",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Elwing"
+      },
+      "generation": 4,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 2,
+      "maxWeightBelow": 5
+    },
+    "enel": {
+      "id": "enel",
+      "name": "Enel",
+      "aka": null,
+      "title": "Father of the Nelyar",
+      "roleTag": "1ª generación · Primer Padre Teleri (Cuiviénen)",
+      "roleTagEn": "1st Generation · First Teleri Father (Cuiviénen)",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "teleri",
+      "groupLabel": "Falmari",
+      "groupSub": "Sea-elves of the Teleri",
+      "bio": "El tercer Elfo en despertar en Cuiviénen. Su pueblo, 74 en total, fue la hueste más numerosa y de ellos descienden todos los Teleri —incluidos los hermanos Elwë Thingol, Olwë y Elmo.",
+      "bioEn": "The third Elf to awake. His people, 74 in all, were the largest company, and from them came all the Teleri.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [],
+      "children": [
+        "elwe",
+        "olwe",
+        "elmo"
+      ],
+      "spouses": [
+        "enelye"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Enel",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Enel"
+      },
+      "generation": 0,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 18,
+      "maxWeightBelow": 5
+    },
+    "enelye": {
+      "id": "enelye",
+      "name": "Enelyë",
+      "aka": null,
+      "title": "Mother of the Nelyar",
+      "roleTag": "1ª generación · Primera Madre Teleri (Cuiviénen)",
+      "roleTagEn": "1st Generation · First Teleri Mother (Cuiviénen)",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "teleri",
+      "groupLabel": "Falmari",
+      "groupSub": "Sea-elves of the Teleri",
+      "bio": "Esposa de Enel, despertada junto a él en Cuiviénen como primera madre de los Teleri.",
+      "bioEn": "Spouse of Enel, awoken beside him at Cuiviénen.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [],
+      "children": [],
+      "spouses": [
+        "enel"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Enely%C3%AB",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Enely%C3%AB"
+      },
+      "generation": 0,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "finrod": {
+      "id": "finrod",
+      "name": "Finrod",
+      "aka": "Finrod Felagund",
+      "title": "First King of Nargothrond",
+      "roleTag": "Felagund · Rey de Nargothrond",
+      "roleTagEn": "Felagund · King of Nargothrond",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "Llamado Felagund, Excavador de Cavernas y Amigo de los Hombres. Entregó su anillo a Barahir y saldó la deuda con su vida, muerto por un licántropo mientras salvaba a Beren. Camina de nuevo en Aman.",
+      "bioEn": "Called Felagund, Hewer of Caves, and Friend of Men. He gave Barahir his ring and repaid the debt with his life, slain by a werewolf while saving Beren. He walks again in Aman.",
+      "tags": [
+        "Anillo de Barahir",
+        "Reencarnado en Aman"
+      ],
+      "tagsEn": [
+        "Ring of Barahir",
+        "Re-embodied"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1300",
+        "death": "FA 465",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Finrod_Felagund",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Finrod"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 0,
+      "maxWeightBelow": 0
+    },
+    "galadhon": {
+      "id": "galadhon",
+      "name": "Galadhon",
+      "aka": null,
+      "title": "Son of Elmo",
+      "roleTag": "Hijo de Elmo · Padre de Celeborn",
+      "roleTagEn": "Son of Elmo · Father of Celeborn",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Conocido únicamente como el padre de Celeborn y Galathil.",
+      "bioEn": "Known only as the father of Celeborn and Galathil.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "elmo"
+      ],
+      "children": [
+        "celeborn",
+        "galathil"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Galadhon",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Galadhon"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 9,
+      "maxWeightBelow": 5
+    },
+    "galadriel": {
+      "id": "galadriel",
+      "name": "Galadriel",
+      "aka": null,
+      "title": "Lady of Lórien",
+      "roleTag": "Dama de Lothlórien · Portadora de Nenya",
+      "roleTagEn": "Lady of Lothlórien · Bearer of Nenya",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "noldor",
+      "groupLabel": "Noldor",
+      "groupSub": "Deep Elves",
+      "bio": "La más grande de los Noldor después de Fëanor y la última de los líderes de la rebelión en la Tierra Media. Custodió Nenya, rechazó el Anillo Único y zarpó hacia el Oeste al final de la Tercera Edad.",
+      "bioEn": "The greatest of the Noldor after Fëanor, and the last of the leaders of the rebellion in Middle-earth. She kept Nenya, refused the One Ring, and sailed West at the end of the Third Age.",
+      "tags": [
+        "Portadora de Nenya"
+      ],
+      "tagsEn": [
+        "Bearer of Nenya"
+      ],
+      "fate": "a",
+      "dates": {
+        "birth": "YT 1362",
+        "death": null,
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "finarfin",
+        "earwen"
+      ],
+      "children": [
+        "celebrian"
+      ],
+      "spouses": [
+        "celeborn"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Galadriel",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Galadriel"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 1,
+      "maxWeightBelow": 4
+    },
+    "galathil": {
+      "id": "galathil",
+      "name": "Galathil",
+      "aka": null,
+      "title": "Prince of Doriath",
+      "roleTag": "Príncipe de Doriath · Hermano de Celeborn",
+      "roleTagEn": "Prince of Doriath · Brother of Celeborn",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Hermano de Celeborn y padre de Nimloth.",
+      "bioEn": "Brother of Celeborn and father of Nimloth.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 1,
+      "parents": [
+        "galadhon"
+      ],
+      "children": [
+        "nimloth"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Galathil",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Galathil"
+      },
+      "generation": 3,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 6,
+      "maxWeightBelow": 5
+    },
+    "luthien": {
+      "id": "luthien",
+      "name": "Lúthien",
+      "aka": "Lúthien Tinúviel",
+      "title": "Princess of Doriath",
+      "roleTag": "Princesa de Doriath · La más bella",
+      "roleTagEn": "Princess of Doriath · Fairest of all",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "f",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Tinúviel, la más bella de todos los Hijos de Ilúvatar. Arrebató un Silmaril de la corona de Morgoth junto a Beren, eligió la mortalidad para seguirlo y regresó con él para vivir y morir en Ossiriand.",
+      "bioEn": "Tinúviel, fairest of all the Children of Ilúvatar. She won a Silmaril from Morgoth's crown with Beren, chose mortality to follow him, and returned with him to live and die in Ossiriand.",
+      "tags": [
+        "Regresó de la muerte"
+      ],
+      "tagsEn": [
+        "Returned from death"
+      ],
+      "fate": null,
+      "dates": {
+        "birth": "YT 1200",
+        "death": "FA 503",
+        "reign": null
+      },
+      "weight": 5,
+      "parents": [
+        "elwe",
+        "melian"
+      ],
+      "children": [
+        "dior"
+      ],
+      "spouses": [
+        "beren"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/L%C3%BAthien",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/L%C3%BAthien"
+      },
+      "generation": 2,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 6,
+      "maxWeightBelow": 5
+    },
+    "nimloth": {
+      "id": "nimloth",
+      "name": "Nimloth",
+      "aka": null,
+      "title": "Queen of Doriath",
+      "roleTag": "Reina de Doriath · Rama menor de los Sindar",
+      "roleTagEn": "Queen of Doriath · Minor Sindar line",
+      "pruneHint": "Rama menor de Doriath (pariente de Celeborn)",
+      "pruneHintEn": "Minor Doriath branch (kin of Celeborn)",
+      "sex": "f",
+      "group": "sindar",
+      "groupLabel": "Sindar",
+      "groupSub": "Grey Elves",
+      "bio": "Esposa de Dior. Asesinada en Menegroth cuando los hijos de Fëanor atacaron Doriath por el Silmaril.",
+      "bioEn": "Wife of Dior. Slain in Menegroth when the sons of Fëanor attacked Doriath for the Silmaril.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": null,
+      "dates": {
+        "birth": null,
+        "death": "FA 506",
+        "reign": null
+      },
+      "weight": 2,
+      "parents": [
+        "galathil"
+      ],
+      "children": [
+        "elured",
+        "elurin",
+        "elwing"
+      ],
+      "spouses": [
+        "dior"
+      ],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Nimloth_(Elf)",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Nimloth_of_Doriath"
+      },
+      "generation": 4,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 5,
+      "maxWeightBelow": 5
+    },
+    "olwe": {
+      "id": "olwe",
+      "name": "Olwë",
+      "aka": null,
+      "title": "King of Alqualondë",
+      "roleTag": "Rey de los Teleri en Aman · Hermano de Thingol",
+      "roleTagEn": "King of the Teleri in Aman · Brother of Thingol",
+      "pruneHint": null,
+      "pruneHintEn": null,
+      "sex": "m",
+      "group": "teleri",
+      "groupLabel": "Falmari",
+      "groupSub": "Sea-elves of the Teleri",
+      "bio": "Hermano de Elwë, que condujo a la mayoría de los Teleri hasta Aman cuando su hermano se extravió. Su negativa a prestar barcos a Fëanor desencadenó la Primera Matanza entre Hermanos.",
+      "bioEn": "Brother of Elwë, who led most of the Teleri to Aman when his brother was lost. His refusal to lend ships to Fëanor led to the First Kinslaying.",
+      "tags": [],
+      "tagsEn": [],
+      "fate": "a",
+      "dates": {
+        "birth": null,
+        "death": null,
+        "reign": null
+      },
+      "weight": 4,
+      "parents": [
+        "enel"
+      ],
+      "children": [
+        "earwen"
+      ],
+      "spouses": [],
+      "links": {
+        "fandom": "https://lotr.fandom.com/wiki/Olw%C3%AB",
+        "tolkienGateway": "https://tolkiengateway.net/wiki/Olw%C3%AB"
+      },
+      "generation": 1,
+      "ancestorsCount": 0,
+      "maxWeightAbove": 0,
+      "descendantsCount": 4,
+      "maxWeightBelow": 5
+    }
+  }
+}

@@ -207,7 +207,9 @@ describe("additional curated trees (Aragorn & Arwen, Galadriel & Finrod, Galadri
         new Set()
       );
       expect(levels.length).toBeGreaterThanOrEqual(2);
-      expect(levels[0].cards.map((c) => c.id)).toEqual([...spec.roots]);
+      for (const r of spec.roots) {
+        expect(levels[0].cards.map((c) => c.id)).toContain(r);
+      }
 
       const path = findPathToAncestor(spec.sampleSearchId, data);
       expect(path).not.toBeNull();
@@ -262,4 +264,55 @@ describe("Noldor Elves top-down descendants tree", () => {
       "gilgalad",
     ]);
   });
+});
+
+describe("Sindar/Teleri and Woodland Elves multi-founder trees", () => {
+  const multiSpecs = [
+    {
+      id: "sindar-teleri",
+      roots: ["enel"],
+      searchId: "elrond",
+      expectedPath: ["enel", "elwe", "luthien", "dior", "elwing", "elrond"],
+    },
+    {
+      id: "woodland-elves",
+      roots: ["oropher", "celeborn"],
+      searchId: "legolas",
+      expectedPath: ["oropher", "thranduil", "legolas"],
+    },
+  ] as const;
+
+  for (const spec of multiSpecs) {
+    const data: AncestryTreeData = JSON.parse(
+      fs.readFileSync(
+        path.resolve(__dirname, `../public/data/${spec.id}.json`),
+        "utf8"
+      )
+    );
+
+    for (const minWeight of [4, 3, 2, 1]) {
+      it(`${spec.id} minWeight=${minWeight}: zero overlaps and strictly orthogonal edges`, () => {
+        const layout = computeAncestryLayout(data, minWeight, {});
+        expect(layout.cards.length).toBeGreaterThanOrEqual(6);
+        assertNoOverlaps(layout.cards);
+        assertStrictlyOrthogonal(layout.edges);
+
+        const rootCards = layout.cards.filter((c) => c.depth === 0);
+        for (const r of spec.roots) {
+          expect(rootCards.map((c) => c.charId)).toContain(r);
+        }
+      });
+    }
+
+    it(`${spec.id}: builds valid mobile ladder and auto-routes search`, () => {
+      const levels = buildMobileLadderLevels(data, 3, {}, new Set(), "es");
+      expect(levels.length).toBeGreaterThanOrEqual(2);
+      for (const r of spec.roots) {
+        expect(levels[0].cards.map((c) => c.id)).toContain(r);
+      }
+      expect(findPathToAncestor(spec.searchId, data)).toEqual([
+        ...spec.expectedPath,
+      ]);
+    });
+  }
 });

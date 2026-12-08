@@ -118,12 +118,25 @@ export function buildMobileLadderLevels(
           forceExpandedIds.has(activeChar.id) ||
           filteredKids.length > 0);
 
+      const displayCards =
+        treeData.showSpouses && currentCards.length === 1
+          ? (() => {
+              const primary = currentCards[0];
+              const spouseId = primary.spouses.find(
+                (sid) => Boolean(nodes[sid]) && !rootPair.ids.includes(sid)
+              );
+              return spouseId && nodes[spouseId]
+                ? [primary, nodes[spouseId]]
+                : currentCards;
+            })()
+          : currentCards;
+
       result.push({
         depth,
         label: getGenerationLabel(depth, "mobile", "descendants-down", lang),
         fromName,
         sourceSlot,
-        cards: currentCards,
+        cards: displayCards,
         activeIndex: canStep ? activeIndex : null,
       });
 

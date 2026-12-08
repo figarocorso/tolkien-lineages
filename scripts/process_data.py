@@ -68,6 +68,9 @@ class AncestryTreeSpec:
     exclude_ids: tuple[str, ...] = ()
     max_depth: int = 12
     child_order: dict[str, list[str]] | None = None
+    child_overrides: dict[str, list[str]] | None = None
+    include_spouses: bool = False
+    spouses_for: tuple[str, ...] = ()
 
 
 DUNEDAIN_BRIDGE_NODE: dict[str, Any] = {
@@ -209,6 +212,77 @@ TREE_SPECS: list[AncestryTreeSpec] = [
             "finarfin": ["finrod", "angrod", "aegnor", "galadriel"],
             "orodreth": ["gilgalad", "finduilas"],
         },
+    ),
+    AncestryTreeSpec(
+        id="sindar-teleri",
+        title="Elfos Sindar y Teleri · De Cuiviénen a Doriath",
+        title_en="Sindar & Teleri Elves · From Cuiviénen to Doriath",
+        subtitle=(
+            "Desde Enel y Enelyë (1ª generación en Cuiviénen) hacia los tres hermanos "
+            "Elwë Thingol, Olwë y Elmo — y sus descendientes hasta Elrond y Galadriel."
+        ),
+        subtitle_en=(
+            "From Enel and Enelyë (1st generation at Cuiviénen) to the three brothers "
+            "Elwë Thingol, Olwë, and Elmo — down to Elrond and Galadriel."
+        ),
+        root_ids=["enel"],
+        root_label="Enel y Enelyë · 1ª generación Teleri (Cuiviénen)",
+        root_label_en="Enel & Enelyë · 1st Generation Teleri (Cuiviénen)",
+        root_parent_ids=[],
+        direction="descendants-down",
+        relation="founder",
+        default_min_weight=3,
+        include_groups=("sindar", "teleri", "noldor", "halfelven"),
+        exclude_ids=(
+            "angrod",
+            "aegnor",
+            "orodreth",
+            "gilgalad",
+            "finduilas",
+            "arwen",
+            "elladan",
+            "elrohir",
+            "daughters",
+            "eldarion",
+            "vardamir",
+            "manwendil",
+            "tindomiel",
+            "atanalcar",
+        ),
+        max_depth=5,
+        child_overrides={"enel": ["elwe", "olwe", "elmo"]},
+        spouses_for=("enel",),
+        child_order={
+            "enel": ["elwe", "olwe", "elmo"],
+            "dior": ["elwing", "elured", "elurin"],
+            "elwing": ["elrond", "elros"],
+            "earwen": ["finrod", "galadriel"],
+            "galadhon": ["celeborn", "galathil"],
+        },
+    ),
+    AncestryTreeSpec(
+        id="woodland-elves",
+        title="Elfos de los Bosques · Bosque Negro y Lothlórien",
+        title_en="Woodland Elves · Mirkwood & Lothlórien",
+        subtitle=(
+            "Los dos grandes reinos élficos del bosque: el linaje de Legolas "
+            "(Bosque Negro) y el de Celeborn y Arwen (Lothlórien)."
+        ),
+        subtitle_en=(
+            "The two great forest realms: Legolas's line (Mirkwood) beside "
+            "Celeborn and Arwen's line (Lothlórien)."
+        ),
+        root_ids=["oropher", "celeborn"],
+        root_label="Reyes del Bosque Negro y Señores de Lothlórien",
+        root_label_en="Kings of Mirkwood & Lords of Lothlórien",
+        root_parent_ids=[],
+        direction="descendants-down",
+        relation="founders",
+        default_min_weight=3,
+        include_groups=("sindar", "halfelven"),
+        exclude_ids=("elladan", "elrohir", "daughters", "eldarion"),
+        max_depth=2,
+        include_spouses=True,
     ),
 ]
 
@@ -417,6 +491,17 @@ def build_ancestry_tree(
                     }
 
     if spec.direction == "descendants-down":
+        if spec.child_overrides:
+            for pid_ov, new_children in spec.child_overrides.items():
+                if pid_ov in graph:
+                    graph[pid_ov] = {**graph[pid_ov], "children": list(new_children)}
+                    for ch_id in new_children:
+                        if ch_id in graph:
+                            existing_parents = list(graph[ch_id].get("parents", []))
+                            if pid_ov not in existing_parents:
+                                existing_parents.append(pid_ov)
+                            graph[ch_id] = {**graph[ch_id], "parents": existing_parents}
+
         included_ids: set[str] = set()
         generation_by_id: dict[str, int] = {}
         queue: deque[tuple[str, int]] = deque((rid, 0) for rid in spec.root_ids)
@@ -439,8 +524,28 @@ def build_ancestry_tree(
             for ch_id in graph[cid]["children"]:
                 queue.append((ch_id, gen + 1))
 
+        spouse_ids: set[str] = set()
+        if spec.include_spouses or spec.spouses_for:
+            spouse_targets = (
+                list(included_ids)
+                if spec.include_spouses
+                else [cid for cid in spec.spouses_for if cid in included_ids]
+            )
+            for cid in spouse_targets:
+                for sid in graph[cid].get("spouses", []):
+                    if sid in graph and sid not in included_ids and sid not in excluded:
+                        spouse_ids.add(sid)
+                        generation_by_id[sid] = generation_by_id[cid]
+            included_ids.update(spouse_ids)
+
         def ordered_children(cid: str) -> list[str]:
-            kids = [c for c in graph[cid]["children"] if c in included_ids]
+            if cid in spouse_ids:
+                return []
+            kids = [
+                c
+                for c in graph[cid]["children"]
+                if c in included_ids and c not in spouse_ids
+            ]
             order_pref = (spec.child_order or {}).get(cid)
             if order_pref:
                 rank = {k: i for i, k in enumerate(order_pref)}
@@ -486,6 +591,7 @@ def build_ancestry_tree(
             "subtitle": spec.subtitle,
             "subtitleEn": spec.subtitle_en,
             "direction": "descendants-down",
+            "showSpouses": bool(spec.include_spouses or spec.spouses_for),
             "rootPair": {
                 "ids": spec.root_ids,
                 "label": spec.root_label,

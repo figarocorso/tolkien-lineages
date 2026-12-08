@@ -47,12 +47,13 @@ export interface AncestryTreeData {
   subtitle: string;
   subtitleEn?: string;
   direction: "ancestors-up" | "descendants-down";
+  showSpouses?: boolean;
   rootPair: {
     ids: string[];
     label: string;
     labelEn?: string;
     parentIds: string[];
-    relation?: "siblings" | "spouses" | "relatives" | "founder";
+    relation?: "siblings" | "spouses" | "relatives" | "founder" | "founders";
   };
   defaultMinWeight: number;
   stats: {

@@ -180,6 +180,8 @@
     },
     "galadhon": {
       "weight": 1,
+      "roleTag": "Hijo de Elmo · Padre de Celeborn",
+      "roleTagEn": "Son of Elmo · Father of Celeborn",
       "fandomSlug": "Galadhon",
       "gatewaySlug": "Galadhon"
     },
@@ -602,6 +604,83 @@
       "roleTagEn": "Lalwen · Daughter of Finwë & Indis",
       "fandomSlug": "Irimë",
       "gatewaySlug": "Irimë"
+    },
+    "oropher": {
+      "weight": 4,
+      "roleTag": "1er Rey del Bosque Negro · Sinda de Doriath",
+      "roleTagEn": "1st King of Mirkwood · Sinda of Doriath",
+      "fandomSlug": "Oropher",
+      "gatewaySlug": "Oropher"
+    },
+    "thranduil": {
+      "weight": 5,
+      "roleTag": "Rey del Bosque Negro · Padre de Legolas",
+      "roleTagEn": "King of Mirkwood · Father of Legolas",
+      "fandomSlug": "Thranduil",
+      "gatewaySlug": "Thranduil"
+    },
+    "legolas": {
+      "weight": 5,
+      "roleTag": "Hojaverde · La Comunidad del Anillo",
+      "roleTagEn": "Greenleaf · Fellowship of the Ring",
+      "fandomSlug": "Legolas",
+      "gatewaySlug": "Legolas"
+    },
+    "amdir": {
+      "weight": 3,
+      "roleTag": "Antiguo Rey de Lórien · Última Alianza",
+      "roleTagEn": "Early King of Lórien · Last Alliance",
+      "fandomSlug": "Amdír",
+      "gatewaySlug": "Amdír"
+    },
+    "amroth": {
+      "weight": 3,
+      "roleTag": "Rey de Lórien · Amó a Nimrodel",
+      "roleTagEn": "King of Lórien · Loved Nimrodel",
+      "fandomSlug": "Amroth",
+      "gatewaySlug": "Amroth"
+    },
+    "elladan": {
+      "weight": 3,
+      "roleTag": "Hijo de Elrond · Gemelo de Elrohir",
+      "roleTagEn": "Son of Elrond · Twin of Elrohir",
+      "fandomSlug": "Elladan",
+      "gatewaySlug": "Elladan"
+    },
+    "elrohir": {
+      "weight": 3,
+      "roleTag": "Hijo de Elrond · Gemelo de Elladan",
+      "roleTagEn": "Son of Elrond · Twin of Elladan",
+      "fandomSlug": "Elrohir",
+      "gatewaySlug": "Elrohir"
+    },
+    "elured": {
+      "weight": 1,
+      "roleTag": "Hijo de Dior · Gemelo de Elurín",
+      "roleTagEn": "Son of Dior · Twin of Elurín",
+      "fandomSlug": "Eluréd",
+      "gatewaySlug": "Eluréd"
+    },
+    "elurin": {
+      "weight": 1,
+      "roleTag": "Hijo de Dior · Gemelo de Eluréd",
+      "roleTagEn": "Son of Dior · Twin of Eluréd",
+      "fandomSlug": "Elurín",
+      "gatewaySlug": "Elurín"
+    },
+    "enel": {
+      "weight": 5,
+      "roleTag": "1ª generación · Primer Padre Teleri (Cuiviénen)",
+      "roleTagEn": "1st Generation · First Teleri Father (Cuiviénen)",
+      "fandomSlug": "Enel",
+      "gatewaySlug": "Enel"
+    },
+    "enelye": {
+      "weight": 5,
+      "roleTag": "1ª generación · Primera Madre Teleri (Cuiviénen)",
+      "roleTagEn": "1st Generation · First Teleri Mother (Cuiviénen)",
+      "fandomSlug": "Enelyë",
+      "gatewaySlug": "Enelyë"
     }
   }
 }

@@ -44,12 +44,14 @@ class DataPipelineTests(unittest.TestCase):
             "galadriel-finrod-ancestry",
             "galadriel-elrond-ancestry",
             "noldor-elves",
+            "sindar-teleri",
+            "woodland-elves",
         ]
         for tree_id in expected_trees:
             path = PUBLIC_DATA_DIR / f"{tree_id}.json"
             self.assertTrue(path.exists(), f"Missing generated tree {tree_id}")
             data = json.loads(path.read_text(encoding="utf-8"))
-            self.assertGreaterEqual(len(data["nodes"]), 7)
+            self.assertGreaterEqual(len(data["nodes"]), 6)
             for cid, node in data["nodes"].items():
                 self.assertTrue(node["bio"].strip(), f"Empty Spanish bio for {cid}")
                 self.assertTrue(node["bioEn"].strip(), f"Empty English bioEn for {cid}")

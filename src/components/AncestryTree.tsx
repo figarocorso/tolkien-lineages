@@ -164,25 +164,78 @@ export function AncestryTree({
                     lang
                   )}
                 </span>
-                <div className="gen-line" />
+                {!isDescendants && <div className="gen-line" />}
               </div>
             ))}
 
             {/* Focal pedestal(s) behind root character(s) */}
             {treeData.rootPair.relation === "founder" ? (
-              <div
-                className="root-pedestal founder-pedestal"
-                style={{
-                  left: layout.rootCenterX,
-                  top: layout.rootCenterY,
-                  width: CARD_W + 24,
-                  height: CARD_H + 22,
-                }}
-              >
-                <span className="root-pedestal-caption founder-caption">
-                  <ArrowDown size={11} /> {t.founderCaption(rootLabelText)}
-                </span>
-              </div>
+              (() => {
+                const primary = layout.cards.find(
+                  (c) => c.depth === 0 && c.charId === treeData.rootPair.ids[0]
+                );
+                const spouseCard =
+                  primary && treeData.showSpouses
+                    ? layout.cards.find(
+                        (c) =>
+                          c.depth === 0 &&
+                          c.instanceId.startsWith(`${primary.instanceId}+`)
+                      )
+                    : undefined;
+                const pedWidth = spouseCard ? CARD_W * 2 + 30 : CARD_W + 24;
+                return (
+                  <div
+                    className="root-pedestal founder-pedestal"
+                    style={{
+                      left: layout.rootCenterX,
+                      top: layout.rootCenterY,
+                      width: pedWidth,
+                      height: CARD_H + 22,
+                    }}
+                  >
+                    <span className="root-pedestal-caption founder-caption">
+                      <ArrowDown size={11} /> {t.founderCaption(rootLabelText)}
+                    </span>
+                  </div>
+                );
+              })()
+            ) : treeData.rootPair.relation === "founders" ? (
+              treeData.rootPair.ids.map((rid) => {
+                const primary = layout.cards.find(
+                  (c) => c.depth === 0 && c.charId === rid
+                );
+                if (!primary) return null;
+                const spouseCard = treeData.showSpouses
+                  ? layout.cards.find(
+                      (c) =>
+                        c.depth === 0 &&
+                        c.instanceId.startsWith(`${primary.instanceId}+`)
+                    )
+                  : undefined;
+                const centerX = spouseCard
+                  ? (primary.x + spouseCard.x) / 2
+                  : primary.x;
+                const pedWidth = spouseCard ? CARD_W * 2 + 30 : CARD_W + 22;
+                const captionName = spouseCard
+                  ? `${primary.character.name}${lang === "en" ? " & " : " y "}${spouseCard.character.name}`
+                  : primary.character.name;
+                return (
+                  <div
+                    key={`pedestal-${rid}`}
+                    className="root-pedestal founder-pedestal"
+                    style={{
+                      left: centerX,
+                      top: primary.y,
+                      width: pedWidth,
+                      height: CARD_H + 22,
+                    }}
+                  >
+                    <span className="root-pedestal-caption founder-caption">
+                      <ArrowDown size={11} /> {t.lineageOf(captionName)}
+                    </span>
+                  </div>
+                );
+              })
             ) : treeData.rootPair.relation === "relatives" ? (
               layout.cards
                 .filter((c) => c.depth === 0)
